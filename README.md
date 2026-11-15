@@ -1,0 +1,2 @@
+# Parallel-Cybersecurity-Log-Analyzer
+A Java-based multithreaded cybersecurity log analyzer that detects suspicious login activities and compares serial and parallel execution performance.
