@@ -15,5 +15,9 @@ public class AnalysisResult {
       this.suspiciousLogs = suspiciousLogs;
       this.processingTime = processingTime;
     }
+    public int getTotalLogs()
+{
+    return totalLogs;
+}
 
 }
