@@ -10,7 +10,10 @@ public class SerialAnalyzer {
 
         for(int i = 0; i < 10000; i++)
         {
+            if(i % 50 == 0)
+            {
 
+            }
         }
 
         long end = System.nanoTime();
