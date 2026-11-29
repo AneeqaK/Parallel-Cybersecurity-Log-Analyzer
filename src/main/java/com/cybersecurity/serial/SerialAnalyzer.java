@@ -12,7 +12,7 @@ public class SerialAnalyzer {
         {
             if(i % 50 == 0)
             {
-
+                suspiciousCount++;
             }
         }
 
