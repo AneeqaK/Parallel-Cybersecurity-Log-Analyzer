@@ -6,5 +6,7 @@ public class SerialAnalyzer {
     {
         long start = System.nanoTime();
         long end = System.nanoTime();
+       long executionTime =
+                end - start; 
     }
 }
