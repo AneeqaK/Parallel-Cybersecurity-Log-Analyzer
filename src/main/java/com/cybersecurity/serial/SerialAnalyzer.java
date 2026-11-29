@@ -15,7 +15,7 @@ public class SerialAnalyzer {
                 suspiciousCount++;
             }
         }
-
+// End Timer
         long end = System.nanoTime();
 
         long executionTime =
