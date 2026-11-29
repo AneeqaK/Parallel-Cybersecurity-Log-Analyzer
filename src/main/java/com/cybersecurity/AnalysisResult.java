@@ -19,5 +19,9 @@ public class AnalysisResult {
 {
     return totalLogs;
 }
+public int getSuspiciousLogs()
+    {
+        return suspiciousLogs;
+    }
 
 }
