@@ -7,7 +7,7 @@ public class SerialAnalyzer {
         long start = System.nanoTime();// Start Timer
 
         int suspiciousCount = 0;
-
+// Process Logs
         for(int i = 0; i < 10000; i++)
         {
             if(i % 50 == 0)
