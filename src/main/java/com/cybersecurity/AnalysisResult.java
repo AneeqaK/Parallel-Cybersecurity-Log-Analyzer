@@ -11,7 +11,7 @@ public class AnalysisResult {
             int suspiciousLogs,
             long processingTime)
     {
-
+      this.totalLogs = totalLogs;
     }
 
 }
