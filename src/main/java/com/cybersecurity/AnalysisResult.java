@@ -23,5 +23,9 @@ public int getSuspiciousLogs()
     {
         return suspiciousLogs;
     }
+public long getProcessingTime()
+{
+    return processingTime;
+}
 
 }
