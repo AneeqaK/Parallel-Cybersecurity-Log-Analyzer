@@ -1,7 +1,17 @@
 package com.cybersecurity;
 
 public class AnalysisResult {
-private int totalLogs;
-private int suspiciousLogs;
-private long processingTime;
+
+    private int totalLogs;
+    private int suspiciousLogs;
+    private long processingTime;
+
+    public AnalysisResult(
+            int totalLogs,
+            int suspiciousLogs,
+            long processingTime)
+    {
+
+    }
+
 }
