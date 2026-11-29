@@ -13,6 +13,7 @@ public class AnalysisResult {
     {
       this.totalLogs = totalLogs;
       this.suspiciousLogs = suspiciousLogs;
+      this.processingTime = processingTime;
     }
 
 }
