@@ -22,6 +22,11 @@ public class SerialAnalyzer {
                 end - start;
 
         System.out.println(
-                executionTime);
+                "Suspicious Logs = "
+                        + suspiciousCount);
+
+        System.out.println(
+                "Execution Time = "
+                        + executionTime);
     }
 }
