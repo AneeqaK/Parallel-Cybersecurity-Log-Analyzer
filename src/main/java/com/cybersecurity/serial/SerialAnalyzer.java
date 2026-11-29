@@ -4,7 +4,7 @@ public class SerialAnalyzer {
 
     public void analyze()
     {
-        long start = System.nanoTime();
+        long start = System.nanoTime();// Start Timer
 
         int suspiciousCount = 0;
 
