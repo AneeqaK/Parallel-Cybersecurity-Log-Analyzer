@@ -4,6 +4,6 @@ public class SerialAnalyzer {
 
     public void analyze()
     {
-
+        long start = System.nanoTime();
     }
 }
