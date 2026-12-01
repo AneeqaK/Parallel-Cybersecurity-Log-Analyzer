@@ -1,4 +1,7 @@
 @Override
 public String toString() {
-    return "BenchmarkResult";
+    return "BenchmarkResult{" +
+            "speedup=" + speedup +
+            ", throughput=" + throughput +
+            '}';
 }
