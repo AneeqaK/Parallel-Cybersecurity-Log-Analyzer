@@ -11,6 +11,6 @@ public LogReadResult readFile(Path file) {
     }
  // Check supported file formats
     String fileName = file.toString().toLowerCase();
-     if (!fileName.endsWith(".csv") && !fileName.endsWith(".txt")) {
+     if (!fileName.endsWith(".csv") && !fileName.endsWith(".txt")) 
     return result;
 }
