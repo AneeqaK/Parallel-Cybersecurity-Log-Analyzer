@@ -1,3 +1,3 @@
-public double getSpeedup() {
-    return speedup;
+public double getThroughput() {
+    return throughput;
 }
