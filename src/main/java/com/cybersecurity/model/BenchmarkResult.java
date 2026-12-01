@@ -1,3 +1,3 @@
-public boolean isCudaAvailable() {
-    return cudaAvailable;
+public void setCudaAvailable(boolean cudaAvailable) {
+    this.cudaAvailable = cudaAvailable;
 }
