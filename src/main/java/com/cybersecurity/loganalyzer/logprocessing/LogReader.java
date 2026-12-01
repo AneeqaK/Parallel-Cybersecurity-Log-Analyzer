@@ -20,5 +20,6 @@ public LogReadResult readFile(Path file) {
 try {
     if (Files.size(file) == 0) {
       result.addError("The selected file is empty.");
+       return result;
     return result;
 }
