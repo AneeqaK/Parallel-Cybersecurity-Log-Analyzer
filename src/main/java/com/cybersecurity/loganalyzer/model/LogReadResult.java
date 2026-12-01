@@ -17,4 +17,10 @@ public LogReadResult() {
 public void addValidRecord(LogEntry entry) {
     validRecords.add(entry);
 }
+public void addValidRecord(LogEntry entry) {
+    validRecords.add(entry);
+}
+public void addRejectedRow(String row) {
+    rejectedRows.add(row);
+}
 }
