@@ -15,5 +15,6 @@ public class LogReaderTest {
         LogReadResult result = reader.readFile(file);
         System.out.println("Log File Reading Test");
         System.out.println("---------------------");
+        System.out.println(result);
         }
 }
