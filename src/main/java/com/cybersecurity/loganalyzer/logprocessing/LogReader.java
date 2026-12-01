@@ -1,15 +1,15 @@
-﻿
+
 package com.cybersecurity.loganalyzer.logprocessing;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
 import java.time.LocalDateTime;
+import java.util.List;
 
-import com.cybersecurity.loganalyzer.model.LogReadResult;
 import com.cybersecurity.loganalyzer.model.LogEntry;
+import com.cybersecurity.loganalyzer.model.LogReadResult;
 
 public class LogReader {
 
@@ -17,13 +17,13 @@ public class LogReader {
 
         LogReadResult result = new LogReadResult();
 
-        // Check whether the file path is valid
+        // Validate file path
         if (file == null || !Files.exists(file)) {
             result.addError("File does not exist: " + file);
             return result;
         }
 
-        // Check supported file formats
+        // Validate supported file format
         String fileName = file.toString().toLowerCase();
 
         if (!fileName.endsWith(".csv") &&
@@ -34,149 +34,166 @@ public class LogReader {
             return result;
         }
 
-        // Check whether the file is empty
+        // Check empty file
         try {
             if (Files.size(file) == 0) {
                 result.addError("The selected file is empty.");
                 return result;
             }
         } catch (IOException e) {
-            result.addError(
-                "Unable to check file size: " + e.getMessage()
-            );
+            result.addError("Unable to check file size: " + e.getMessage());
             return result;
         }
 
-        // Read file using UTF-8 encoding
+        // Read file using UTF-8
         try {
             List<String> lines = Files.readAllLines(
-                file,
-                StandardCharsets.UTF_8
+                file, StandardCharsets.UTF_8
             );
 
             System.out.println("Total lines read: " + lines.size());
-            // Validate CSV header
-String expectedHeader = "timestamp,sourceIp,username,status";
 
-String actualHeader = lines.get(0).replace("\uFEFF", "").trim();
+            // Validate CSV-style header
+            String expectedHeader =
+                "timestamp,sourceIp,username,status";
 
-if (!actualHeader.equalsIgnoreCase(expectedHeader)) {
-    result.addError("Invalid CSV header. Expected: timestamp,sourceIp,username,status");
-    return result;
-}
+            String actualHeader =
+                lines.get(0).replace("\uFEFF", "").trim();
 
-            // Skip CSV header
+            if (!actualHeader.equalsIgnoreCase(expectedHeader)) {
+                result.addError(
+                    "Invalid CSV header. Expected: " + expectedHeader
+                );
+                return result;
+            }
+
+            // Process records after header
             for (int i = 1; i < lines.size(); i++) {
 
                 String line = lines.get(i);
-                String[] fields = line.split(",", -1);
-                // Check for empty required fields
-boolean hasEmptyField = false;
-
-for (String field : fields) {
-    if (field.trim().isEmpty()) {
-        hasEmptyField = true;
-        break;
-    }
-}
-
-if (hasEmptyField) {
-    result.addRejectedRow(line);
-    result.addError("Missing required field: " + line);
-    continue;
-}
-
-                // Validate column count
-                if (fields.length != 4) {
-                    result.addRejectedRow(line);
-                    result.addError("Invalid number of columns: " + line);
-                    continue;
-                }
-
-                // Validate timestamp
-                LocalDateTime timestamp;
 
                 try {
-                    timestamp = LocalDateTime.parse(fields[0].trim());
-                } catch (Exception e) {
+                    LogEntry entry = parseLine(line);
+
+                    result.addValidRecord(entry);
+
+                    System.out.println("Timestamp: " + entry.getTimestamp());
+                    System.out.println("Source IP: " + entry.getSourceIp());
+                    System.out.println("Username: " + entry.getUsername());
+                    System.out.println("Status: " + entry.getStatus());
+                    System.out.println("--------------------");
+
+                } catch (IllegalArgumentException e) {
                     result.addRejectedRow(line);
-                    result.addError("Invalid timestamp: " + fields[0]);
-                    continue;
+                    result.addError(e.getMessage());
                 }
-
-                // Extract and validate IP address
-                String sourceIp = fields[1].trim();
-
-               if (!isValidIPv4(sourceIp)) {
-    result.addRejectedRow(line);
-    result.addError("Invalid IP address: " + sourceIp);
-    continue;
-}
-                // Extract username and status
-                String username = fields[2].trim();
-                // Validate username
-if (username.isEmpty()) {
-    result.addRejectedRow(line);
-    result.addError("Username cannot be empty: " + line);
-    continue;
-}
-                String status = fields[3].trim().toUpperCase();
-                // Validate login status
-if (!status.equals("SUCCESS") && !status.equals("FAILED")) {
-    result.addRejectedRow(line);
-    result.addError("Invalid login status: " + status);
-    continue;
-}
-
-                // Create LogEntry object
-                LogEntry entry = new LogEntry(
-                    timestamp, sourceIp, username, status, line
-                );
-
-                result.addValidRecord(entry);
-
-                System.out.println("Timestamp: " + timestamp);
-                System.out.println("Source IP: " + sourceIp);
-                System.out.println("Username: " + username);
-                System.out.println("Status: " + status);
-                System.out.println("--------------------");
             }
 
         } catch (IOException e) {
             result.addError("Unable to read file: " + e.getMessage());
-            return result;
         }
 
         return result;
     }
-    // Check whether an IP address is a valid IPv4 address
-private boolean isValidIPv4(String ip) {
 
-    String[] parts = ip.split("\\.", -1);
+    // Parse and validate one log record
+    public LogEntry parseLine(String line) {
 
-    if (parts.length != 4) {
-        return false;
+        if (line == null || line.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                "Log record cannot be empty."
+            );
+        }
+
+        String[] fields = line.split(",", -1);
+
+        // Validate column count first
+        if (fields.length != 4) {
+            throw new IllegalArgumentException(
+                "Invalid number of columns: " + line
+            );
+        }
+
+        // Validate required fields
+        for (String field : fields) {
+            if (field.trim().isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Missing required field: " + line
+                );
+            }
+        }
+
+        // Validate timestamp
+        LocalDateTime timestamp;
+
+        try {
+            timestamp = LocalDateTime.parse(fields[0].trim());
+        } catch (Exception e) {
+            throw new IllegalArgumentException(
+                "Invalid timestamp: " + fields[0]
+            );
+        }
+
+        // Validate IPv4 address
+        String sourceIp = fields[1].trim();
+
+        if (!isValidIPv4(sourceIp)) {
+            throw new IllegalArgumentException(
+                "Invalid IP address: " + sourceIp
+            );
+        }
+
+        // Validate username
+        String username = fields[2].trim();
+
+        if (username.isEmpty()) {
+            throw new IllegalArgumentException(
+                "Username cannot be empty."
+            );
+        }
+
+        // Validate login status
+        String status = fields[3].trim().toUpperCase();
+
+        if (!status.equals("SUCCESS") &&
+            !status.equals("FAILED")) {
+            throw new IllegalArgumentException(
+                "Invalid login status: " + status
+            );
+        }
+
+        return new LogEntry(
+            timestamp, sourceIp, username, status, line
+        );
     }
 
-    for (String part : parts) {
+    // Validate IPv4 address
+    private boolean isValidIPv4(String ip) {
 
-        if (part.isEmpty()) {
+        String[] parts = ip.split("\\.", -1);
+
+        if (parts.length != 4) {
             return false;
         }
 
-        try {
-            int number = Integer.parseInt(part);
+        for (String part : parts) {
 
-            if (number < 0 || number > 255) {
+            if (!part.matches("\\d{1,3}")) {
                 return false;
             }
 
-        } catch (NumberFormatException e) {
-            return false;
+            try {
+                int number = Integer.parseInt(part);
+
+                if (number < 0 || number > 255) {
+                    return false;
+                }
+
+            } catch (NumberFormatException e) {
+                return false;
+            }
         }
+
+        return true;
     }
-
-    return true;
 }
-}
-
