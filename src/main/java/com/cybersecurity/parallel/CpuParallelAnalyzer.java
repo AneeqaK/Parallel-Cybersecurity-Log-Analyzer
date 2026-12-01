@@ -1,6 +1,10 @@
 public void startProcessing()
 {
-    Callable<Integer> task;
+    Callable<Integer> task =
+            () ->
+            {
+                return 10;
+            };
 
     System.out.println(
             "Parallel Processing Started");
