@@ -65,7 +65,15 @@ try {
     result.addError("Invalid timestamp: " + fields[0]);
     continue;
 }
-        String sourceIp = fields[1];
+}
+        String sourceIp = fields[1].trim();
+
+if (!sourceIp.matches(
+        "^(\\d{1,3}\\.){3}\\d{1,3}$")) {
+    result.addRejectedRow(line);
+    result.addError("Invalid IP address: " + sourceIp);
+    continue;
+}
         String username = fields[2];
         String status = fields[3].trim().toUpperCase();
         LogEntry entry = new LogEntry(
