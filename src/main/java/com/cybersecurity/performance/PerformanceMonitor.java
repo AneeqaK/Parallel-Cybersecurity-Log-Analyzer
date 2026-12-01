@@ -1,3 +1,7 @@
-public double getSpeedup() {
-    return speedup;
+public BenchmarkResult createBenchmarkResult() {
+
+    BenchmarkResult result =
+            new BenchmarkResult();
+
+    return result;
 }
