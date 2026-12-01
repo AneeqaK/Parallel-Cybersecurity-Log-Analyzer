@@ -1,47 +1,69 @@
-public void startProcessing()
-{
-    Callable<Integer> task =
-            () ->
-            {
-                return 10;
-            };
+package com.cybersecurity.parallel;
 
-    System.out.println(
-            "Parallel Processing Started");
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
 
-    System.out.println(
-            "Thread Pool Size = 4");
+public class CpuParallelAnalyzer {
 
-    executor.execute(() ->
+    private ExecutorService executor;
+    private Future<Integer> result;
+
+    public CpuParallelAnalyzer()
     {
-        System.out.println(
-                "Task 1 : "
-                + Thread.currentThread().getName());
-    });
+        executor =
+                Executors.newFixedThreadPool(4);
+    }
 
-    executor.execute(() ->
+    public void startProcessing()
     {
+        Callable<Integer> task =
+                () ->
+                {
+                    return 10;
+                };
+
         System.out.println(
-                "Task 2 : "
-                + Thread.currentThread().getName());
-    });
+                "Parallel Processing Started");
 
-    executor.execute(() ->
-    {
         System.out.println(
-                "Task 3 : "
-                + Thread.currentThread().getName());
-    });
+                "Thread Pool Size = 4");
 
-    executor.execute(() ->
-    {
+        executor.execute(() ->
+        {
+            System.out.println(
+                    "Task 1 : "
+                    + Thread.currentThread().getName());
+        });
+
+        executor.execute(() ->
+        {
+            System.out.println(
+                    "Task 2 : "
+                    + Thread.currentThread().getName());
+        });
+
+        executor.execute(() ->
+        {
+            System.out.println(
+                    "Task 3 : "
+                    + Thread.currentThread().getName());
+        });
+
+        executor.execute(() ->
+        {
+            System.out.println(
+                    "Task 4 : "
+                    + Thread.currentThread().getName());
+        });
+
+        result =
+                executor.submit(task);
+
+        executor.shutdown();
+
         System.out.println(
-                "Task 4 : "
-                + Thread.currentThread().getName());
-    });
-
-    executor.shutdown();
-
-    System.out.println(
-            "Parallel Processing Completed");
+                "Parallel Processing Completed");
+    }
 }
