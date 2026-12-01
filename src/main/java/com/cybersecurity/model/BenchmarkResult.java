@@ -13,4 +13,7 @@ public class BenchmarkResult {
     private double throughput;
     private double efficiency;
 
+    private boolean cudaAvailable;
+    private String hardwareDescription;
+
 }
