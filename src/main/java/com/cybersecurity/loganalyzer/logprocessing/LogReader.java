@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import com.cybersecurity.loganalyzer.model.LogReadResult;
+import java.time.LocalDateTime;
 
 import com.cybersecurity.loganalyzer.model.LogEntry;
 
