@@ -1,5 +1,5 @@
 package com.cybersecurity.loganalyzer;
-
+import com.cybersecurity.loganalyzer.model.LogReadResult;
 import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 
 public class LogReaderTest {
@@ -7,6 +7,7 @@ public class LogReaderTest {
     public static void main(String[] args) {
 
         LogReader reader = new LogReader();
+
         import java.nio.file.Path;
         Path file =Path.of("test-data/sample.csv");
         }
