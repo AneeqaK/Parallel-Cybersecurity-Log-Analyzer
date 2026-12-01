@@ -1,3 +1,5 @@
+import com.cybersecurity.loganalyzer.model.LogReadResult;
+
 public LogReadResult readFile(Path file) {
 
     LogReadResult result = new LogReadResult();
@@ -7,6 +9,7 @@ public LogReadResult readFile(Path file) {
         result.addError("File does not exist: " + file);
         return result;
     }
-
+ // Check supported file formats
+    String fileName = file.toString().toLowerCase();
     return result;
 }
