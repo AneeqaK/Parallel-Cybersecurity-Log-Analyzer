@@ -1,6 +1,3 @@
-public void setCpuParallelTimeMs(
-        double cpuParallelTimeMs) {
-
-    this.cpuParallelTimeMs =
-            cpuParallelTimeMs;
+public double getSpeedup() {
+    return speedup;
 }
