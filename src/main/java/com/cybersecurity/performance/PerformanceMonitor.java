@@ -1,15 +1,10 @@
-package com.cybersecurity.loganalyzer.performance;
+public double calculateSpeedup(
+        double serialTime,
+        double parallelTime) {
 
-public class PerformanceMonitor {
-
-    public PerformanceMonitor() {
-
+    if (parallelTime <= 0) {
+        return 0;
     }
 
-    public double calculateSpeedup(
-            double serialTime,
-            double parallelTime) {
-
-        return serialTime / parallelTime;
-    }
+    return serialTime / parallelTime;
 }
