@@ -60,7 +60,7 @@ public class LogReader {
             for (int i = 1; i < lines.size(); i++) {
 
                 String line = lines.get(i);
-                String[] fields = line.split(",");
+                String[] fields = line.split(",", -1);
 
                 // Validate column count
                 if (fields.length != 4) {
