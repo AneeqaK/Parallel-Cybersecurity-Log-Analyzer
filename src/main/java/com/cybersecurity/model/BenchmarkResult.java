@@ -5,5 +5,6 @@ public class BenchmarkResult {
     private double serialTimeMs;
     private double cpuParallelTimeMs;
     private double cudaKernelTimeMs;
+    private double cudaEndToEndTimeMs;
 
 }
