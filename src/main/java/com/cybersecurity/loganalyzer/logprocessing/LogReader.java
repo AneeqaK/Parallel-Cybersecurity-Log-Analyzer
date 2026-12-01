@@ -98,14 +98,11 @@ if (hasEmptyField) {
                 // Extract and validate IP address
                 String sourceIp = fields[1].trim();
 
-                if (!sourceIp.matches(
-                    "^(\\d{1,3}\\.){3}\\d{1,3}$")) {
-
-                    result.addRejectedRow(line);
-                    result.addError("Invalid IP address: " + sourceIp);
-                    continue;
-                }
-
+               if (!isValidIPv4(sourceIp)) {
+    result.addRejectedRow(line);
+    result.addError("Invalid IP address: " + sourceIp);
+    continue;
+}
                 // Extract username and status
                 String username = fields[2].trim();
                 // Validate username
@@ -143,4 +140,33 @@ if (!status.equals("SUCCESS") && !status.equals("FAILED")) {
 
         return result;
     }
+    // Check whether an IP address is a valid IPv4 address
+private boolean isValidIPv4(String ip) {
+
+    String[] parts = ip.split("\\.", -1);
+
+    if (parts.length != 4) {
+        return false;
+    }
+
+    for (String part : parts) {
+
+        if (part.isEmpty()) {
+            return false;
+        }
+
+        try {
+            int number = Integer.parseInt(part);
+
+            if (number < 0 || number > 255) {
+                return false;
+            }
+
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    return true;
+}
 }
