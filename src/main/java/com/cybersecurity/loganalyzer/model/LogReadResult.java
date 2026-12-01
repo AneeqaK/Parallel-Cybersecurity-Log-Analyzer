@@ -41,4 +41,7 @@ public int getTotalRejectedRecords() {
 public int getTotalErrors() {
     return errors.size();
 }
+public int getTotalErrors() {
+    return errors.size();
+}
 }
