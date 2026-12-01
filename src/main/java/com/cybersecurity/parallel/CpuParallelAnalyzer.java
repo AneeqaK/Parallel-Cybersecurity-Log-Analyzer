@@ -16,7 +16,7 @@ public class CpuParallelAnalyzer {
                 Executors.newFixedThreadPool(4);
     }
 
-    public void startProcessing()
+    public void startProcessing() throws Exception
     {
         Callable<Integer> task =
                 () ->
@@ -61,9 +61,10 @@ public class CpuParallelAnalyzer {
         result =
                 executor.submit(task);
 
-        executor.shutdown();
         System.out.println(
-        result);
+                result.get());
+
+        executor.shutdown();
 
         System.out.println(
                 "Parallel Processing Completed");
