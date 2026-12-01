@@ -93,6 +93,12 @@ public class LogReader {
 
                 // Extract username and status
                 String username = fields[2].trim();
+                // Validate username
+if (username.isEmpty()) {
+    result.addRejectedRow(line);
+    result.addError("Username cannot be empty: " + line);
+    continue;
+}
                 String status = fields[3].trim().toUpperCase();
 
                 // Create LogEntry object
