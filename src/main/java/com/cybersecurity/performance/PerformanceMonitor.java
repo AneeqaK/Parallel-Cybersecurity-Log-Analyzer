@@ -1,1 +1,3 @@
-// Creates benchmark result object
+public double getSpeedup() {
+    return speedup;
+}
