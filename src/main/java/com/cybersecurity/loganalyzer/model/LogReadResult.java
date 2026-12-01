@@ -5,5 +5,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LogReadResult {
+private List<LogEntry> validRecords;
+private List<String> rejectedRows;
+private List<String> errors;
 
+public LogReadResult() {
+    this.validRecords = new ArrayList<>();
+    this.rejectedRows = new ArrayList<>();
+    this.errors = new ArrayList<>();
+}
+public void addValidRecord(LogEntry entry) {
+    validRecords.add(entry);
+}
 }
