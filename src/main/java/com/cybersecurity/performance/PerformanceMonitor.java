@@ -1,3 +1,3 @@
-public void setSpeedup(double speedup) {
-    this.speedup = speedup;
+public double getSpeedup() {
+    return speedup;
 }
