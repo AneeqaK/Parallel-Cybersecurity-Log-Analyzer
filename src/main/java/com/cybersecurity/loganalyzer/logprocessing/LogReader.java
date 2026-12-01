@@ -23,6 +23,9 @@ try {
        return result;
            }
 }
-catch (IOException e) {}
+catch (IOException e) {
+    result.addError("Unable to check file size: " + e.getMessage());
+    return result;
+}
     return result;
 }
