@@ -1,4 +1,4 @@
-public double calculateParallelTime(
+public double calculateCudaTime(
         long startTime,
         long endTime) {
 
