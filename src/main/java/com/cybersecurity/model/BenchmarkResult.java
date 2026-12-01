@@ -11,5 +11,6 @@ public class BenchmarkResult {
 
     private double speedup;
     private double throughput;
+    private double efficiency;
 
 }
