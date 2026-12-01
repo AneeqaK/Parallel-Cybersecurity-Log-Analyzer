@@ -1,6 +1,5 @@
-public double calculateCudaTime(
-        long startTime,
-        long endTime) {
+public boolean isValidTime(
+        double timeMs) {
 
-    return (endTime - startTime) / 1_000_000.0;
+    return timeMs > 0;
 }
