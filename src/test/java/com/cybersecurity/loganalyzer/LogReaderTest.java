@@ -7,6 +7,7 @@ public class LogReaderTest {
     public static void main(String[] args) {
 
         LogReader reader = new LogReader();
-
-    }
+        import java.nio.file.Path;
+        Path file =Path.of("test-data/sample.csv");
+        }
 }
