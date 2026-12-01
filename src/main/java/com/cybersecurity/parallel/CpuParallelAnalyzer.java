@@ -3,6 +3,9 @@ package com.cybersecurity.parallel;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * CPU Parallel Analyzer
+ */
 public class CpuParallelAnalyzer {
 
     private ExecutorService executor;
