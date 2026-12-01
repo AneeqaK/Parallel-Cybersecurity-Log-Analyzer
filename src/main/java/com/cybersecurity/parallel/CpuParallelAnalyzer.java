@@ -15,7 +15,7 @@ public class CpuParallelAnalyzer {
         executor =
                 Executors.newFixedThreadPool(4);
     }
-
+// Starts parallel log processing
     public void startProcessing()
     {
         System.out.println(
