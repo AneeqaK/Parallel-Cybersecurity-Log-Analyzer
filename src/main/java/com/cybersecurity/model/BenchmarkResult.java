@@ -7,4 +7,8 @@ public class BenchmarkResult {
     private double cudaKernelTimeMs;
     private double cudaEndToEndTimeMs;
 
+    private int threadCount;
+
+    private double speedup;
+
 }
