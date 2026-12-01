@@ -16,5 +16,9 @@ public LogReadResult readFile(Path file) {
         result.addError("Unsupported file format. Only CSV and TXT are allowed.");
          return result;
         }
+        // Check whether the file is empty
+try {
+    if (Files.size(file) == 0) {
+      
     return result;
 }
