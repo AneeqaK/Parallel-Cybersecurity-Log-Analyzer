@@ -9,4 +9,5 @@ import com.cybersecurity.loganalyzer.model.LogReadResult;
 
 public class LogReader {
     public LogReadResult readFile(Path file) {
+        LogReadResult result = new LogReadResult();
 }
