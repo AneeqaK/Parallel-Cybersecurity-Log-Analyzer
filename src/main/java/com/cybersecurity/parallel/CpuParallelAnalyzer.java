@@ -41,5 +41,7 @@ public class CpuParallelAnalyzer {
             System.out.println(
                     Thread.currentThread().getName());
         });
+
+        executor.shutdown();
     }
 }
