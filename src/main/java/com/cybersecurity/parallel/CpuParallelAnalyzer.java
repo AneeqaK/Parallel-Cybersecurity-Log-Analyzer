@@ -43,5 +43,8 @@ public class CpuParallelAnalyzer {
         });
 
         executor.shutdown();
+
+        System.out.println(
+                "Parallel Processing Completed");
     }
 }
