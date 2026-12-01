@@ -100,6 +100,12 @@ if (username.isEmpty()) {
     continue;
 }
                 String status = fields[3].trim().toUpperCase();
+                // Validate login status
+if (!status.equals("SUCCESS") && !status.equals("FAILED")) {
+    result.addRejectedRow(line);
+    result.addError("Invalid login status: " + status);
+    continue;
+}
 
                 // Create LogEntry object
                 LogEntry entry = new LogEntry(
