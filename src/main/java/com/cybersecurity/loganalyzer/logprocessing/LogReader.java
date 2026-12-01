@@ -1,3 +1,4 @@
+
 package com.cybersecurity.loganalyzer.logprocessing;
 
 import java.io.IOException;
@@ -38,12 +39,14 @@ public class LogReader {
             result.addError("Unable to check file size: " + e.getMessage());
             return result;
         }
-                // Read file using UTF-8 encoding
+
+        // Read file using UTF-8 encoding
         try {
             List<String> lines = Files.readAllLines(
                     file,
                     StandardCharsets.UTF_8
             );
+            System.out.println("Total lines read: " + lines.size());
 
         } catch (IOException e) {
             result.addError("Unable to read file: " + e.getMessage());
