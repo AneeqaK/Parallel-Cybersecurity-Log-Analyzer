@@ -8,5 +8,7 @@ public class Main {
     {
         SerialAnalyzer analyzer =
                 new SerialAnalyzer();
+
+        analyzer.analyze();
     }
 }
