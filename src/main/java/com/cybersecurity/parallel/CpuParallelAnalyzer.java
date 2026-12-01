@@ -45,7 +45,8 @@ public class CpuParallelAnalyzer {
         executor.execute(() ->
         {
             System.out.println(
-                    Thread.currentThread().getName());
+                    "Task 4 : "
+                    + Thread.currentThread().getName());
         });
 
         executor.shutdown();
