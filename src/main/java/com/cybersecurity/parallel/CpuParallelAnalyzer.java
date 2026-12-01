@@ -7,4 +7,10 @@ public class CpuParallelAnalyzer {
 
     private ExecutorService executor;
 
+    public CpuParallelAnalyzer()
+    {
+
+    }
+
 }
+
