@@ -1,5 +1,5 @@
-public boolean isValidTime(
-        double timeMs) {
+public String getSummary() {
 
-    return timeMs > 0;
+    return "Speedup: " + speedup +
+            ", Throughput: " + throughput;
 }
