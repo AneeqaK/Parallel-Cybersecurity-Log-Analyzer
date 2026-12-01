@@ -18,6 +18,9 @@ public class CpuParallelAnalyzer {
         System.out.println(
                 "Parallel Processing Started");
 
+        System.out.println(
+                "Thread Pool Size = 4");
+
         executor.execute(() ->
         {
             System.out.println(
