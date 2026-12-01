@@ -62,6 +62,8 @@ public class CpuParallelAnalyzer {
                 executor.submit(task);
 
         executor.shutdown();
+        System.out.println(
+        result);
 
         System.out.println(
                 "Parallel Processing Completed");
