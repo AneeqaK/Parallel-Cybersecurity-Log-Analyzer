@@ -1,3 +1,3 @@
-public void setThroughput(double throughput) {
-    this.throughput = throughput;
+public double getEfficiency() {
+    return efficiency;
 }
