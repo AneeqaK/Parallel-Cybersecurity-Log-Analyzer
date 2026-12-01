@@ -26,4 +26,7 @@ public void addRejectedRow(String row) {
 public void addError(String error) {
     errors.add(error);
 }
+public List<LogEntry> getValidRecords() {
+    return new ArrayList<>(validRecords);
+}
 }
