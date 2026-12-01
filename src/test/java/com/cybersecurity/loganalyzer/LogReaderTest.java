@@ -14,5 +14,6 @@ public class LogReaderTest {
         import java.nio.file.Path;
         Path file =Path.of("test-data/sample.csv");
         LogReadResult result = reader.readFile(file);
+        System.out.println("Log File Reading Test");
         }
 }
