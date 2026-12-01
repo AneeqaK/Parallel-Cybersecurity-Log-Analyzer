@@ -23,5 +23,6 @@ try {
        return result;
            }
 }
+catch (IOException e) {}
     return result;
 }
