@@ -1,31 +1,42 @@
+package com.cybersecurity.loganalyzer.logprocessing;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import com.cybersecurity.loganalyzer.model.LogReadResult;
 
-public LogReadResult readFile(Path file) {
+public class LogReader {
 
-    LogReadResult result = new LogReadResult();
+    public LogReadResult readFile(Path file) {
 
-    // Check whether the file path is valid
-    if (file == null || !Files.exists(file)) {
-        result.addError("File does not exist: " + file);
+        LogReadResult result = new LogReadResult();
+
+        // Check whether the file path is valid
+        if (file == null || !Files.exists(file)) {
+            result.addError("File does not exist: " + file);
+            return result;
+        }
+
+        // Check supported file formats
+        String fileName = file.toString().toLowerCase();
+
+        if (!fileName.endsWith(".csv") && !fileName.endsWith(".txt")) {
+            result.addError("Unsupported file format. Only CSV and TXT are allowed.");
+            return result;
+        }
+
+        // Check whether the file is empty
+        try {
+            if (Files.size(file) == 0) {
+                result.addError("The selected file is empty.");
+                return result;
+            }
+        } catch (IOException e) {
+            result.addError("Unable to check file size: " + e.getMessage());
+            return result;
+        }
+
         return result;
     }
- // Check supported file formats
-    String fileName = file.toString().toLowerCase();
-     if (!fileName.endsWith(".csv") && !fileName.endsWith(".txt")) 
-        {
-        result.addError("Unsupported file format. Only CSV and TXT are allowed.");
-         return result;
-        }
-        // Check whether the file is empty
-try {
-    if (Files.size(file) == 0) {
-      result.addError("The selected file is empty.");
-       return result;
-           }
-}
-catch (IOException e) {
-    result.addError("Unable to check file size: " + e.getMessage());
-    return result;
-}
-    return result;
 }
