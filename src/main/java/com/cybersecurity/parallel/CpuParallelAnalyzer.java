@@ -16,8 +16,12 @@ public class CpuParallelAnalyzer {
     public void startProcessing()
     {
         System.out.println(
-        "Parallel Processing Started");
+                "Parallel Processing Started");
 
+        executor.execute(() ->
+        {
+            System.out.println(
+                    Thread.currentThread().getName());
+        });
     }
-
 }
