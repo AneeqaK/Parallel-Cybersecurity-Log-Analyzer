@@ -1,3 +1,4 @@
-public void setHardwareDescription(String hardwareDescription) {
-    this.hardwareDescription = hardwareDescription;
+@Override
+public String toString() {
+    return "BenchmarkResult";
 }
