@@ -1,16 +1,12 @@
-package com.cybersecurity.loganalyzer.logprocessing;
+public LogReadResult readFile(Path file) {
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+    LogReadResult result = new LogReadResult();
 
-import com.cybersecurity.loganalyzer.model.LogEntry;
-import com.cybersecurity.loganalyzer.model.LogReadResult;
-
-public class LogReader {
-    public LogReadResult readFile(Path file) {
-        LogReadResult result = new LogReadResult();
+    // Check whether the file path is valid
+    if (file == null || !Files.exists(file)) {
+        result.addError("File does not exist: " + file);
+        return result;
+    }
 
     return result;
-}
 }
