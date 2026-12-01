@@ -60,7 +60,7 @@ public class CpuParallelAnalyzer {
         });
 
         result =
-                executor.submit(task);
+                executor.submit(task);// Submit Task
 
         System.out.println(
         "Thread Result = "
