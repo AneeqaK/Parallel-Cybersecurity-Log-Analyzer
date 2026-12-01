@@ -50,6 +50,11 @@ public class LogReader {
     String line = lines.get(i);
 
 String[] fields = line.split(",");
+if (fields.length != 4) {
+    result.addRejectedRow(line);
+    result.addError("Invalid number of columns: " + line);
+    continue;
+}
 
 System.out.println("Timestamp: " + fields[0]);
 System.out.println("Source IP: " + fields[1]);
