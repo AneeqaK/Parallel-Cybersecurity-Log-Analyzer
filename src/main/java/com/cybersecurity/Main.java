@@ -19,5 +19,8 @@ public class Main {
                 new CpuParallelAnalyzer();
 
         parallel.startProcessing();
+
+        System.out.println(
+                "Application Finished");
     }
 }
