@@ -61,6 +61,21 @@ public class LogReader {
 
                 String line = lines.get(i);
                 String[] fields = line.split(",", -1);
+                // Check for empty required fields
+boolean hasEmptyField = false;
+
+for (String field : fields) {
+    if (field.trim().isEmpty()) {
+        hasEmptyField = true;
+        break;
+    }
+}
+
+if (hasEmptyField) {
+    result.addRejectedRow(line);
+    result.addError("Missing required field: " + line);
+    continue;
+}
 
                 // Validate column count
                 if (fields.length != 4) {
