@@ -1,4 +1,4 @@
-
+﻿
 package com.cybersecurity.loganalyzer.logprocessing;
 
 import java.io.IOException;
@@ -56,9 +56,9 @@ public class LogReader {
 
             System.out.println("Total lines read: " + lines.size());
             // Validate CSV header
-String expectedHeader = "timestamp,sourcEip,username,status";
+String expectedHeader = "timestamp,sourceIp,username,status";
 
-String actualHeader = lines.get(0).trim();
+String actualHeader = lines.get(0).replace("\uFEFF", "").trim();
 
 if (!actualHeader.equalsIgnoreCase(expectedHeader)) {
     result.addError("Invalid CSV header. Expected: timestamp,sourceIp,username,status");
@@ -179,3 +179,4 @@ private boolean isValidIPv4(String ip) {
     return true;
 }
 }
+
