@@ -1,3 +1,6 @@
-public double getCpuParallelTimeMs() {
-    return cpuParallelTimeMs;
+public void setCpuParallelTimeMs(
+        double cpuParallelTimeMs) {
+
+    this.cpuParallelTimeMs =
+            cpuParallelTimeMs;
 }
