@@ -1,5 +1,7 @@
 public String getSummary() {
 
     return "Speedup: " + speedup +
-            ", Throughput: " + throughput;
+            ", Throughput: " + throughput +
+            ", Efficiency: " + efficiency;
 }
+
