@@ -16,4 +16,7 @@ public class BenchmarkResult {
     private boolean cudaAvailable;
     private String hardwareDescription;
 
+    public BenchmarkResult() {
+
+    }
 }
