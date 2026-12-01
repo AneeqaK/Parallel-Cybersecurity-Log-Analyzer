@@ -1,3 +1,3 @@
-public void setEfficiency(double efficiency) {
-    this.efficiency = efficiency;
+public boolean isCudaAvailable() {
+    return cudaAvailable;
 }
