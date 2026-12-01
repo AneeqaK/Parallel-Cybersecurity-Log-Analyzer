@@ -1,3 +1,3 @@
-public double getEfficiency() {
-    return efficiency;
+public void setEfficiency(double efficiency) {
+    this.efficiency = efficiency;
 }
