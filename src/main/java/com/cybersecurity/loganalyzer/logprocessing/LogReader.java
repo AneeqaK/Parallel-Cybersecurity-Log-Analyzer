@@ -14,5 +14,6 @@ public LogReadResult readFile(Path file) {
      if (!fileName.endsWith(".csv") && !fileName.endsWith(".txt")) 
         {
         result.addError("Unsupported file format. Only CSV and TXT are allowed.");
+         return result;
     return result;
 }
