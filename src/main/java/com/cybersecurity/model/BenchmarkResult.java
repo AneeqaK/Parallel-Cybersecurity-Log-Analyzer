@@ -1,3 +1,3 @@
-public void setCudaAvailable(boolean cudaAvailable) {
-    this.cudaAvailable = cudaAvailable;
+public String getHardwareDescription() {
+    return hardwareDescription;
 }
