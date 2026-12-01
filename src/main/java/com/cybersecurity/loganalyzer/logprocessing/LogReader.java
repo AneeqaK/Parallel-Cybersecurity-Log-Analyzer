@@ -56,6 +56,8 @@ if (fields.length != 4) {
     result.addError("Invalid number of columns: " + line);
     continue;
 }
+LocalDateTime timestamp =
+        LocalDateTime.parse(fields[0]);
 
 System.out.println("Timestamp: " + fields[0]);
 System.out.println("Source IP: " + fields[1]);
