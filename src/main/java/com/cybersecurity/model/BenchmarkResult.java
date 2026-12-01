@@ -10,5 +10,6 @@ public class BenchmarkResult {
     private int threadCount;
 
     private double speedup;
+    private double throughput;
 
 }
