@@ -55,6 +55,15 @@ public class LogReader {
             );
 
             System.out.println("Total lines read: " + lines.size());
+            // Validate CSV header
+String expectedHeader = "timestamp,sourcEip,username,status";
+
+String actualHeader = lines.get(0).trim();
+
+if (!actualHeader.equalsIgnoreCase(expectedHeader)) {
+    result.addError("Invalid CSV header. Expected: timestamp,sourceIp,username,status");
+    return result;
+}
 
             // Skip CSV header
             for (int i = 1; i < lines.size(); i++) {
