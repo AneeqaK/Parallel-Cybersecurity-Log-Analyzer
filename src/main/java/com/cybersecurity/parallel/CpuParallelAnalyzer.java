@@ -13,4 +13,9 @@ public class CpuParallelAnalyzer {
                 Executors.newFixedThreadPool(4);
     }
 
+    public void startProcessing()
+    {
+
+    }
+
 }
