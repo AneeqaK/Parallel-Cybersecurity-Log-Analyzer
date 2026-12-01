@@ -1,13 +1,12 @@
-
 package com.cybersecurity.loganalyzer.logprocessing;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-
 import com.cybersecurity.loganalyzer.model.LogReadResult;
+
+import com.cybersecurity.loganalyzer.model.LogEntry;
 
 public class LogReader {
 
@@ -47,6 +46,10 @@ public class LogReader {
                     StandardCharsets.UTF_8
             );
             System.out.println("Total lines read: " + lines.size());
+            for (int i = 1; i < lines.size(); i++) {
+    String line = lines.get(i);
+    System.out.println("Log Record: " + line);
+}
 
         } catch (IOException e) {
             result.addError("Unable to read file: " + e.getMessage());
