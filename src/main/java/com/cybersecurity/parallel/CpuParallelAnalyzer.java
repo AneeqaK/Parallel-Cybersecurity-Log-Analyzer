@@ -5,4 +5,6 @@ import java.util.concurrent.Executors;
 
 public class CpuParallelAnalyzer {
 
+    private ExecutorService executor;
+
 }
