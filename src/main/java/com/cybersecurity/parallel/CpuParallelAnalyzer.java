@@ -64,7 +64,7 @@ public class CpuParallelAnalyzer {
 
         System.out.println(
         "Thread Result = "
-                + result.get());
+                + result.get());// Retrieve Result
         
 
         executor.shutdown();
