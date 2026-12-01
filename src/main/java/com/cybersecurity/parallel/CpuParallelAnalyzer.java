@@ -9,8 +9,8 @@ public class CpuParallelAnalyzer {
 
     public CpuParallelAnalyzer()
     {
-
+        executor =
+                Executors.newFixedThreadPool(4);
     }
 
 }
-
