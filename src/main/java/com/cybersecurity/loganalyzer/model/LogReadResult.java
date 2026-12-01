@@ -32,4 +32,7 @@ public List<String> getRejectedRows() {
 public List<String> getErrors() {
     return new ArrayList<>(errors);
 }
+public int getTotalValidRecords() {
+    return validRecords.size();
+}
 }
