@@ -20,5 +20,7 @@ public class LogReaderTest {
         result.getTotalValidRecords());
         System.out.println("Rejected Records: " +
         result.getTotalRejectedRecords());
+        System.out.println("Total Errors: " +
+        result.getTotalErrors());
         }
 }
