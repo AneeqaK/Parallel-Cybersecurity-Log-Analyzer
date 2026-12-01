@@ -23,4 +23,7 @@ public void addValidRecord(LogEntry entry) {
 public void addRejectedRow(String row) {
     rejectedRows.add(row);
 }
+public void addError(String error) {
+    errors.add(error);
+}
 }
