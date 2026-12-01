@@ -18,6 +18,7 @@ public class CpuParallelAnalyzer {
 
     public void startProcessing() throws Exception
     {
+        // Callable Task
         Callable<Integer> task =
                 () ->
                 {
