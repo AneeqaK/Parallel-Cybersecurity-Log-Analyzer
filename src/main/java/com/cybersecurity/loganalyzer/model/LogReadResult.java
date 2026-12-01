@@ -35,4 +35,7 @@ public List<String> getErrors() {
 public int getTotalValidRecords() {
     return validRecords.size();
 }
+public int getTotalRejectedRecords() {
+    return rejectedRows.size();
+}
 }
