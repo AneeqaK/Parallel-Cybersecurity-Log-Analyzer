@@ -56,8 +56,15 @@ if (fields.length != 4) {
     result.addError("Invalid number of columns: " + line);
     continue;
 }
-LocalDateTime timestamp =
-        LocalDateTime.parse(fields[0]);
+    LocalDateTime timestamp;
+
+try {
+    timestamp = LocalDateTime.parse(fields[0].trim());
+} catch (Exception e) {
+    result.addRejectedRow(line);
+    result.addError("Invalid timestamp: " + fields[0]);
+    continue;
+}
         String sourceIp = fields[1];
         String username = fields[2];
         String status = fields[3].trim().toUpperCase();
