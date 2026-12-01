@@ -3,6 +3,8 @@ package com.cybersecurity.loganalyzer.logprocessing;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 import com.cybersecurity.loganalyzer.model.LogReadResult;
 
@@ -34,6 +36,17 @@ public class LogReader {
             }
         } catch (IOException e) {
             result.addError("Unable to check file size: " + e.getMessage());
+            return result;
+        }
+                // Read file using UTF-8 encoding
+        try {
+            List<String> lines = Files.readAllLines(
+                    file,
+                    StandardCharsets.UTF_8
+            );
+
+        } catch (IOException e) {
+            result.addError("Unable to read file: " + e.getMessage());
             return result;
         }
 
