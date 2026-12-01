@@ -16,5 +16,7 @@ public class LogReaderTest {
         System.out.println("Log File Reading Test");
         System.out.println("---------------------");
         System.out.println(result);
+        System.out.println("Valid Records: " +
+        result.getTotalValidRecords());
         }
 }
