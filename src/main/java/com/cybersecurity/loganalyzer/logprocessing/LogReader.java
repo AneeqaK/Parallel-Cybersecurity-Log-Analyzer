@@ -58,6 +58,7 @@ if (fields.length != 4) {
 }
 LocalDateTime timestamp =
         LocalDateTime.parse(fields[0]);
+        String sourceIp = fields[1];
 
 System.out.println("Timestamp: " + fields[0]);
 System.out.println("Source IP: " + fields[1]);
