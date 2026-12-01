@@ -29,4 +29,7 @@ public List<LogEntry> getValidRecords() {
 public List<String> getRejectedRows() {
     return new ArrayList<>(rejectedRows);
 }
+public List<String> getErrors() {
+    return new ArrayList<>(errors);
+}
 }
