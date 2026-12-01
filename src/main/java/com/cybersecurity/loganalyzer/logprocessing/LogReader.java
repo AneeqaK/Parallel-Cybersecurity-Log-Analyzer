@@ -61,6 +61,11 @@ LocalDateTime timestamp =
         String sourceIp = fields[1];
         String username = fields[2];
         String status = fields[3].trim().toUpperCase();
+        LogEntry entry = new LogEntry(
+        timestamp, sourceIp, username, status, line
+);
+
+result.addValidRecord(entry);
 
 System.out.println("Timestamp: " + fields[0]);
 System.out.println("Source IP: " + fields[1]);
