@@ -48,7 +48,16 @@ public class LogReader {
             System.out.println("Total lines read: " + lines.size());
             for (int i = 1; i < lines.size(); i++) {
     String line = lines.get(i);
-    System.out.println("Log Record: " + line);
+
+String[] fields = line.split(",");
+
+System.out.println("Timestamp: " + fields[0]);
+System.out.println("Source IP: " + fields[1]);
+System.out.println("Username: " + fields[2]);
+System.out.println("Status: " + fields[3]);
+
+System.out.println("--------------------");
+
 }
 
         } catch (IOException e) {
