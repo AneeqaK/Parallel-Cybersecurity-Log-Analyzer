@@ -44,4 +44,12 @@ public int getTotalErrors() {
 public int getTotalRecords() {
     return validRecords.size() + rejectedRows.size();
 }
+@Override
+public String toString() {
+    return "LogReadResult{" +
+            "validRecords=" + validRecords.size() +
+            ", rejectedRows=" + rejectedRows.size() +
+            ", errors=" + errors.size() +
+            '}';
+}
 }
