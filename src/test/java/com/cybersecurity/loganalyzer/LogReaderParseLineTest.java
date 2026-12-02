@@ -118,6 +118,11 @@ public class LogReaderParseLineTest {
         String nullLine = null;
 
         System.out.println("\nNull Log Record Test:");
+                // IPv4 lower boundary test
+        String lowerBoundaryIpLine =
+                "2026-12-02T11:00:00,0.0.0.0,admin,SUCCESS";
+
+        System.out.println("\nIPv4 Lower Boundary Test:");
                 try {
             reader.parseLine(nullLine);
             System.out.println("Test Failed: Null record was accepted.");
