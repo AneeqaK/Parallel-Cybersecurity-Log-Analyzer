@@ -22,4 +22,7 @@ public class Alert {
 public String getRuleId() {
     return ruleId;
 }
+public String getSeverity() {
+    return severity;
+}
 }
