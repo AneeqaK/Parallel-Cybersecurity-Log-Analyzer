@@ -249,7 +249,6 @@ public class LogReaderParseLineTest {
                 "2026-12-02T11:35:00,192.168.1,admin,SUCCESS";
 
         System.out.println("\nIPv4 Missing Octet Test:");
-
         try {
             reader.parseLine(missingOctetIpLine);
             System.out.println("Test Failed: Incomplete IP address was accepted.");
