@@ -45,6 +45,9 @@ public int getSuccessfulLogins() {
 public List<Alert> getAlerts() {
     return alerts;
 }
+public List<String> getSuspiciousIps() {
+    return suspiciousIps;
+}
 
     
 
