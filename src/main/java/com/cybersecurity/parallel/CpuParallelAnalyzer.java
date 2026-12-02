@@ -35,6 +35,7 @@ public class CpuParallelAnalyzer {
     public void startProcessing() throws Exception
     {
         int startIndex = 0;
+        int endIndex = chunkSize;
         // Start Parallel Processing
 
         // Callable Task
