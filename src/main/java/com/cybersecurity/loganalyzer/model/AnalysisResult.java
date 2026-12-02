@@ -15,6 +15,12 @@ public class AnalysisResult {
     private long processingTimeNanos;
     private String status;
     private String message;
+    public AnalysisResult(String engineName, int totalEntries,
+                      int failedLogins, int successfulLogins,
+                      List<Alert> alerts, List<String> suspiciousIps,
+                      long processingTimeNanos, String status,
+                      String message) {
+}
 
 
     
