@@ -225,23 +225,7 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-                // Whitespace handling test
-        String whitespaceLine =
-                " 2026-12-02T11:20:00 , 192.168.1.20 , admin , SUCCESS ";
-
-        System.out.println("\nWhitespace Handling Test:");
-
-        try {
-            LogEntry whitespaceEntry = reader.parseLine(whitespaceLine);
-
-            System.out.println("Parsed IP: " + whitespaceEntry.getSourceIp());
-            System.out.println("Parsed Username: " + whitespaceEntry.getUsername());
-            System.out.println("Test Passed: Extra spaces handled successfully.");
-
-        } catch (IllegalArgumentException e) {
-            System.out.println("Test Failed: " + e.getMessage());
-        }
-                // Whitespace handling test
+       
     
 
         System.out.println("\nWhitespace Handling Test:");
