@@ -98,6 +98,18 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+                // Incorrect number of columns test
+        String incorrectColumnsLine =
+                "2026-12-01T10:45:30,192.168.1.10,admin";
+
+        System.out.println("\nIncorrect Number of Columns Test:");
+
+        try {
+            reader.parseLine(incorrectColumnsLine);
+            System.out.println("Test Failed: Incorrect columns were accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
     }
 
 }
