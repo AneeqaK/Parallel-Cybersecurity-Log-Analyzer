@@ -34,6 +34,7 @@ public class CpuParallelAnalyzer {
      */
     public void startProcessing() throws Exception
     {
+        int startIndex = 0;
         // Start Parallel Processing
 
         // Callable Task
