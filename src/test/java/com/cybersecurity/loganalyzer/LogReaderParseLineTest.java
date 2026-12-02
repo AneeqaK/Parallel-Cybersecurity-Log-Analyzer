@@ -171,7 +171,6 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-
         // 15. Whitespace handling test
         String whitespaceLine =
                 " 2026-12-02T11:20:00 , 192.168.1.20 , admin , SUCCESS ";
