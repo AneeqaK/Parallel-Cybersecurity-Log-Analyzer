@@ -1,3 +1,1 @@
-public void setDatasetSize(int datasetSize) {
-    this.datasetSize = datasetSize;
-}
+private int recordCount;
