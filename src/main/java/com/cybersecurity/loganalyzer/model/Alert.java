@@ -28,6 +28,11 @@ if (eventCount < 0) {
 if (sourceIp == null || sourceIp.isBlank()) {
     throw new IllegalArgumentException("Source IP cannot be empty.");
 }
+if (username == null || username.isBlank()) {
+    throw new IllegalArgumentException("Username cannot be empty.");
+}
+
+
                 this.ruleId = ruleId;
                 this.severity = severity;
                 this.sourceIp = sourceIp.trim();
