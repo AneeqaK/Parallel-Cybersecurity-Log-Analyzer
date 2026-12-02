@@ -21,6 +21,7 @@ public class CpuParallelAnalyzer {
     private int totalThreads = 4;
     private int chunkSize;
     private Future<Integer> result1;
+    private Future<Integer> result2;
 
     private int totalSuspiciousLogs;
     public CpuParallelAnalyzer()
