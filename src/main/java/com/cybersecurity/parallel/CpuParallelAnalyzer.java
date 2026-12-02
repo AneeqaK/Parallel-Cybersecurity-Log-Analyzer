@@ -53,6 +53,11 @@ public class CpuParallelAnalyzer {
         {
             return 100;
         };
+        Callable<Integer> task2 =
+        () ->
+        {
+            return 120;
+        };
     {
         int startIndex = 0;
         int endIndex = chunkSize;
