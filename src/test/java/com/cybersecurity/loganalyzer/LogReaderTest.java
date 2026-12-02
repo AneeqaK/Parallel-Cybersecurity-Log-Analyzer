@@ -39,5 +39,19 @@ public class LogReaderTest {
         for (String error : result.getErrors()) {
             System.out.println(error);
         }
+                // Missing file test
+        System.out.println("\nMissing File Test:");
+
+        Path missingFile = Path.of("test-data/missing.csv");
+
+        LogReadResult missingResult = reader.readFile(missingFile);
+
+        System.out.println(missingResult);
+
+        if (missingResult.getTotalErrors() > 0) {
+            System.out.println("Test Passed: Missing file detected.");
+        } else {
+            System.out.println("Test Failed: Missing file was accepted.");
+        }
     }
 }
