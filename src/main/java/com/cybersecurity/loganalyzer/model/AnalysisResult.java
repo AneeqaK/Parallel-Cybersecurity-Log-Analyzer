@@ -24,6 +24,7 @@ public class AnalysisResult {
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
                         this.successfulLogins = successfulLogins;
+                        this.alerts = alerts;
 }
 
 
