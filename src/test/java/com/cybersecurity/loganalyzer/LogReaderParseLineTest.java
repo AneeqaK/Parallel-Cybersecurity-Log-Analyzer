@@ -114,7 +114,10 @@ public class LogReaderParseLineTest {
         String emptyLine = "";
 
         System.out.println("\nEmpty Log Record Test:");
+        // Null log record test
+        String nullLine = null;
 
+        System.out.println("\nNull Log Record Test:");
         try {
             reader.parseLine(emptyLine);
             System.out.println("Test Failed: Empty record was accepted.");
