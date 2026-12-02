@@ -2,7 +2,6 @@ package com.cybersecurity.loganalyzer;
 import com.cybersecurity.loganalyzer.model.LogEntry;
 import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 
-
 public class LogReaderParseLineTest {
 
     public static void main(String[] args) {
@@ -17,8 +16,22 @@ public class LogReaderParseLineTest {
 
         System.out.println("Sample Log Record:");
         System.out.println(validLine);
+
         LogEntry entry = reader.parseLine(validLine);
 
-System.out.println("Parsed Username: " + entry.getUsername());
+        System.out.println("Parsed Username: " + entry.getUsername());
+
+        // Invalid IP address test
+        String invalidIpLine =
+                "2026-12-01T10:20:30,999.168.1.10,admin,SUCCESS";
+
+        System.out.println("\nInvalid IP Address Test:");
+
+        try {
+            reader.parseLine(invalidIpLine);
+            System.out.println("Test Failed: Invalid IP was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
     }
 }
