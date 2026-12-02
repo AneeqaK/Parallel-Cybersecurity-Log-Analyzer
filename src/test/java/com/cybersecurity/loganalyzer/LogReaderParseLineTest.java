@@ -3,7 +3,7 @@ import com.cybersecurity.loganalyzer.model.LogEntry;
 import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 
 public class LogReaderParseLineTest {
-    public static void main(String[] args) {
+        public static void main(String[] args) {
 
         LogReader reader = new LogReader();
 
