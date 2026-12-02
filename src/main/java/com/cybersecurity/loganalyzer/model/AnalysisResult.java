@@ -20,6 +20,9 @@ public class AnalysisResult {
                       List<Alert> alerts, List<String> suspiciousIps,
                       long processingTimeNanos, String status,
                       String message) {
+                        if (engineName == null || engineName.isBlank()) {
+    throw new IllegalArgumentException("Engine name cannot be empty.");
+}
                         this.engineName = engineName;
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
