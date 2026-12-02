@@ -1,7 +1,1 @@
-@Override
-public String toString() {
-    return "BenchmarkResult{" +
-            "speedup=" + speedup +
-            ", throughput=" + throughput +
-            '}';
-}
+private String benchmarkStatus;
