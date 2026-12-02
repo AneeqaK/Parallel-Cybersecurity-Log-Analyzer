@@ -124,6 +124,14 @@ public class LogReaderParseLineTest {
 
         System.out.println("\nIPv4 Lower Boundary Test:");
                 try {
+            LogEntry lowerEntry = reader.parseLine(lowerBoundaryIpLine);
+
+            System.out.println("Parsed IP: " + lowerEntry.getSourceIp());
+            System.out.println("Test Passed: Lower boundary IP accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        }
+                try {
             reader.parseLine(nullLine);
             System.out.println("Test Failed: Null record was accepted.");
         }
