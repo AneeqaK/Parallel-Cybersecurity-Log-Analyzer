@@ -21,6 +21,9 @@ if (severity == null ||
      !severity.equalsIgnoreCase(HIGH))) {
     throw new IllegalArgumentException("Invalid alert severity.");
 }
+if (eventCount < 0) {
+    throw new IllegalArgumentException("Event count cannot be negative.");
+}
                 this.ruleId = ruleId;
                 this.severity = severity;
                 this.sourceIp = sourceIp;
