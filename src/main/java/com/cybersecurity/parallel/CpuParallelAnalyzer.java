@@ -5,10 +5,15 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 
+/**
+ * CPU Parallel Analyzer
+ */
 public class CpuParallelAnalyzer {
 
     private ExecutorService executor;
     private Future<Integer> result;
+
+    private int totalLogs = 10000;
 
     public CpuParallelAnalyzer()
     {
@@ -16,17 +21,29 @@ public class CpuParallelAnalyzer {
                 Executors.newFixedThreadPool(4);
     }
 
+    /**
+     * Executes parallel processing
+     */
     public void startProcessing() throws Exception
     {
+        // Start Parallel Processing
+
         // Callable Task
         Callable<Integer> task =
                 () ->
                 {
-                    return 10;
+                    int count = 0;
+
+                    for(int i=0;i<1000;i++)
+                    {
+                        count++;
+                    }
+
+                    return count;
                 };
 
         System.out.println(
-                "Parallel Processing Started");
+                "=== Parallel Processing Started ===");
 
         System.out.println(
                 "Thread Pool Size = 4");
@@ -59,17 +76,20 @@ public class CpuParallelAnalyzer {
                     + Thread.currentThread().getName());
         });
 
+        // Submit Task
         result =
-                executor.submit(task);// Submit Task
+                executor.submit(task);
 
+        // Retrieve Result
         System.out.println(
-        "Thread Result = "
-                + result.get());// Retrieve Result
-        
+                "Thread Result = "
+                        + result.get());
 
         executor.shutdown();
 
+        // End Parallel Processing
         System.out.println(
-                "Parallel Processing Completed");// Start Parallel Processing
+                "=== Parallel Processing Completed ===");
     }
+
 }
