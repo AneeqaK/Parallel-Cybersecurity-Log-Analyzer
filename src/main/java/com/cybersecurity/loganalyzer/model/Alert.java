@@ -37,4 +37,7 @@ public String getDescription() {
 public int getEventCount() {
     return eventCount;
 }
+public boolean isHighSeverity() {
+    return HIGH.equals(severity);
+}
 }
