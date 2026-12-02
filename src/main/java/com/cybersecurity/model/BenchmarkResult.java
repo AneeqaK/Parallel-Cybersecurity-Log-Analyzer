@@ -1,1 +1,3 @@
-private String benchmarkStatus;
+public String getBenchmarkStatus() {
+    return benchmarkStatus;
+}
