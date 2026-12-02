@@ -27,7 +27,8 @@ if (eventCount < 0) {
 }
                 this.ruleId = ruleId;
                 this.severity = severity;
-                this.sourceIp = sourceIp;
+                this.sourceIp = sourceIp.trim();
+              
                 this.username = username;
                 this.description = description;
                 this.eventCount = eventCount;
