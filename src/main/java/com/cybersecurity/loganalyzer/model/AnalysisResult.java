@@ -28,6 +28,7 @@ public class AnalysisResult {
                         this.suspiciousIps = suspiciousIps;
                         this.processingTimeNanos = processingTimeNanos;
                         this.status = status;
+                        this.message = message;
 }
 
 
