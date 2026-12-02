@@ -9,4 +9,5 @@ public class Alert {
     private String sourceIp;
     private String username;
     private String description;
+    private int eventCount;
 }
