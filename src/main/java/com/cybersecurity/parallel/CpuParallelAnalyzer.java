@@ -181,3 +181,6 @@ result4 = executor.submit(task4);
                 "=== Parallel Processing Completed ===");
     }
 }
+System.out.println(
+        "Total Suspicious Logs = "
+                + totalSuspiciousLogs);
