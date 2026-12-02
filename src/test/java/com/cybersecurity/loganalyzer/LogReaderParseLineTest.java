@@ -4,11 +4,8 @@ import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 
 public class LogReaderParseLineTest {
         public static void main(String[] args) {
-
         LogReader reader = new LogReader();
-
         System.out.println("Log Reader Parse Line Testing");
-
         // 1. Valid log record test
         String validLine =
                 "2026-12-01T10:15:30,192.168.1.10,admin,SUCCESS";
