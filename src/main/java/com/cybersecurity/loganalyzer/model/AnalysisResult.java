@@ -51,6 +51,9 @@ public List<String> getSuspiciousIps() {
 public long getProcessingTimeNanos() {
     return processingTimeNanos;
 }
+public String getStatus() {
+    return status;
+}
 
     
 
