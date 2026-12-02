@@ -1,26 +1,30 @@
+
 package com.cybersecurity.loganalyzer;
 
 import com.cybersecurity.loganalyzer.model.LogEntry;
 import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 
 public class LogReaderParseLineTest {
+
     public static void main(String[] args) {
 
         LogReader reader = new LogReader();
 
         System.out.println("Log Reader Parse Line Testing");
 
-        // Valid sample log record
+        // Valid log record test
         String validLine =
                 "2026-12-01T10:15:30,192.168.1.10,admin,SUCCESS";
 
         System.out.println("\nValid Log Record Test:");
-        System.out.println(validLine);
 
-        LogEntry entry = reader.parseLine(validLine);
-
-        System.out.println("Parsed Username: " + entry.getUsername());
-        System.out.println("Test Passed: Valid record parsed successfully.");
+        try {
+            LogEntry entry = reader.parseLine(validLine);
+            System.out.println("Parsed Username: " + entry.getUsername());
+            System.out.println("Test Passed: Valid record parsed successfully.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        }
 
         // Invalid IP address test
         String invalidIpLine =
@@ -114,24 +118,20 @@ public class LogReaderParseLineTest {
         }
 
         // Empty log record test
-        String emptyLine = "";
-
         System.out.println("\nEmpty Log Record Test:");
 
         try {
-            reader.parseLine(emptyLine);
+            reader.parseLine("");
             System.out.println("Test Failed: Empty record was accepted.");
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
         // Null log record test
-        String nullLine = null;
-
         System.out.println("\nNull Log Record Test:");
 
         try {
-            reader.parseLine(nullLine);
+            reader.parseLine(null);
             System.out.println("Test Failed: Null record was accepted.");
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
@@ -145,7 +145,6 @@ public class LogReaderParseLineTest {
 
         try {
             LogEntry lowerEntry = reader.parseLine(lowerBoundaryIpLine);
-
             System.out.println("Parsed IP: " + lowerEntry.getSourceIp());
             System.out.println("Test Passed: Lower boundary IP accepted.");
         } catch (IllegalArgumentException e) {
@@ -157,16 +156,16 @@ public class LogReaderParseLineTest {
                 "2026-12-02T11:05:00,255.255.255.255,admin,SUCCESS";
 
         System.out.println("\nIPv4 Upper Boundary Test:");
+
         try {
             LogEntry upperEntry = reader.parseLine(upperBoundaryIpLine);
-
             System.out.println("Parsed IP: " + upperEntry.getSourceIp());
             System.out.println("Test Passed: Upper boundary IP accepted.");
-
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-                // IPv4 invalid upper boundary test
+
+        // IPv4 invalid upper boundary test
         String invalidUpperIpLine =
                 "2026-12-02T11:10:00,255.255.255.256,admin,SUCCESS";
 
@@ -178,18 +177,21 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // IPv4 invalid lower boundary test
+
+        // IPv4 invalid lower boundary test
         String invalidLowerIpLine =
                 "2026-12-02T11:15:00,-1.0.0.0,admin,SUCCESS";
 
         System.out.println("\nIPv4 Invalid Lower Boundary Test:");
+
         try {
             reader.parseLine(invalidLowerIpLine);
             System.out.println("Test Failed: Invalid lower boundary IP was accepted.");
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // Whitespace handling test
+
+        // Whitespace handling test
         String whitespaceLine =
                 " 2026-12-02T11:20:00 , 192.168.1.20 , admin , SUCCESS ";
 
@@ -197,14 +199,14 @@ public class LogReaderParseLineTest {
 
         try {
             LogEntry whitespaceEntry = reader.parseLine(whitespaceLine);
-
             System.out.println("Parsed IP: " + whitespaceEntry.getSourceIp());
             System.out.println("Parsed Username: " + whitespaceEntry.getUsername());
             System.out.println("Test Passed: Extra spaces handled successfully.");
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-                // Login status normalization test
+
+        // Login status normalization test
         String lowercaseStatusLine =
                 "2026-12-02T11:25:00,192.168.1.30,admin,success";
 
@@ -212,52 +214,17 @@ public class LogReaderParseLineTest {
 
         try {
             LogEntry statusEntry = reader.parseLine(lowercaseStatusLine);
-
             System.out.println("Normalized Status: " + statusEntry.getStatus());
 
             if ("SUCCESS".equals(statusEntry.getStatus())) {
                 System.out.println("Test Passed: Login status normalized successfully.");
-            } 
-            else {
+            } else {
                 System.out.println("Test Failed: Login status was not normalized.");
             }
-
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-               // Failed login status normalization test
-        String failedStatusLine =
-                "2026-12-02T11:30:00,192.168.1.40,guest,failed";
 
-        System.out.println("\nFailed Status Normalization Test:");
-
-        try {
-            LogEntry failedEntry = reader.parseLine(failedStatusLine);
-
-            System.out.println("Normalized Status: " + failedEntry.getStatus());
-
-            if ("FAILED".equals(failedEntry.getStatus())) {
-                System.out.println("Test Passed: Failed status normalized successfully.");
-            } else {
-                System.out.println("Test Failed: Status was not normalized.");
-            }
-
-                // Failed login status normalization test
-        String failedStatusLine =
-                "2026-12-02T11:30:00,192.168.1.40,guest,failed";
-
-        System.out.println("\nFailed Status Normalization Test:");
-
-        try {
-            LogEntry failedEntry = reader.parseLine(failedStatusLine);
-
-            System.out.println("Normalized Status: " + failedEntry.getStatus());
-
-            if ("FAILED".equals(failedEntry.getStatus())) {
-                System.out.println("Test Passed: Failed status normalized successfully.");
-            } else {
-                System.out.println("Test Failed: Status was not normalized.");
-            }
         // Failed login status normalization test
         String failedStatusLine =
                 "2026-12-02T11:30:00,192.168.1.40,guest,failed";
@@ -266,7 +233,6 @@ public class LogReaderParseLineTest {
 
         try {
             LogEntry failedEntry = reader.parseLine(failedStatusLine);
-
             System.out.println("Normalized Status: " + failedEntry.getStatus());
 
             if ("FAILED".equals(failedEntry.getStatus())) {
@@ -274,27 +240,6 @@ public class LogReaderParseLineTest {
             } else {
                 System.out.println("Test Failed: Status was not normalized.");
             }
-
-        } catch (IllegalArgumentException e) {
-            System.out.println("Test Failed: " + e.getMessage());
-        }
-         // Failed login status normalization test
-        String failedStatusLine =
-                "2026-12-02T11:30:00,192.168.1.40,guest,failed";
-
-        System.out.println("\nFailed Status Normalization Test:");
-
-        try {
-            LogEntry failedEntry = reader.parseLine(failedStatusLine);
-
-            System.out.println("Normalized Status: " + failedEntry.getStatus());
-
-            if ("FAILED".equals(failedEntry.getStatus())) {
-                System.out.println("Test Passed: Failed status normalized successfully.");
-            } else {
-                System.out.println("Test Failed: Status was not normalized.");
-            }
-
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
