@@ -15,18 +15,19 @@ public class CpuParallelAnalyzer {
 
     private int totalLogs = 10000;
     private int totalThreads = 4;
-
     private int chunkSize;
 
     public CpuParallelAnalyzer()
     {
         executor =
                 Executors.newFixedThreadPool(4);
-                chunkSize =
-            totalLogs / totalThreads;
-            System.out.println(
-        "Chunk Size = "
-                + chunkSize);
+
+        chunkSize =
+                totalLogs / totalThreads;
+
+        System.out.println(
+                "Chunk Size = "
+                        + chunkSize);
     }
 
     /**
@@ -35,10 +36,14 @@ public class CpuParallelAnalyzer {
     public void startProcessing() throws Exception
     {
         int startIndex = 0;
-        int endIndex = chunkSize;
-        // Start Parallel Processing
 
-        // Callable Task
+        int endIndex = chunkSize;
+
+        System.out.println(
+                startIndex
+                        + " -> "
+                        + endIndex);
+
         Callable<Integer> task =
                 () ->
                 {
@@ -62,44 +67,40 @@ public class CpuParallelAnalyzer {
         {
             System.out.println(
                     "Task 1 : "
-                    + Thread.currentThread().getName());
+                            + Thread.currentThread().getName());
         });
 
         executor.execute(() ->
         {
             System.out.println(
                     "Task 2 : "
-                    + Thread.currentThread().getName());
+                            + Thread.currentThread().getName());
         });
 
         executor.execute(() ->
         {
             System.out.println(
                     "Task 3 : "
-                    + Thread.currentThread().getName());
+                            + Thread.currentThread().getName());
         });
 
         executor.execute(() ->
         {
             System.out.println(
                     "Task 4 : "
-                    + Thread.currentThread().getName());
+                            + Thread.currentThread().getName());
         });
 
-        // Submit Task
         result =
                 executor.submit(task);
 
-        // Retrieve Result
         System.out.println(
                 "Thread Result = "
                         + result.get());
 
         executor.shutdown();
 
-        // End Parallel Processing
         System.out.println(
                 "=== Parallel Processing Completed ===");
     }
-
 }
