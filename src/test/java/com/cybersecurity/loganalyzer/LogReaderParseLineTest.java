@@ -124,7 +124,6 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-
         // 11. IPv4 lower boundary test
         String lowerBoundaryIpLine =
                 "2026-12-02T11:00:00,0.0.0.0,admin,SUCCESS";
@@ -138,7 +137,6 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-
         // 12. IPv4 upper boundary test
         String upperBoundaryIpLine =
                 "2026-12-02T11:05:00,255.255.255.255,admin,SUCCESS";
