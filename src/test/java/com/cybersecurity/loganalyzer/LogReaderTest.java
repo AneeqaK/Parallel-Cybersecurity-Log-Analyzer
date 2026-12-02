@@ -67,5 +67,19 @@ public class LogReaderTest {
         } else {
             System.out.println("Test Failed: Empty CSV file was accepted.");
         }
+                // Unsupported file format test
+        System.out.println("\nUnsupported File Format Test:");
+
+        Path unsupportedFile = Path.of("test-data/unsupported.json");
+
+        LogReadResult unsupportedResult = reader.readFile(unsupportedFile);
+
+        System.out.println(unsupportedResult);
+
+        if (unsupportedResult.getTotalErrors() > 0) {
+            System.out.println("Test Passed: Unsupported file format detected.");
+        } else {
+            System.out.println("Test Failed: Unsupported file format was accepted.");
+        }
     }
 }
