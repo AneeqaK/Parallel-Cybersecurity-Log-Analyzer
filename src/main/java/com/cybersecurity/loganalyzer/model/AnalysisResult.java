@@ -26,6 +26,9 @@ public class AnalysisResult {
 if (totalEntries < 0) {
     throw new IllegalArgumentException("Total entries cannot be negative.");
 }
+if (failedLogins < 0) {
+    throw new IllegalArgumentException("Failed logins cannot be negative.");
+}
                         this.engineName = engineName;
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
