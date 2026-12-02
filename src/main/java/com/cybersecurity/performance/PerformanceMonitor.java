@@ -1,7 +1,4 @@
-public String getSummary() {
-
-    return "Speedup: " + speedup +
-            ", Throughput: " + throughput +
-            ", Efficiency: " + efficiency;
+public String getMonitorName() {
+    return "Cybersecurity Performance Monitor";
 }
 
