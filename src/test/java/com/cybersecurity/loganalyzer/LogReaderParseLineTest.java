@@ -110,6 +110,17 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+                // Empty log record test
+        String emptyLine = "";
+
+        System.out.println("\nEmpty Log Record Test:");
+
+        try {
+            reader.parseLine(emptyLine);
+            System.out.println("Test Failed: Empty record was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
     }
 
 }
