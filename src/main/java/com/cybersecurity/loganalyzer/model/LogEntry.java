@@ -16,6 +16,9 @@ public class LogEntry {
                     if (timestamp == null) {
     throw new IllegalArgumentException("Timestamp cannot be null.");
 }
+if (sourceIp == null || sourceIp.isBlank()) {
+    throw new IllegalArgumentException("Source IP cannot be empty.");
+}
                     
 }
                     this.timestamp = timestamp;
@@ -24,5 +27,4 @@ public class LogEntry {
                     this.status = status;
                     this.rawLine = rawLine;
 
-}
 }
