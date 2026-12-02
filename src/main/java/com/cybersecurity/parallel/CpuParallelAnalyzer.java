@@ -21,6 +21,9 @@ public class CpuParallelAnalyzer {
     private int totalThreads = 4;
     private int chunkSize;
 
+    results =
+        new ArrayList<>();
+
     public CpuParallelAnalyzer()
     {
         executor =
