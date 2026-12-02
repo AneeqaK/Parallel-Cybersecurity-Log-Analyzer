@@ -1,5 +1,7 @@
 package com.cybersecurity.loganalyzer.model;
 
+import java.util.List;
+
 /**
  * Represents the result of log analysis.
  */
@@ -8,6 +10,7 @@ public class AnalysisResult {
     private int totalEntries;
     private int failedLogins;
     private int successfulLogins;
+    private List<Alert> alerts;
     
 
 }
