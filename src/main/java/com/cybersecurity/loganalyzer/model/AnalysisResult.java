@@ -26,6 +26,7 @@ public class AnalysisResult {
                         this.successfulLogins = successfulLogins;
                         this.alerts = alerts;
                         this.suspiciousIps = suspiciousIps;
+                        this.processingTimeNanos = processingTimeNanos;
 }
 
 
