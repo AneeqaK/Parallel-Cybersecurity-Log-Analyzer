@@ -9,9 +9,7 @@ public class LogReaderParseLineTest {
         // 1. Valid log record test
         String validLine =
                 "2026-12-01T10:15:30,192.168.1.10,admin,SUCCESS";
-
         System.out.println("\nValid Log Record Test:");
-
         try {
             LogEntry entry = reader.parseLine(validLine);
             System.out.println("Parsed Username: " + entry.getUsername());
@@ -19,7 +17,6 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-
         // 2. Invalid IP address test
         String invalidIpLine =
                 "2026-12-01T10:20:30,999.168.1.10,admin,SUCCESS";
@@ -48,7 +45,6 @@ public class LogReaderParseLineTest {
         // 4. Invalid timestamp test
         String invalidTimestampLine =
                 "wrong-date,192.168.1.10,admin,SUCCESS";
-
         System.out.println("\nInvalid Timestamp Test:");
 
         try {
