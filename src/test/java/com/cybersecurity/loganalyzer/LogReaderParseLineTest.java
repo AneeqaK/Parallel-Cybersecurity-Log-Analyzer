@@ -206,5 +206,19 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
+                // Login status normalization test
+        String lowercaseStatusLine =
+                "2026-12-02T11:25:00,192.168.1.30,admin,success";
+
+        System.out.println("\nLogin Status Normalization Test:");
+
+        try {
+            LogEntry statusEntry = reader.parseLine(lowercaseStatusLine);
+
+            System.out.println("Normalized Status: " + statusEntry.getStatus());
+
+            if ("SUCCESS".equals(statusEntry.getStatus())) {
+                System.out.println("Test Passed: Login status normalized successfully.");
+            } 
     }
 }
