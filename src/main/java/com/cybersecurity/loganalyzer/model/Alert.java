@@ -12,6 +12,9 @@ public class Alert {
     private int eventCount;
     public Alert(String ruleId, String severity, String sourceIp,
              String username, String description, int eventCount) {
+                if (ruleId == null || ruleId.isBlank()) {
+    throw new IllegalArgumentException("Rule ID cannot be empty.");
+}
                 this.ruleId = ruleId;
                 this.severity = severity;
                 this.sourceIp = sourceIp;
