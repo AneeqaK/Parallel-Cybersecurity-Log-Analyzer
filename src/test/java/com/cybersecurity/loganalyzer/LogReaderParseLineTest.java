@@ -260,7 +260,6 @@ public class LogReaderParseLineTest {
         // 19. IPv4 address with extra octet test
         String extraOctetIpLine =
                 "2026-12-02T11:40:00,192.168.1.10.5,admin,SUCCESS";
-
         System.out.println("\nIPv4 Extra Octet Test:");
         try {
             reader.parseLine(extraOctetIpLine);
