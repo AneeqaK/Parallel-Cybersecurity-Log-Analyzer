@@ -30,6 +30,9 @@ public class AnalysisResult {
                         this.status = status;
                         this.message = message;
 }
+public String getEngineName() {
+    return engineName;
+}
 
 
     
