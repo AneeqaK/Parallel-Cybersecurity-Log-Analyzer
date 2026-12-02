@@ -122,6 +122,9 @@ public class LogReaderParseLineTest {
             reader.parseLine(nullLine);
             System.out.println("Test Failed: Null record was accepted.");
         }
+                catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
         try {
             reader.parseLine(emptyLine);
             System.out.println("Test Failed: Empty record was accepted.");
