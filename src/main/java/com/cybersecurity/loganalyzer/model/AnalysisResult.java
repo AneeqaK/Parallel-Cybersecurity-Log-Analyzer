@@ -20,6 +20,7 @@ public class AnalysisResult {
                       List<Alert> alerts, List<String> suspiciousIps,
                       long processingTimeNanos, String status,
                       String message) {
+                        this.engineName = engineName;
 }
 
 
