@@ -22,22 +22,23 @@ public class CpuParallelAnalyzer {
     private int chunkSize;
 
     private int totalSuspiciousLogs;
-
     public CpuParallelAnalyzer()
-    {
-        executor =
-                Executors.newFixedThreadPool(4);
+{
+    executor =
+            Executors.newFixedThreadPool(4);
 
-        chunkSize =
-                totalLogs / totalThreads;
+    chunkSize =
+            totalLogs / totalThreads;
 
-        results =
-                new ArrayList<>();
+    results =
+            new ArrayList<>();
 
-        System.out.println(
-                "Chunk Size = "
-                        + chunkSize);
-    }
+    totalSuspiciousLogs = 0;
+
+    System.out.println(
+            "Chunk Size = "
+                    + chunkSize);
+}
 
     /**
      * Executes parallel processing
