@@ -22,6 +22,7 @@ public class AnalysisResult {
                       String message) {
                         this.engineName = engineName;
                         this.totalEntries = totalEntries;
+                        this.failedLogins = failedLogins;
 }
 
 
