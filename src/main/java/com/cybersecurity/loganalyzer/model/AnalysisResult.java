@@ -5,4 +5,7 @@ package com.cybersecurity.loganalyzer.model;
  */
 public class AnalysisResult {
     private String engineName;
+    private int totalEntries;
+    
+
 }
