@@ -5,4 +5,5 @@ package com.cybersecurity.loganalyzer.model;
  */
 public class Alert {
     private String ruleId;
+    private String severity;
 }
