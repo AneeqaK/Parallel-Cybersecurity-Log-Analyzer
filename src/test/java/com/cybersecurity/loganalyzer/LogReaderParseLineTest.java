@@ -211,7 +211,6 @@ public class LogReaderParseLineTest {
                 "2026-12-02T11:25:00,192.168.1.30,admin,success";
 
         System.out.println("\nLogin Status Normalization Test:");
-
         try {
             LogEntry statusEntry = reader.parseLine(lowercaseStatusLine);
             System.out.println("Normalized Status: " + statusEntry.getStatus());
