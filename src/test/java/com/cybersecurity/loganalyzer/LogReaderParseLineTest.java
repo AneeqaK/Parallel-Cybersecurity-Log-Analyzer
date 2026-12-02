@@ -1,6 +1,7 @@
 package com.cybersecurity.loganalyzer;
 
 import com.cybersecurity.loganalyzer.logprocessing.LogReader;
+import com.cybersecurity.loganalyzer.model.LogEntry;
 
 public class LogReaderParseLineTest {
 
@@ -16,5 +17,8 @@ public class LogReaderParseLineTest {
 
         System.out.println("Sample Log Record:");
         System.out.println(validLine);
+        LogEntry entry = reader.parseLine(validLine);
+
+System.out.println("Parsed Username: " + entry.getUsername());
     }
 }
