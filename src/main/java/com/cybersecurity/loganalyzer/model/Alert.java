@@ -13,5 +13,6 @@ public class Alert {
     public Alert(String ruleId, String severity, String sourceIp,
              String username, String description, int eventCount) {
                 this.ruleId = ruleId;
+                this.severity = severity;
 }
 }
