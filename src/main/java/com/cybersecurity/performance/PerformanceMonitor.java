@@ -1,4 +1,7 @@
-public void stopBenchmark() {
+/**
+ * Controls benchmark execution.
+ */
+public void startBenchmark() {
 
-    System.out.println("Benchmark Finished");
+    System.out.println("Benchmark Started");
 }
