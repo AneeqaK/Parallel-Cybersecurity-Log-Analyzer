@@ -62,4 +62,15 @@ public int getEventCount() {
 public boolean isHighSeverity() {
     return HIGH.equals(severity);
 }
+@Override
+public String toString() {
+    return "Alert{" +
+            "ruleId='" + ruleId + '\'' +
+            ", severity='" + severity + '\'' +
+            ", sourceIp='" + sourceIp + '\'' +
+            ", username='" + username + '\'' +
+            ", description='" + description + '\'' +
+            ", eventCount=" + eventCount +
+            '}';
+}
 }
