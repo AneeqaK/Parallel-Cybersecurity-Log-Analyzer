@@ -6,4 +6,5 @@ import java.time.Instant;
  * Represents a login event.
  */
 public class LogEntry {
+     private Instant timestamp;
 }
