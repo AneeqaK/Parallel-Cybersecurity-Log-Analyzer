@@ -15,6 +15,7 @@ public class LogEntry {
                 String username, String status, String rawLine) {
                     this.timestamp = timestamp;
                     this.sourceIp = sourceIp;
+                    this.username = username;
 
 }
 }
