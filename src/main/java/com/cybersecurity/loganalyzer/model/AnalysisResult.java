@@ -39,6 +39,9 @@ public int getTotalEntries() {
 public int getFailedLogins() {
     return failedLogins;
 }
+public int getSuccessfulLogins() {
+    return successfulLogins;
+}
 
 
     
