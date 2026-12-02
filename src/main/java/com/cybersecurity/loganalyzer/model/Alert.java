@@ -17,5 +17,6 @@ public class Alert {
                 this.sourceIp = sourceIp;
                 this.username = username;
                 this.description = description;
+                this.eventCount = eventCount;
 }
 }
