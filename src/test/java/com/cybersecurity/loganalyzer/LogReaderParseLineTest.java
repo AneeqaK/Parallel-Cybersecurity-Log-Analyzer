@@ -265,5 +265,18 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+                // IPv4 address with non-numeric octet test
+        String nonNumericIpLine =
+                "2026-12-02T11:45:00,192.168.abc.10,admin,SUCCESS";
+
+        System.out.println("\nIPv4 Non-Numeric Octet Test:");
+
+        try {
+            reader.parseLine(nonNumericIpLine);
+            System.out.println("Test Failed: Non-numeric IP address was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
+              
     }
 }
