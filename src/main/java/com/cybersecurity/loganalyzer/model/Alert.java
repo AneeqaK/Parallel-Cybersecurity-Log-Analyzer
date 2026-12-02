@@ -38,7 +38,7 @@ if (username == null || username.isBlank()) {
                 this.sourceIp = sourceIp.trim();
               
                 this.username = username.trim();
-                this.description = description;
+                this.description = description == null ? "" : description.trim();
                 this.eventCount = eventCount;
 }
 public String getRuleId() {
