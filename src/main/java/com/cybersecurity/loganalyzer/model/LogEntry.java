@@ -13,6 +13,11 @@ public class LogEntry {
      private String rawLine;
  public LogEntry(Instant timestamp, String sourceIp,
                 String username, String status, String rawLine) {
+                    if (timestamp == null) {
+    throw new IllegalArgumentException("Timestamp cannot be null.");
+}
+                    
+}
                     this.timestamp = timestamp;
                     this.sourceIp = sourceIp;
                     this.username = username;
