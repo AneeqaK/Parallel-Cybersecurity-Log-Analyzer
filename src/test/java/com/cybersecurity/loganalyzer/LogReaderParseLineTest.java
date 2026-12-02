@@ -219,5 +219,12 @@ public class LogReaderParseLineTest {
             if ("SUCCESS".equals(statusEntry.getStatus())) {
                 System.out.println("Test Passed: Login status normalized successfully.");
             } 
+            else {
+                System.out.println("Test Failed: Login status was not normalized.");
+            }
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        }
     }
 }
