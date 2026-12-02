@@ -10,4 +10,5 @@ public class LogEntry {
      private String sourceIp;
      private String username;
      private String status;
+     private String rawLine;
 }
