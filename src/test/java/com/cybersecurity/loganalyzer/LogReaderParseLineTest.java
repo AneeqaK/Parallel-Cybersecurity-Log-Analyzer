@@ -1,5 +1,7 @@
 package com.cybersecurity.loganalyzer;
+
 import com.cybersecurity.loganalyzer.logprocessing.LogReader;
+
 public class LogReaderParseLineTest {
 
     public static void main(String[] args) {
@@ -8,6 +10,11 @@ public class LogReaderParseLineTest {
 
         System.out.println("Log Reader Parse Line Testing");
 
-    }
+        // Valid sample log record
+        String validLine =
+                "2026-12-01T10:15:30,192.168.1.10,admin,SUCCESS";
 
+        System.out.println("Sample Log Record:");
+        System.out.println(validLine);
+    }
 }
