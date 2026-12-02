@@ -14,5 +14,6 @@ public class Alert {
              String username, String description, int eventCount) {
                 this.ruleId = ruleId;
                 this.severity = severity;
+                this.sourceIp = sourceIp;
 }
 }
