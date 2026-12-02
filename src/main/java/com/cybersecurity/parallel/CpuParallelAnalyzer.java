@@ -36,7 +36,6 @@ public class CpuParallelAnalyzer {
     public void startProcessing() throws Exception
     {
         int startIndex = 0;
-
         int endIndex = chunkSize;
 
         System.out.println(
@@ -46,7 +45,11 @@ public class CpuParallelAnalyzer {
 
         startIndex = chunkSize;
         endIndex = chunkSize * 2;
-                
+
+        System.out.println(
+                startIndex
+                        + " -> "
+                        + endIndex);
 
         Callable<Integer> task =
                 () ->
@@ -71,28 +74,28 @@ public class CpuParallelAnalyzer {
         {
             System.out.println(
                     "Task 1 : "
-                            + Thread.currentThread().getName());
+                    + Thread.currentThread().getName());
         });
 
         executor.execute(() ->
         {
             System.out.println(
                     "Task 2 : "
-                            + Thread.currentThread().getName());
+                    + Thread.currentThread().getName());
         });
 
         executor.execute(() ->
         {
             System.out.println(
                     "Task 3 : "
-                            + Thread.currentThread().getName());
+                    + Thread.currentThread().getName());
         });
 
         executor.execute(() ->
         {
             System.out.println(
                     "Task 4 : "
-                            + Thread.currentThread().getName());
+                    + Thread.currentThread().getName());
         });
 
         result =
