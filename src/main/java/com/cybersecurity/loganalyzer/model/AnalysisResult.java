@@ -33,6 +33,9 @@ public class AnalysisResult {
 public String getEngineName() {
     return engineName;
 }
+public int getTotalEntries() {
+    return totalEntries;
+}
 
 
     
