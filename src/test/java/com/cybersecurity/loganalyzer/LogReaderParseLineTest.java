@@ -226,8 +226,6 @@ public class LogReaderParseLineTest {
             System.out.println("Test Failed: " + e.getMessage());
         }
        
-    
 
-        System.out.println("\nWhitespace Handling Test:");
     }
 }
