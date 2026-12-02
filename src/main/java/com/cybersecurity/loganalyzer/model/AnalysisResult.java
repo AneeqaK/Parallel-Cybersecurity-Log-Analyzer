@@ -13,6 +13,7 @@ public class AnalysisResult {
     private List<Alert> alerts;
     private List<String> suspiciousIps;
     private long processingTimeNanos;
+    private String status;
 
 
     
