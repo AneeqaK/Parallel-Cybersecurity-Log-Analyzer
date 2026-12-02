@@ -34,4 +34,7 @@ public String getUsername() {
 public String getDescription() {
     return description;
 }
+public int getEventCount() {
+    return eventCount;
+}
 }
