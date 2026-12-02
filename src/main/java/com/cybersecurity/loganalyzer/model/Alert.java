@@ -25,4 +25,7 @@ public String getRuleId() {
 public String getSeverity() {
     return severity;
 }
+public String getSourceIp() {
+    return sourceIp;
+}
 }
