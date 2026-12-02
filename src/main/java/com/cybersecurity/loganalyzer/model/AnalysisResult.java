@@ -46,7 +46,7 @@ if (status == null || status.isBlank()) {
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
                         this.successfulLogins = successfulLogins;
-                        this.alerts = alerts;
+                        this.alerts = alerts == null ? List.of() : List.copyOf(alerts);
                         this.suspiciousIps = suspiciousIps;
                         this.processingTimeNanos = processingTimeNanos;
                         this.status = status.trim().toUpperCase();
