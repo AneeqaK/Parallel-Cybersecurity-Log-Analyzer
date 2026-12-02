@@ -12,6 +12,7 @@ public class AnalysisResult {
     private int successfulLogins;
     private List<Alert> alerts;
     private List<String> suspiciousIps;
+    private long processingTimeNanos;
 
 
     
