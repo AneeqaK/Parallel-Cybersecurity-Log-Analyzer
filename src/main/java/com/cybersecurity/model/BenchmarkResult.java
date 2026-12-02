@@ -1,1 +1,3 @@
-private int datasetSize;
+public int getDatasetSize() {
+    return datasetSize;
+}
