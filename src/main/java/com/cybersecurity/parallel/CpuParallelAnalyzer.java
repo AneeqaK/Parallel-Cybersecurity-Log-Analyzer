@@ -16,6 +16,8 @@ public class CpuParallelAnalyzer {
     private int totalLogs = 10000;
     private int totalThreads = 4;
 
+    private int chunkSize;
+
     public CpuParallelAnalyzer()
     {
         executor =
