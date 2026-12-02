@@ -24,6 +24,9 @@ public class CpuParallelAnalyzer {
                 Executors.newFixedThreadPool(4);
                 chunkSize =
             totalLogs / totalThreads;
+            System.out.println(
+        "Chunk Size = "
+                + chunkSize);
     }
 
     /**
