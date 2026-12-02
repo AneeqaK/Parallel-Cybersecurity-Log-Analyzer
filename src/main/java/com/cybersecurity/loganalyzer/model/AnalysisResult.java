@@ -23,6 +23,7 @@ public class AnalysisResult {
                         this.engineName = engineName;
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
+                        this.successfulLogins = successfulLogins;
 }
 
 
