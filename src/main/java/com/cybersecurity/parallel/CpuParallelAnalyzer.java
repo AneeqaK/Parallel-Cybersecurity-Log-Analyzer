@@ -14,6 +14,7 @@ public class CpuParallelAnalyzer {
     private Future<Integer> result;
 
     private int totalLogs = 10000;
+    private int totalThreads = 4;
 
     public CpuParallelAnalyzer()
     {
