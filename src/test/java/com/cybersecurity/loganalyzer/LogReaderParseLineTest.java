@@ -62,7 +62,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // Missing username test
+
+        // Missing username test
         String missingUsernameLine =
                 "2026-12-01T10:30:30,192.168.1.10,,SUCCESS";
 
@@ -74,7 +75,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // Missing source IP test
+
+        // Missing source IP test
         String missingIpLine =
                 "2026-12-01T10:35:30,,admin,SUCCESS";
 
@@ -86,7 +88,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // Missing login status test
+
+        // Missing login status test
         String missingStatusLine =
                 "2026-12-01T10:40:30,192.168.1.10,admin,";
 
@@ -98,7 +101,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // Incorrect number of columns test
+
+        // Incorrect number of columns test
         String incorrectColumnsLine =
                 "2026-12-01T10:45:30,192.168.1.10,admin";
 
@@ -110,20 +114,38 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // Empty log record test
+
+        // Empty log record test
         String emptyLine = "";
 
         System.out.println("\nEmpty Log Record Test:");
+
+        try {
+            reader.parseLine(emptyLine);
+            System.out.println("Test Failed: Empty record was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
+
         // Null log record test
         String nullLine = null;
 
         System.out.println("\nNull Log Record Test:");
-                // IPv4 lower boundary test
+
+        try {
+            reader.parseLine(nullLine);
+            System.out.println("Test Failed: Null record was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
+
+        // IPv4 lower boundary test
         String lowerBoundaryIpLine =
                 "2026-12-02T11:00:00,0.0.0.0,admin,SUCCESS";
 
         System.out.println("\nIPv4 Lower Boundary Test:");
-                try {
+
+        try {
             LogEntry lowerEntry = reader.parseLine(lowerBoundaryIpLine);
 
             System.out.println("Parsed IP: " + lowerEntry.getSourceIp());
@@ -131,19 +153,12 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-                try {
-            reader.parseLine(nullLine);
-            System.out.println("Test Failed: Null record was accepted.");
-        }
-                catch (IllegalArgumentException e) {
-            System.out.println("Test Passed: " + e.getMessage());
-        }
-        try {
-            reader.parseLine(emptyLine);
-            System.out.println("Test Failed: Empty record was accepted.");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Test Passed: " + e.getMessage());
-        }
-    }
 
+        // IPv4 upper boundary test
+        String upperBoundaryIpLine =
+                "2026-12-02T11:05:00,255.255.255.255,admin,SUCCESS";
+
+        System.out.println("\nIPv4 Upper Boundary Test:");
+
+    }
 }
