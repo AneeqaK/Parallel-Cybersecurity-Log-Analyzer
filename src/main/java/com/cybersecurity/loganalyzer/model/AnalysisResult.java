@@ -42,7 +42,9 @@ public int getFailedLogins() {
 public int getSuccessfulLogins() {
     return successfulLogins;
 }
-
+public List<Alert> getAlerts() {
+    return alerts;
+}
 
     
 
