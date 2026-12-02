@@ -9,4 +9,5 @@ public class LogEntry {
      private Instant timestamp;
      private String sourceIp;
      private String username;
+     private String status;
 }
