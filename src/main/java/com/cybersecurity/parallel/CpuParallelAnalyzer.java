@@ -119,6 +119,7 @@ result4 = executor.submit(task4);
                 };
                System.out.println(result1.get()); 
                System.out.println(result2.get());
+               System.out.println(result3.get());
 
         System.out.println(
                 "=== Parallel Processing Started ===");
