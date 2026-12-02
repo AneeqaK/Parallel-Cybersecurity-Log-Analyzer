@@ -86,6 +86,18 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+                // Missing login status test
+        String missingStatusLine =
+                "2026-12-01T10:40:30,192.168.1.10,admin,";
+
+        System.out.println("\nMissing Login Status Test:");
+
+        try {
+            reader.parseLine(missingStatusLine);
+            System.out.println("Test Failed: Missing status was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
     }
 
 }
