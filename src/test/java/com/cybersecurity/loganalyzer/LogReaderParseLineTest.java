@@ -153,9 +153,7 @@ public class LogReaderParseLineTest {
         // 13. IPv4 invalid upper boundary test
         String invalidUpperIpLine =
                 "2026-12-02T11:10:00,255.255.255.256,admin,SUCCESS";
-
         System.out.println("\nIPv4 Invalid Upper Boundary Test:");
-
         try {
             reader.parseLine(invalidUpperIpLine);
             System.out.println("Test Failed: Invalid upper boundary IP was accepted.");
