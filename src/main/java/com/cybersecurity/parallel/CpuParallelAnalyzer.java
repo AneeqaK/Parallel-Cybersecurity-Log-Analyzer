@@ -7,6 +7,8 @@ import java.util.concurrent.Future;
 import java.util.ArrayList;
 import java.util.List;
 
+private List<Future<Integer>> results;
+
 /**
  * CPU Parallel Analyzer
  */
