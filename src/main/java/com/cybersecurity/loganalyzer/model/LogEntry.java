@@ -7,4 +7,5 @@ import java.time.Instant;
  */
 public class LogEntry {
      private Instant timestamp;
+     private String sourceIp;
 }
