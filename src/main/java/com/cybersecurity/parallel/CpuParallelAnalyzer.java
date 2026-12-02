@@ -22,6 +22,8 @@ public class CpuParallelAnalyzer {
     {
         executor =
                 Executors.newFixedThreadPool(4);
+                chunkSize =
+            totalLogs / totalThreads;
     }
 
     /**
