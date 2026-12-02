@@ -1,4 +1,4 @@
-public String getMonitorName() {
-    return "Cybersecurity Performance Monitor";
+public String getVersion() {
+    return "1.0";
 }
 
