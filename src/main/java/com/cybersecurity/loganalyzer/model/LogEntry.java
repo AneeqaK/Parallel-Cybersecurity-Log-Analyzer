@@ -50,4 +50,7 @@ public String getUsername() {
 public String getStatus() {
     return status;
 }
+public String getRawLine() {
+    return rawLine;
+}
 }
