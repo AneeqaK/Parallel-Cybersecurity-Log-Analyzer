@@ -7,6 +7,7 @@ public class AnalysisResult {
     private String engineName;
     private int totalEntries;
     private int failedLogins;
+    private int successfulLogins;
     
 
 }
