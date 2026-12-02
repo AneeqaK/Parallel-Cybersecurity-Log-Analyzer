@@ -10,4 +10,7 @@ public class Alert {
     private String username;
     private String description;
     private int eventCount;
+    public Alert(String ruleId, String severity, String sourceIp,
+             String username, String description, int eventCount) {
+}
 }
