@@ -289,6 +289,16 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-              
+            
+                // Username containing only spaces test
+        String spacesUsernameLine =
+                "2026-12-02T11:50:00,192.168.1.50,   ,SUCCESS";
+
+        System.out.println("\nUsername With Only Spaces Test:");
+
+        try {
+            reader.parseLine(spacesUsernameLine);
+            System.out.println("Test Failed: Spaces-only username was accepted.");
+        } 
     }
 }
