@@ -81,5 +81,19 @@ public class LogReaderTest {
         } else {
             System.out.println("Test Failed: Unsupported file format was accepted.");
         }
+                // Invalid CSV header test
+        System.out.println("\nInvalid CSV Header Test:");
+
+        Path invalidHeaderFile = Path.of("test-data/invalid-header.csv");
+
+        LogReadResult headerResult = reader.readFile(invalidHeaderFile);
+
+        System.out.println(headerResult);
+
+        if (headerResult.getTotalErrors() > 0) {
+            System.out.println("Test Passed: Invalid CSV header detected.");
+        } else {
+            System.out.println("Test Failed: Invalid CSV header was accepted.");
+        }
     }
 }
