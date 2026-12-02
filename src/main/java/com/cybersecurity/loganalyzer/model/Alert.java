@@ -31,4 +31,7 @@ public String getSourceIp() {
 public String getUsername() {
     return username;
 }
+public String getDescription() {
+    return description;
+}
 }
