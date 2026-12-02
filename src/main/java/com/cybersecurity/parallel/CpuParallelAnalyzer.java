@@ -57,7 +57,13 @@ public class CpuParallelAnalyzer {
                 startIndex
                         + " -> "
                         + endIndex);
+        startIndex = chunkSize * 3;
+endIndex = totalLogs;
 
+System.out.println(
+        startIndex
+                + " -> "
+                + endIndex);
         Callable<Integer> task =
                 () ->
                 {
