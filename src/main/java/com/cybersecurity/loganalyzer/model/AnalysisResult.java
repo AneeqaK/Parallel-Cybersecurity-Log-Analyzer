@@ -48,6 +48,9 @@ public List<Alert> getAlerts() {
 public List<String> getSuspiciousIps() {
     return suspiciousIps;
 }
+public long getProcessingTimeNanos() {
+    return processingTimeNanos;
+}
 
     
 
