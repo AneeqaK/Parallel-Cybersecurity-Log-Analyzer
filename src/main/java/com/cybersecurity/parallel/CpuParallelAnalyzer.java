@@ -45,6 +45,13 @@ public class CpuParallelAnalyzer {
 
         startIndex = chunkSize;
         endIndex = chunkSize * 2;
+        startIndex = chunkSize * 2;
+        endIndex = chunkSize * 3;
+
+         System.out.println(
+        startIndex
+                + " -> "
+                + endIndex);
 
         System.out.println(
                 startIndex
