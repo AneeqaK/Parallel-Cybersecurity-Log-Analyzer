@@ -44,7 +44,9 @@ public class CpuParallelAnalyzer {
                         + " -> "
                         + endIndex);
 
-        startIndex = chunkSize;                
+        startIndex = chunkSize;
+        endIndex = chunkSize * 2;
+                
 
         Callable<Integer> task =
                 () ->
