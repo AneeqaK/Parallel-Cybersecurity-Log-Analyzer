@@ -1,7 +1,7 @@
 package com.cybersecurity.loganalyzer;
-
-import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 import com.cybersecurity.loganalyzer.model.LogEntry;
+import com.cybersecurity.loganalyzer.logprocessing.LogReader;
+
 
 public class LogReaderParseLineTest {
 
