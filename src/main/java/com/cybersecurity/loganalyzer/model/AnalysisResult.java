@@ -32,6 +32,9 @@ if (failedLogins < 0) {
 if (successfulLogins < 0) {
     throw new IllegalArgumentException("Successful logins cannot be negative.");
 }
+if (processingTimeNanos < 0) {
+    throw new IllegalArgumentException("Processing time cannot be negative.");
+}
                         this.engineName = engineName;
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
