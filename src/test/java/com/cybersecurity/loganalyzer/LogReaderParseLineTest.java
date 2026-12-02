@@ -74,5 +74,18 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+                // Missing source IP test
+        String missingIpLine =
+                "2026-12-01T10:35:30,,admin,SUCCESS";
+
+        System.out.println("\nMissing Source IP Test:");
+
+        try {
+            reader.parseLine(missingIpLine);
+            System.out.println("Test Failed: Missing IP was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
     }
+
 }
