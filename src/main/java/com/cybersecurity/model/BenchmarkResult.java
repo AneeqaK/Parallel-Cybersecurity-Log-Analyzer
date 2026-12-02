@@ -1,1 +1,3 @@
-private int recordCount;
+public int getRecordCount() {
+    return recordCount;
+}
