@@ -49,5 +49,18 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+
+        // Invalid timestamp test
+        String invalidTimestampLine =
+                "wrong-date,192.168.1.10,admin,SUCCESS";
+
+        System.out.println("\nInvalid Timestamp Test:");
+
+        try {
+            reader.parseLine(invalidTimestampLine);
+            System.out.println("Test Failed: Invalid timestamp was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
     }
 }
