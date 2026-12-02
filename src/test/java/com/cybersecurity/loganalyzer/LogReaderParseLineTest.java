@@ -299,6 +299,9 @@ public class LogReaderParseLineTest {
         try {
             reader.parseLine(spacesUsernameLine);
             System.out.println("Test Failed: Spaces-only username was accepted.");
-        } 
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
+        
     }
 }
