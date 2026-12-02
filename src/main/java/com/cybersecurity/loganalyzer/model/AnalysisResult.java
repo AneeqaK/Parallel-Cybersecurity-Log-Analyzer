@@ -23,6 +23,9 @@ public class AnalysisResult {
                         if (engineName == null || engineName.isBlank()) {
     throw new IllegalArgumentException("Engine name cannot be empty.");
 }
+if (totalEntries < 0) {
+    throw new IllegalArgumentException("Total entries cannot be negative.");
+}
                         this.engineName = engineName;
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
