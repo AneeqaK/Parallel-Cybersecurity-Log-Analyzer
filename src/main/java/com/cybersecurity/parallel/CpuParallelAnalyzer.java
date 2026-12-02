@@ -1,13 +1,11 @@
 package com.cybersecurity.parallel;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Callable;
-import java.util.concurrent.Future;
 import java.util.ArrayList;
 import java.util.List;
-
-private List<Future<Integer>> results;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 /**
  * CPU Parallel Analyzer
@@ -17,12 +15,11 @@ public class CpuParallelAnalyzer {
     private ExecutorService executor;
     private Future<Integer> result;
 
+    private List<Future<Integer>> results;
+
     private int totalLogs = 10000;
     private int totalThreads = 4;
     private int chunkSize;
-
-    results =
-        new ArrayList<>();
 
     public CpuParallelAnalyzer()
     {
@@ -31,6 +28,9 @@ public class CpuParallelAnalyzer {
 
         chunkSize =
                 totalLogs / totalThreads;
+
+        results =
+                new ArrayList<>();
 
         System.out.println(
                 "Chunk Size = "
@@ -52,31 +52,34 @@ public class CpuParallelAnalyzer {
 
         startIndex = chunkSize;
         endIndex = chunkSize * 2;
-        startIndex = chunkSize * 2;
-        endIndex = chunkSize * 3;
-
-         System.out.println(
-        startIndex
-                + " -> "
-                + endIndex);
 
         System.out.println(
                 startIndex
                         + " -> "
                         + endIndex);
-        startIndex = chunkSize * 3;
-endIndex = totalLogs;
 
-System.out.println(
-        startIndex
-                + " -> "
-                + endIndex);
+        startIndex = chunkSize * 2;
+        endIndex = chunkSize * 3;
+
+        System.out.println(
+                startIndex
+                        + " -> "
+                        + endIndex);
+
+        startIndex = chunkSize * 3;
+        endIndex = totalLogs;
+
+        System.out.println(
+                startIndex
+                        + " -> "
+                        + endIndex);
+
         Callable<Integer> task =
                 () ->
                 {
                     int count = 0;
 
-                    for(int i=0;i<1000;i++)
+                    for(int i = 0; i < 1000; i++)
                     {
                         count++;
                     }
