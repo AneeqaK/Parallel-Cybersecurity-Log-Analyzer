@@ -44,5 +44,7 @@ if (status == null ||
 public String getSourceIp() {
     return sourceIp;
 }
-
+public String getUsername() {
+    return username;
+}
 }
