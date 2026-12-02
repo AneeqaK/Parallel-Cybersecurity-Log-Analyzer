@@ -22,6 +22,11 @@ if (sourceIp == null || sourceIp.isBlank()) {
 if (username == null || username.isBlank()) {
     throw new IllegalArgumentException("Username cannot be empty.");
 }
+if (status == null ||
+    (!status.equalsIgnoreCase("SUCCESS") &&
+     !status.equalsIgnoreCase("FAILED"))) {
+    throw new IllegalArgumentException("Status must be SUCCESS or FAILED.");
+}
                     
 }
                     this.timestamp = timestamp;
