@@ -49,7 +49,7 @@ if (status == null || status.isBlank()) {
                         this.alerts = alerts;
                         this.suspiciousIps = suspiciousIps;
                         this.processingTimeNanos = processingTimeNanos;
-                        this.status = status;
+                        this.status = status.trim().toUpperCase();
                         this.message = message;
 }
 public String getEngineName() {
