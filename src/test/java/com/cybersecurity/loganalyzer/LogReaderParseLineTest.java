@@ -159,6 +159,14 @@ public class LogReaderParseLineTest {
                 "2026-12-02T11:05:00,255.255.255.255,admin,SUCCESS";
 
         System.out.println("\nIPv4 Upper Boundary Test:");
+        try {
+            LogEntry upperEntry = reader.parseLine(upperBoundaryIpLine);
 
+            System.out.println("Parsed IP: " + upperEntry.getSourceIp());
+            System.out.println("Test Passed: Upper boundary IP accepted.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        }
     }
 }
