@@ -21,6 +21,8 @@ public class CpuParallelAnalyzer {
     private int totalThreads = 4;
     private int chunkSize;
 
+    private int totalSuspiciousLogs;
+
     public CpuParallelAnalyzer()
     {
         executor =
