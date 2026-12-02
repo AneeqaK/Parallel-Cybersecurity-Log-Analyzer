@@ -60,6 +60,9 @@ public String getMessage() {
 public boolean hasAlerts() {
     return alerts != null && !alerts.isEmpty();
 }
+public boolean hasSuspiciousIps() {
+    return suspiciousIps != null && !suspiciousIps.isEmpty();
+}
 
     
 
