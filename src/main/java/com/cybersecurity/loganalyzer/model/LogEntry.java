@@ -41,5 +41,8 @@ if (status == null ||
                     public Instant getTimestamp() {
     return timestamp;
 }
+public String getSourceIp() {
+    return sourceIp;
+}
 
 }
