@@ -225,7 +225,78 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-       
+               // Failed login status normalization test
+        String failedStatusLine =
+                "2026-12-02T11:30:00,192.168.1.40,guest,failed";
 
+        System.out.println("\nFailed Status Normalization Test:");
+
+        try {
+            LogEntry failedEntry = reader.parseLine(failedStatusLine);
+
+            System.out.println("Normalized Status: " + failedEntry.getStatus());
+
+            if ("FAILED".equals(failedEntry.getStatus())) {
+                System.out.println("Test Passed: Failed status normalized successfully.");
+            } else {
+                System.out.println("Test Failed: Status was not normalized.");
+            }
+
+                // Failed login status normalization test
+        String failedStatusLine =
+                "2026-12-02T11:30:00,192.168.1.40,guest,failed";
+
+        System.out.println("\nFailed Status Normalization Test:");
+
+        try {
+            LogEntry failedEntry = reader.parseLine(failedStatusLine);
+
+            System.out.println("Normalized Status: " + failedEntry.getStatus());
+
+            if ("FAILED".equals(failedEntry.getStatus())) {
+                System.out.println("Test Passed: Failed status normalized successfully.");
+            } else {
+                System.out.println("Test Failed: Status was not normalized.");
+            }
+        // Failed login status normalization test
+        String failedStatusLine =
+                "2026-12-02T11:30:00,192.168.1.40,guest,failed";
+
+        System.out.println("\nFailed Status Normalization Test:");
+
+        try {
+            LogEntry failedEntry = reader.parseLine(failedStatusLine);
+
+            System.out.println("Normalized Status: " + failedEntry.getStatus());
+
+            if ("FAILED".equals(failedEntry.getStatus())) {
+                System.out.println("Test Passed: Failed status normalized successfully.");
+            } else {
+                System.out.println("Test Failed: Status was not normalized.");
+            }
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        }
+         // Failed login status normalization test
+        String failedStatusLine =
+                "2026-12-02T11:30:00,192.168.1.40,guest,failed";
+
+        System.out.println("\nFailed Status Normalization Test:");
+
+        try {
+            LogEntry failedEntry = reader.parseLine(failedStatusLine);
+
+            System.out.println("Normalized Status: " + failedEntry.getStatus());
+
+            if ("FAILED".equals(failedEntry.getStatus())) {
+                System.out.println("Test Passed: Failed status normalized successfully.");
+            } else {
+                System.out.println("Test Failed: Status was not normalized.");
+            }
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        }
     }
 }
