@@ -185,7 +185,6 @@ public class LogReaderParseLineTest {
                 "2026-12-02T11:15:00,-1.0.0.0,admin,SUCCESS";
 
         System.out.println("\nIPv4 Invalid Lower Boundary Test:");
-
         try {
             reader.parseLine(invalidLowerIpLine);
             System.out.println("Test Failed: Invalid lower boundary IP was accepted.");
