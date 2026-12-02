@@ -37,7 +37,7 @@ if (username == null || username.isBlank()) {
                 this.severity = severity;
                 this.sourceIp = sourceIp.trim();
               
-                this.username = username;
+                this.username = username.trim();
                 this.description = description;
                 this.eventCount = eventCount;
 }
