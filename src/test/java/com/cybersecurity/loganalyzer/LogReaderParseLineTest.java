@@ -202,7 +202,6 @@ public class LogReaderParseLineTest {
             System.out.println("Parsed IP: " + whitespaceEntry.getSourceIp());
             System.out.println("Parsed Username: " + whitespaceEntry.getUsername());
             System.out.println("Test Passed: Extra spaces handled successfully.");
-
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
