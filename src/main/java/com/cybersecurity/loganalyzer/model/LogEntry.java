@@ -56,4 +56,7 @@ public String getRawLine() {
 public boolean isSuccessful() {
     return SUCCESS.equals(status);
 }
+public boolean isFailed() {
+    return FAILED.equals(status);
+}
 }
