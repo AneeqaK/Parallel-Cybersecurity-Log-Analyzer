@@ -1,3 +1,4 @@
+
 package com.cybersecurity.loganalyzer;
 
 import com.cybersecurity.loganalyzer.model.LogEntry;
@@ -11,7 +12,7 @@ public class LogReaderParseLineTest {
 
         System.out.println("Log Reader Parse Line Testing");
 
-        // Valid log record test
+        // 1. Valid log record test
         String validLine =
                 "2026-12-01T10:15:30,192.168.1.10,admin,SUCCESS";
 
@@ -25,7 +26,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Failed: " + e.getMessage());
         }
 
-        // Invalid IP address test
+        // 2. Invalid IP address test
         String invalidIpLine =
                 "2026-12-01T10:20:30,999.168.1.10,admin,SUCCESS";
 
@@ -38,7 +39,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Invalid login status test
+        // 3. Invalid login status test
         String invalidStatusLine =
                 "2026-12-01T10:25:30,192.168.1.10,admin,UNKNOWN";
 
@@ -51,7 +52,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Invalid timestamp test
+        // 4. Invalid timestamp test
         String invalidTimestampLine =
                 "wrong-date,192.168.1.10,admin,SUCCESS";
 
@@ -64,7 +65,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Missing username test
+        // 5. Missing username test
         String missingUsernameLine =
                 "2026-12-01T10:30:30,192.168.1.10,,SUCCESS";
 
@@ -77,7 +78,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Missing source IP test
+        // 6. Missing source IP test
         String missingIpLine =
                 "2026-12-01T10:35:30,,admin,SUCCESS";
 
@@ -90,7 +91,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Missing login status test
+        // 7. Missing login status test
         String missingStatusLine =
                 "2026-12-01T10:40:30,192.168.1.10,admin,";
 
@@ -103,7 +104,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Incorrect number of columns test
+        // 8. Incorrect number of columns test
         String incorrectColumnsLine =
                 "2026-12-01T10:45:30,192.168.1.10,admin";
 
@@ -116,7 +117,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Empty log record test
+        // 9. Empty log record test
         System.out.println("\nEmpty Log Record Test:");
 
         try {
@@ -126,7 +127,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Null log record test
+        // 10. Null log record test
         System.out.println("\nNull Log Record Test:");
 
         try {
@@ -136,7 +137,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // IPv4 lower boundary test
+        // 11. IPv4 lower boundary test
         String lowerBoundaryIpLine =
                 "2026-12-02T11:00:00,0.0.0.0,admin,SUCCESS";
 
@@ -150,7 +151,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Failed: " + e.getMessage());
         }
 
-        // IPv4 upper boundary test
+        // 12. IPv4 upper boundary test
         String upperBoundaryIpLine =
                 "2026-12-02T11:05:00,255.255.255.255,admin,SUCCESS";
 
@@ -164,7 +165,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Failed: " + e.getMessage());
         }
 
-        // IPv4 invalid upper boundary test
+        // 13. IPv4 invalid upper boundary test
         String invalidUpperIpLine =
                 "2026-12-02T11:10:00,255.255.255.256,admin,SUCCESS";
 
@@ -177,7 +178,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // IPv4 invalid lower boundary test
+        // 14. IPv4 invalid lower boundary test
         String invalidLowerIpLine =
                 "2026-12-02T11:15:00,-1.0.0.0,admin,SUCCESS";
 
@@ -190,7 +191,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Passed: " + e.getMessage());
         }
 
-        // Whitespace handling test
+        // 15. Whitespace handling test
         String whitespaceLine =
                 " 2026-12-02T11:20:00 , 192.168.1.20 , admin , SUCCESS ";
 
@@ -204,7 +205,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-        // Login status normalization test
+
+        // 16. Login status normalization test
         String lowercaseStatusLine =
                 "2026-12-02T11:25:00,192.168.1.30,admin,success";
 
@@ -223,7 +225,7 @@ public class LogReaderParseLineTest {
             System.out.println("Test Failed: " + e.getMessage());
         }
 
-        // Failed login status normalization test
+        // 17. Failed login status normalization test
         String failedStatusLine =
                 "2026-12-02T11:30:00,192.168.1.40,guest,failed";
 
@@ -241,7 +243,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
         }
-                // IPv4 address with missing octet test
+
+        // 18. IPv4 address with missing octet test
         String missingOctetIpLine =
                 "2026-12-02T11:35:00,192.168.1,admin,SUCCESS";
 
@@ -253,7 +256,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // IPv4 address with extra octet test
+
+        // 19. IPv4 address with extra octet test
         String extraOctetIpLine =
                 "2026-12-02T11:40:00,192.168.1.10.5,admin,SUCCESS";
 
@@ -265,7 +269,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // IPv4 address with non-numeric octet test
+
+        // 20. IPv4 address with non-numeric octet test
         String nonNumericIpLine =
                 "2026-12-02T11:45:00,192.168.abc.10,admin,SUCCESS";
 
@@ -277,20 +282,8 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-                // IPv4 address with non-numeric octet test
-        String nonNumericIpLine =
-                "2026-12-02T11:45:00,192.168.abc.10,admin,SUCCESS";
 
-        System.out.println("\nIPv4 Non-Numeric Octet Test:");
-
-        try {
-            reader.parseLine(nonNumericIpLine);
-            System.out.println("Test Failed: Non-numeric IP address was accepted.");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Test Passed: " + e.getMessage());
-        }
-            
-                // Username containing only spaces test
+        // 21. Username containing only spaces test
         String spacesUsernameLine =
                 "2026-12-02T11:50:00,192.168.1.50,   ,SUCCESS";
 
@@ -302,6 +295,5 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
-        
     }
 }
