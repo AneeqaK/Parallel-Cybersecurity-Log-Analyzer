@@ -11,6 +11,9 @@ public class AnalysisResult {
     private int failedLogins;
     private int successfulLogins;
     private List<Alert> alerts;
+    private List<String> suspiciousIps;
+
+
     
 
 }
