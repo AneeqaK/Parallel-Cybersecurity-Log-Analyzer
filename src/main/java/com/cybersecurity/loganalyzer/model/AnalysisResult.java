@@ -36,6 +36,9 @@ public String getEngineName() {
 public int getTotalEntries() {
     return totalEntries;
 }
+public int getFailedLogins() {
+    return failedLogins;
+}
 
 
     
