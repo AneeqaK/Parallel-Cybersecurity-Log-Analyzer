@@ -38,6 +38,9 @@ if (processingTimeNanos < 0) {
 if (failedLogins + successfulLogins > totalEntries) {
     throw new IllegalArgumentException("Login counts cannot exceed total entries.");
 }
+if (status == null || status.isBlank()) {
+    throw new IllegalArgumentException("Status cannot be empty.");
+}
                         this.engineName = engineName;
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
