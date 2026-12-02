@@ -7,12 +7,13 @@ import java.time.Instant;
  */
 public class LogEntry {
     public static final String SUCCESS = "SUCCESS";
-public static final String FAILED = "FAILED";
+    public static final String FAILED = "FAILED";
      private Instant timestamp;
      private String sourceIp;
      private String username;
      private String status;
      private String rawLine;
+
  public LogEntry(Instant timestamp, String sourceIp,
                 String username, String status, String rawLine) {
                     if (timestamp == null) {
@@ -36,5 +37,9 @@ if (status == null ||
                     this.username = username;
                     this.status = status;
                     this.rawLine = rawLine;
+                    
+                    public Instant getTimestamp() {
+    return timestamp;
+}
 
 }
