@@ -48,6 +48,11 @@ public class CpuParallelAnalyzer {
      * Executes parallel processing
      */
     public void startProcessing() throws Exception
+    Callable<Integer> task1 =
+        () ->
+        {
+            return 100;
+        };
     {
         int startIndex = 0;
         int endIndex = chunkSize;
