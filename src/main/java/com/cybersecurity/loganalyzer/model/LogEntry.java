@@ -53,4 +53,7 @@ public String getStatus() {
 public String getRawLine() {
     return rawLine;
 }
+public boolean isSuccessful() {
+    return SUCCESS.equals(status);
+}
 }
