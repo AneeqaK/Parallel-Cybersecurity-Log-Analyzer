@@ -1,3 +1,3 @@
-public int getDatasetSize() {
-    return datasetSize;
+public void setDatasetSize(int datasetSize) {
+    this.datasetSize = datasetSize;
 }
