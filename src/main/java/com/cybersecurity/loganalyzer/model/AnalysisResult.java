@@ -29,6 +29,9 @@ if (totalEntries < 0) {
 if (failedLogins < 0) {
     throw new IllegalArgumentException("Failed logins cannot be negative.");
 }
+if (successfulLogins < 0) {
+    throw new IllegalArgumentException("Successful logins cannot be negative.");
+}
                         this.engineName = engineName;
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
