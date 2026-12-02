@@ -25,6 +25,7 @@ public class AnalysisResult {
                         this.failedLogins = failedLogins;
                         this.successfulLogins = successfulLogins;
                         this.alerts = alerts;
+                        this.suspiciousIps = suspiciousIps;
 }
 
 
