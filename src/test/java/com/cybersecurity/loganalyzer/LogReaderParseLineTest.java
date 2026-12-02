@@ -253,5 +253,17 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+                // IPv4 address with extra octet test
+        String extraOctetIpLine =
+                "2026-12-02T11:40:00,192.168.1.10.5,admin,SUCCESS";
+
+        System.out.println("\nIPv4 Extra Octet Test:");
+
+        try {
+            reader.parseLine(extraOctetIpLine);
+            System.out.println("Test Failed: IP with extra octet was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
     }
 }
