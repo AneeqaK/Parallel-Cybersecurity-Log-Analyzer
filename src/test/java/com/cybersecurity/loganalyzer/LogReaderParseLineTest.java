@@ -1,4 +1,3 @@
-
 package com.cybersecurity.loganalyzer;
 
 import com.cybersecurity.loganalyzer.model.LogEntry;
@@ -242,6 +241,18 @@ public class LogReaderParseLineTest {
             }
         } catch (IllegalArgumentException e) {
             System.out.println("Test Failed: " + e.getMessage());
+        }
+                // IPv4 address with missing octet test
+        String missingOctetIpLine =
+                "2026-12-02T11:35:00,192.168.1,admin,SUCCESS";
+
+        System.out.println("\nIPv4 Missing Octet Test:");
+
+        try {
+            reader.parseLine(missingOctetIpLine);
+            System.out.println("Test Failed: Incomplete IP address was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
         }
     }
 }
