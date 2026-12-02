@@ -125,6 +125,10 @@ result4 = executor.submit(task4);
                totalSuspiciousLogs =
         result1.get();
 
+        totalSuspiciousLogs +=
+        result2.get();
+
+
         System.out.println(
                 "=== Parallel Processing Started ===");
 
