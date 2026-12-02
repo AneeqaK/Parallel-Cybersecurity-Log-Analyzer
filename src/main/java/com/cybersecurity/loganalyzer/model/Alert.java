@@ -7,4 +7,5 @@ public class Alert {
     private String ruleId;
     private String severity;
     private String sourceIp;
+    private String username;
 }
