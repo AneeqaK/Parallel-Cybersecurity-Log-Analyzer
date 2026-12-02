@@ -41,7 +41,8 @@ if (failedLogins + successfulLogins > totalEntries) {
 if (status == null || status.isBlank()) {
     throw new IllegalArgumentException("Status cannot be empty.");
 }
-                        this.engineName = engineName;
+
+                        this.engineName = engineName.trim();
                         this.totalEntries = totalEntries;
                         this.failedLogins = failedLogins;
                         this.successfulLogins = successfulLogins;
