@@ -22,6 +22,7 @@ public class CpuParallelAnalyzer {
     private int chunkSize;
     private Future<Integer> result1;
     private Future<Integer> result2;
+    private Future<Integer> result3;
 
     private int totalSuspiciousLogs;
     public CpuParallelAnalyzer()
