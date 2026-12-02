@@ -25,6 +25,9 @@ severity = severity.toUpperCase();
 if (eventCount < 0) {
     throw new IllegalArgumentException("Event count cannot be negative.");
 }
+if (sourceIp == null || sourceIp.isBlank()) {
+    throw new IllegalArgumentException("Source IP cannot be empty.");
+}
                 this.ruleId = ruleId;
                 this.severity = severity;
                 this.sourceIp = sourceIp.trim();
