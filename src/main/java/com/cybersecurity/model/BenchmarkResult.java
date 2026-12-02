@@ -1,3 +1,3 @@
-public String getBenchmarkStatus() {
-    return benchmarkStatus;
+public void setBenchmarkStatus(String benchmarkStatus) {
+    this.benchmarkStatus = benchmarkStatus;
 }
