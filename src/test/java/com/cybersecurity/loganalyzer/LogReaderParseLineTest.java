@@ -62,5 +62,17 @@ public class LogReaderParseLineTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+                // Missing username test
+        String missingUsernameLine =
+                "2026-12-01T10:30:30,192.168.1.10,,SUCCESS";
+
+        System.out.println("\nMissing Username Test:");
+
+        try {
+            reader.parseLine(missingUsernameLine);
+            System.out.println("Test Failed: Missing username was accepted.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
+        }
     }
 }
