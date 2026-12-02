@@ -54,6 +54,9 @@ public long getProcessingTimeNanos() {
 public String getStatus() {
     return status;
 }
+public String getMessage() {
+    return message;
+}
 
     
 
