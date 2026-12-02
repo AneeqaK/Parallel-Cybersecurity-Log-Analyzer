@@ -1,4 +1,3 @@
-public void startBenchmark() {
+public void stopBenchmark() {
 
-    System.out.println("Benchmark Started");
 }
