@@ -70,6 +70,7 @@ public class CpuParallelAnalyzer {
         };
         result1 = executor.submit(task1);
 result2 = executor.submit(task2);
+result3 = executor.submit(task3);
     {
         int startIndex = 0;
         int endIndex = chunkSize;
