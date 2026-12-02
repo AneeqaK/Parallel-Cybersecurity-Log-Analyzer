@@ -47,4 +47,7 @@ public String getSourceIp() {
 public String getUsername() {
     return username;
 }
+public String getStatus() {
+    return status;
+}
 }
