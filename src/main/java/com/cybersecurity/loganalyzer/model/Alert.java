@@ -21,6 +21,7 @@ if (severity == null ||
      !severity.equalsIgnoreCase(HIGH))) {
     throw new IllegalArgumentException("Invalid alert severity.");
 }
+severity = severity.toUpperCase();
 if (eventCount < 0) {
     throw new IllegalArgumentException("Event count cannot be negative.");
 }
