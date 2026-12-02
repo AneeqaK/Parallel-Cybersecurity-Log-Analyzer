@@ -15,6 +15,12 @@ public class Alert {
                 if (ruleId == null || ruleId.isBlank()) {
     throw new IllegalArgumentException("Rule ID cannot be empty.");
 }
+if (severity == null ||
+    (!severity.equalsIgnoreCase(LOW) &&
+     !severity.equalsIgnoreCase(MEDIUM) &&
+     !severity.equalsIgnoreCase(HIGH))) {
+    throw new IllegalArgumentException("Invalid alert severity.");
+}
                 this.ruleId = ruleId;
                 this.severity = severity;
                 this.sourceIp = sourceIp;
