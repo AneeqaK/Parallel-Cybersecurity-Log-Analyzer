@@ -57,6 +57,9 @@ public String getStatus() {
 public String getMessage() {
     return message;
 }
+public boolean hasAlerts() {
+    return alerts != null && !alerts.isEmpty();
+}
 
     
 
