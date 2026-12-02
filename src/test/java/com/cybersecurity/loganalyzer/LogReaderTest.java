@@ -53,5 +53,19 @@ public class LogReaderTest {
         } else {
             System.out.println("Test Failed: Missing file was accepted.");
         }
+                // Empty CSV file test
+        System.out.println("\nEmpty CSV File Test:");
+
+        Path emptyFile = Path.of("test-data/empty.csv");
+
+        LogReadResult emptyResult = reader.readFile(emptyFile);
+
+        System.out.println(emptyResult);
+
+        if (emptyResult.getTotalErrors() > 0) {
+            System.out.println("Test Passed: Empty CSV file detected.");
+        } else {
+            System.out.println("Test Failed: Empty CSV file was accepted.");
+        }
     }
 }
