@@ -1,3 +1,1 @@
-public void setBenchmarkStatus(String benchmarkStatus) {
-    this.benchmarkStatus = benchmarkStatus;
-}
+private int datasetSize;
