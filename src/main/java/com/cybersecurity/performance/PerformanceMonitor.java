@@ -1,4 +1,3 @@
-public String getVersion() {
-    return "1.0";
-}
+public void startBenchmark() {
 
+}
