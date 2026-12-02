@@ -19,4 +19,7 @@ public class Alert {
                 this.description = description;
                 this.eventCount = eventCount;
 }
+public String getRuleId() {
+    return ruleId;
+}
 }
