@@ -8,4 +8,5 @@ public class Alert {
     private String severity;
     private String sourceIp;
     private String username;
+    private String description;
 }
