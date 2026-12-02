@@ -16,6 +16,7 @@ public class LogEntry {
                     this.timestamp = timestamp;
                     this.sourceIp = sourceIp;
                     this.username = username;
+                    this.status = status;
 
 }
 }
