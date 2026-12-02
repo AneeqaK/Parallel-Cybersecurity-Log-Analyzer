@@ -1,3 +1,3 @@
-public int getRecordCount() {
-    return recordCount;
+public void setRecordCount(int recordCount) {
+    this.recordCount = recordCount;
 }
