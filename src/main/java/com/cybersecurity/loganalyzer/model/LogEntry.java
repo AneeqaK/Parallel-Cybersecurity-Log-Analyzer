@@ -6,6 +6,8 @@ import java.time.Instant;
  * Represents a login event.
  */
 public class LogEntry {
+    public static final String SUCCESS = "SUCCESS";
+public static final String FAILED = "FAILED";
      private Instant timestamp;
      private String sourceIp;
      private String username;
