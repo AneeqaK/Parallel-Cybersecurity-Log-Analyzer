@@ -21,6 +21,7 @@ public class AnalysisResult {
                       long processingTimeNanos, String status,
                       String message) {
                         this.engineName = engineName;
+                        this.totalEntries = totalEntries;
 }
 
 
