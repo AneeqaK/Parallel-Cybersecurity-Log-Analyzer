@@ -15,5 +15,6 @@ public class Alert {
                 this.ruleId = ruleId;
                 this.severity = severity;
                 this.sourceIp = sourceIp;
+                this.username = username;
 }
 }
