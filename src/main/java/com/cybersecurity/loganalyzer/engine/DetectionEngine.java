@@ -70,6 +70,7 @@ public AnalysisResult analyze(List<LogEntry> entries) {
 private void detectRepeatedAccountFailures(
         List<LogEntry> entries,
         List<Alert> alerts) {
+            int threshold = config.getAccountFailureThreshold();
 
 }
 
