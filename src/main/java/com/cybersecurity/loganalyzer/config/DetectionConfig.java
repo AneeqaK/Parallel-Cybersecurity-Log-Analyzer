@@ -33,6 +33,7 @@ public class DetectionConfig {
             this.multipleUsernameThreshold = multipleUsernameThreshold;
             this.multipleUsernameWindowMinutes = multipleUsernameWindowMinutes;
             this.rapidAttemptThreshold = rapidAttemptThreshold;
+            this.rapidAttemptWindowMinutes = rapidAttemptWindowMinutes;
             
 
 
