@@ -128,6 +128,14 @@ modeComboBox.setPrefWidth(250);
         // Dashboard content
         VBox content = new VBox(20);
         content.setAlignment(Pos.CENTER);
+        // Summary cards arranged horizontally
+        HBox summaryCards = new HBox(20);
+        summaryCards.setAlignment(Pos.CENTER);
+        summaryCards.getChildren().addAll(
+        totalLogsCard,
+        failedLoginsCard,
+        suspiciousAttemptsCard
+);
         content.getChildren().addAll(
         welcome,
         browseButton,
@@ -136,9 +144,7 @@ modeComboBox.setPrefWidth(250);
         modeComboBox,
         threadLabel,
         threadComboBox,
-        totalLogsCard,
-        failedLoginsCard,
-        suspiciousAttemptsCard
+        summaryCards
 );
         // Header
         VBox header = new VBox(8);
