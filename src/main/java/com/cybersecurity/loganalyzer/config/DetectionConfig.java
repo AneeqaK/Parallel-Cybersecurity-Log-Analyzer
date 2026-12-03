@@ -102,6 +102,9 @@ public long getRapidAttemptWindowMinutes() {
 public int getSuccessAfterFailureThreshold() {
     return successAfterFailureThreshold;
 }
+public long getSuccessAfterFailureWindowMinutes() {
+    return successAfterFailureWindowMinutes;
+}
             
 
 
