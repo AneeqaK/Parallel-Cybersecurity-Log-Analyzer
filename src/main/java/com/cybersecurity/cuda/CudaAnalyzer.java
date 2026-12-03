@@ -23,4 +23,9 @@ public void stopCudaBenchmark() {
     System.out.println(
             "CUDA Benchmark Finished");
 }
+public String getCudaVersion() {
+
+    return "CUDA Version Unknown";
+}
+
 }
