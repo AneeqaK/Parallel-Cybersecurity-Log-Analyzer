@@ -32,6 +32,9 @@ public class DetectionConfig {
 if (accountFailureWindowMinutes <= 0) {
     throw new IllegalArgumentException("Account failure window must be positive.");
 }
+if (ipFailureThreshold <= 0) {
+    throw new IllegalArgumentException("IP failure threshold must be positive.");
+}
             this.accountFailureThreshold = accountFailureThreshold;
             this.accountFailureWindowMinutes = accountFailureWindowMinutes;
             this.ipFailureThreshold = ipFailureThreshold;
