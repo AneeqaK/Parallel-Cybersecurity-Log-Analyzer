@@ -96,6 +96,9 @@ public long getMultipleUsernameWindowMinutes() {
 public int getRapidAttemptThreshold() {
     return rapidAttemptThreshold;
 }
+public long getRapidAttemptWindowMinutes() {
+    return rapidAttemptWindowMinutes;
+}
             
 
 
