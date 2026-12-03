@@ -114,6 +114,14 @@ if (minutesElapsed <= windowMinutes) {
 
 }
 if (count >= threshold && !alertGenerated) {
+    alerts.add(new Alert(
+        "ACCOUNT_FAILURES",
+        Alert.HIGH,
+        failures.get(start).getSourceIp(),
+        account.getKey(),
+        "Repeated failed login attempts detected for this account.",
+        count
+));
 
 }
 
