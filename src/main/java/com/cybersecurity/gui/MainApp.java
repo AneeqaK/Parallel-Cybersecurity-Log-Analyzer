@@ -84,6 +84,22 @@ modeComboBox.setPrefWidth(250);
         Label analysisStatusLabel = new Label("Analysis Status: Ready - Select a log file to begin");
         analysisStatusLabel.setFont(Font.font("Arial", 14));
         analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+        Label progressLabel = new Label("Analysis Progress");
+        progressLabel.setMaxWidth(Double.MAX_VALUE);
+        progressLabel.setAlignment(Pos.CENTER);
+        
+        ProgressBar analysisProgressBar = new ProgressBar(0);
+        analysisProgressBar.setPrefWidth(400);
+        analysisProgressBar.setMaxWidth(400);
+        Label progressPercentLabel = new Label("0%");
+        progressPercentLabel.setFont(Font.font("Arial", 14));
+        progressPercentLabel.setTextFill(Color.web("#172554"));
+        HBox progressContainer = new HBox(12);
+        progressContainer.setAlignment(Pos.CENTER);
+        progressContainer.getChildren().addAll(
+                analysisProgressBar,
+                progressPercentLabel
+        );
         selectedFileLabel.setFont(Font.font("Arial", 13));
         selectedFileLabel.setTextFill(Color.web("#475569"));
         browseButton.setOnAction(event -> {
@@ -149,6 +165,8 @@ modeComboBox.setPrefWidth(250);
         browseButton,
         selectedFileLabel,
         analysisStatusLabel,
+        progressLabel,
+        progressContainer,
         modeLabel,
         modeComboBox,
         threadLabel,
