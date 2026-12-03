@@ -109,12 +109,7 @@ public class BenchmarkResult {
         return processingMode;
     }
 
-    public void setProcessingMode(String processingMode) {
-        this.processingMode = processingMode;
-    }
-    public String getProcessingMode() {
-    return processingMode;
-}
+   
 
 public void setProcessingMode(String processingMode) {
     this.processingMode = processingMode;
@@ -147,11 +142,6 @@ public void setThreadCount(int threadCount) {
 }
 
 
-public String getSummary() {
-    return "Speedup: " + speedup +
-            ", Throughput: " + throughput +
-            ", Efficiency: " + efficiency;
-}
 
     public String getSummary() {
         return "Speedup: " + speedup +
