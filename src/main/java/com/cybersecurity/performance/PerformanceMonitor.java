@@ -72,7 +72,11 @@ public BenchmarkResult compare() {
     BenchmarkResult result =
             new BenchmarkResult();
 
-    result.setBenchmarkStatus("COMPLETED");
+    result.setBenchmarkStatus(
+            "BENCHMARK COMPLETED");
+
+    result.setProcessingMode(
+            "CPU PARALLEL");
 
     return result;
 }
