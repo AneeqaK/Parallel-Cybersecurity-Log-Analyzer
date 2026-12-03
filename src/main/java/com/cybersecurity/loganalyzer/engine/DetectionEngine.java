@@ -6,7 +6,8 @@ import com.cybersecurity.loganalyzer.model.LogEntry;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.HashMap;
+import java.util.Map;
 /**
  * Implements cybersecurity detection rules
  * for identifying suspicious login activities.
