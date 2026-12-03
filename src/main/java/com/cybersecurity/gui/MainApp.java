@@ -18,11 +18,15 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
 public class MainApp extends Application{
         private File selectedLogFile;
+        private Label totalLogsValue;
         private VBox createSummaryCard(String title, String value) {
         Label titleLabel = new Label(title);
         titleLabel.setFont(Font.font("Arial", 14));
         titleLabel.setTextFill(Color.web("#64748b"));
         Label valueLabel = new Label(value);
+        if (title.equals("Total Log Entries")) {
+                totalLogsValue = valueLabel;
+        }
         valueLabel.setFont(Font.font("Arial", 28));
         valueLabel.setTextFill(Color.web("#172554"));
         
@@ -138,6 +142,7 @@ startAnalysisButton.setOnAction(event -> {
 });
 resetButton.setOnAction(event -> {
         selectedLogFile = null;
+        totalLogsValue.setText("0");
         analysisStatusLabel.setText(
                 "Analysis Status: Ready - Select a log file to begin"
         );
