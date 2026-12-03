@@ -35,6 +35,7 @@ public AnalysisResult analyze(List<LogEntry> entries) {
     int failedLogins = 0;
     int successfulLogins = 0;
     List<Alert> alerts = new ArrayList<>();
+    List<String> suspiciousIps = new ArrayList<>();
 
     for (LogEntry entry : entries) {
 
