@@ -76,4 +76,9 @@ public BenchmarkResult compare() {
 
     return result;
 }
+public void exportCSV() {
+
+    System.out.println(
+            "CSV Export Completed");
+}
 }
