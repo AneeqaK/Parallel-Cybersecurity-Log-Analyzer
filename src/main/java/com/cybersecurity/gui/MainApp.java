@@ -10,6 +10,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+import javafx.stage.FileChooser;
+import java.io.File;
 public class MainApp extends Application {
 @Override
     public void start(Stage stage) {
@@ -34,6 +36,33 @@ public class MainApp extends Application {
         welcome.setFont(Font.font("Arial", 16));
         // Browse button (functionality will be added next)
         Button browseButton = new Button("Browse Log File");
+        Label selectedFileLabel = new Label("No file selected");
+        selectedFileLabel.setFont(Font.font("Arial", 13));
+        selectedFileLabel.setTextFill(Color.web("#475569"));
+        browseButton.setOnAction(event -> {
+                FileChooser fileChooser = new FileChooser();
+                fileChooser.setTitle("Select Log File");
+                fileChooser.getExtensionFilters().add(
+                        new FileChooser.ExtensionFilter(
+                                "Log Files (*.csv, *.txt)", "*.csv", "*.txt"
+        )
+    );
+    File selectedFile = fileChooser.showOpenDialog(stage);
+    if (selectedFile != null) {
+        String fileName = selectedFile.getName().toLowerCase();
+        if (fileName.endsWith(".csv") || fileName.endsWith(".txt")) {
+                selectedFileLabel.setText(
+                        "Selected file: " + selectedFile.getName()
+                 );
+    } else {
+        selectedFileLabel.setText(
+                "Invalid file! Please select CSV or TXT."
+        );
+    }
+} else {
+    selectedFileLabel.setText("No file selected");
+}
+});
         browseButton.setPrefWidth(180);
         browseButton.setPrefHeight(40);
         browseButton.setStyle(
@@ -45,7 +74,11 @@ public class MainApp extends Application {
         // Dashboard content
         VBox content = new VBox(20);
         content.setAlignment(Pos.CENTER);
-        content.getChildren().addAll(welcome, browseButton);
+        content.getChildren().addAll(
+                welcome,
+                browseButton,
+                selectedFileLabel
+        );
         // Header
         VBox header = new VBox(8);
         header.getChildren().addAll(title, subtitle);
