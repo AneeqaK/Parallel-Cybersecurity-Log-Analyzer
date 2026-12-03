@@ -10,3 +10,4 @@ Future
 CUDA
 Features
 Serial Log Analysis
+Parallel Processing
