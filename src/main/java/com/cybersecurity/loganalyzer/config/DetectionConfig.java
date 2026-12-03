@@ -31,6 +31,7 @@ public class DetectionConfig {
             this.ipFailureThreshold = ipFailureThreshold;
             this.ipFailureWindowMinutes = ipFailureWindowMinutes;
             this.multipleUsernameThreshold = multipleUsernameThreshold;
+            this.multipleUsernameWindowMinutes = multipleUsernameWindowMinutes;
             
 
 
