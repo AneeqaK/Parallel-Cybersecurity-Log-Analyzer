@@ -80,6 +80,9 @@ threadComboBox.setValue(4);
 threadComboBox.setPrefWidth(250);
 modeComboBox.setPrefWidth(250);
         Label selectedFileLabel = new Label("No file selected");
+        Label analysisStatusLabel = new Label("Analysis Status: Ready - Select a log file to begin");
+        analysisStatusLabel.setFont(Font.font("Arial", 14));
+        analysisStatusLabel.setTextFill(Color.web("#16a34a"));
         selectedFileLabel.setFont(Font.font("Arial", 13));
         selectedFileLabel.setTextFill(Color.web("#475569"));
         browseButton.setOnAction(event -> {
@@ -144,6 +147,7 @@ modeComboBox.setPrefWidth(250);
         welcome,
         browseButton,
         selectedFileLabel,
+        analysisStatusLabel,
         modeLabel,
         modeComboBox,
         threadLabel,
