@@ -75,6 +75,9 @@ private void detectRepeatedAccountFailures(
             long windowMinutes = config.getAccountFailureWindowMinutes();
             Map<String, List<LogEntry>> accountFailures = new HashMap<>();
             for (LogEntry entry : entries) {
+                if (entry.isFailed()) {
+
+}
 
 }
 
