@@ -16,7 +16,7 @@ import javafx.stage.FileChooser;
 import java.io.File;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
-public class MainApp extends Application {
+public class MainApp extends Application{
         private File selectedLogFile;
         private VBox createSummaryCard(String title, String value) {
         Label titleLabel = new Label(title);
