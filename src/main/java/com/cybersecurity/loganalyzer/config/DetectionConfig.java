@@ -7,5 +7,6 @@ package com.cybersecurity.loganalyzer.config;
 public class DetectionConfig {
     private int accountFailureThreshold;
     private long accountFailureWindowMinutes;
+    private int ipFailureThreshold;
 
 }
