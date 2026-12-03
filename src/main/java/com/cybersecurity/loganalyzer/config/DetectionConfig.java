@@ -1,0 +1,9 @@
+package com.cybersecurity.loganalyzer.config;
+
+/**
+ * Stores configurable thresholds and time windows
+ * for cybersecurity detection rules.
+ */
+public class DetectionConfig {
+
+}
