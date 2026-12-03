@@ -67,5 +67,10 @@ public AnalysisResult analyze(List<LogEntry> entries) {
             "Log analysis completed successfully."
     );
 }
+private void detectRepeatedAccountFailures(
+        List<LogEntry> entries,
+        List<Alert> alerts) {
+
+}
 
 }
