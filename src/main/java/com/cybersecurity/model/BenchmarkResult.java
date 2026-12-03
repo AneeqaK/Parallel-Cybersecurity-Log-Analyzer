@@ -1,3 +1,127 @@
-public void setRecordCount(int recordCount) {
-    this.recordCount = recordCount;
+package com.cybersecurity.loganalyzer.model;
+
+public class BenchmarkResult {
+
+    private double serialTimeMs;
+    private double cpuParallelTimeMs;
+    private double cudaKernelTimeMs;
+    private double cudaEndToEndTimeMs;
+
+    private int threadCount;
+    private int datasetSize;
+    private int recordCount;
+
+    private double speedup;
+    private double throughput;
+    private double efficiency;
+
+    private boolean cudaAvailable;
+
+    private String hardwareDescription;
+    private String benchmarkStatus;
+
+    public BenchmarkResult() {
+
+    }
+
+    public double getSerialTimeMs() {
+        return serialTimeMs;
+    }
+
+    public void setSerialTimeMs(double serialTimeMs) {
+        this.serialTimeMs = serialTimeMs;
+    }
+
+    public double getCpuParallelTimeMs() {
+        return cpuParallelTimeMs;
+    }
+
+    public void setCpuParallelTimeMs(double cpuParallelTimeMs) {
+        this.cpuParallelTimeMs = cpuParallelTimeMs;
+    }
+
+    public double getSpeedup() {
+        return speedup;
+    }
+
+    public void setSpeedup(double speedup) {
+        this.speedup = speedup;
+    }
+
+    public double getThroughput() {
+        return throughput;
+    }
+
+    public void setThroughput(double throughput) {
+        this.throughput = throughput;
+    }
+
+    public double getEfficiency() {
+        return efficiency;
+    }
+
+    public void setEfficiency(double efficiency) {
+        this.efficiency = efficiency;
+    }
+
+    public boolean isCudaAvailable() {
+        return cudaAvailable;
+    }
+
+    public void setCudaAvailable(boolean cudaAvailable) {
+        this.cudaAvailable = cudaAvailable;
+    }
+
+    public String getHardwareDescription() {
+        return hardwareDescription;
+    }
+
+    public void setHardwareDescription(String hardwareDescription) {
+        this.hardwareDescription = hardwareDescription;
+    }
+
+    public String getBenchmarkStatus() {
+        return benchmarkStatus;
+    }
+
+    public void setBenchmarkStatus(String benchmarkStatus) {
+        this.benchmarkStatus = benchmarkStatus;
+    }
+
+    public int getDatasetSize() {
+        return datasetSize;
+    }
+
+    public void setDatasetSize(int datasetSize) {
+        this.datasetSize = datasetSize;
+    }
+
+    public int getRecordCount() {
+        return recordCount;
+    }
+
+    public void setRecordCount(int recordCount) {
+        this.recordCount = recordCount;
+    }
+
+    public String getSummary() {
+        return "Speedup: " + speedup +
+                ", Throughput: " + throughput +
+                ", Efficiency: " + efficiency;
+    }
+
+    public String getReportTitle() {
+        return "Cybersecurity Log Analyzer Benchmark Report";
+    }
+
+    @Override
+    public String toString() {
+        return "BenchmarkResult{" +
+                "serialTimeMs=" + serialTimeMs +
+                ", cpuParallelTimeMs=" + cpuParallelTimeMs +
+                ", speedup=" + speedup +
+                ", throughput=" + throughput +
+                ", efficiency=" + efficiency +
+                '}';
+    }
 }
