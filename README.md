@@ -21,3 +21,4 @@ Parallel processing uses multiple threads.
 CUDA Module
 CUDA processing simulates GPU based execution.
 Chunk Division
+Workload is divided into four chunks.
