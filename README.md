@@ -34,3 +34,4 @@ Serial Analyzer
 CPU Parallel Analyzer
 Callable and Future
 CUDA Module
+Performance Results
