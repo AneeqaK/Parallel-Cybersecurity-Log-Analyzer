@@ -12,6 +12,9 @@ public class CudaAnalyzer {
         System.out.println(
         "GPU Result = "
                 + gpuResult);
+
+        System.out.println(
+        "CUDA Processing Completed");        
     }
 
 }
