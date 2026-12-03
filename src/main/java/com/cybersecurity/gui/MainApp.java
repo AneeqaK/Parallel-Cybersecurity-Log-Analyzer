@@ -47,6 +47,13 @@ public class MainApp extends Application {
         "CUDA Processing"
 );
 modeComboBox.setValue("Serial Processing");
+// CPU Thread Count Selection
+Label threadLabel = new Label("CPU Thread Count:");
+threadLabel.setFont(Font.font("Arial", 16));
+ComboBox<Integer> threadComboBox = new ComboBox<>();
+threadComboBox.getItems().addAll(1, 2, 4, 8, 16);
+threadComboBox.setValue(4);
+threadComboBox.setPrefWidth(250);
 modeComboBox.setPrefWidth(250);
         Label selectedFileLabel = new Label("No file selected");
         selectedFileLabel.setFont(Font.font("Arial", 13));
@@ -91,7 +98,9 @@ modeComboBox.setPrefWidth(250);
         browseButton,
         selectedFileLabel,
         modeLabel,
-        modeComboBox
+        modeComboBox,
+        threadLabel,
+        threadComboBox
 );
         // Header
         VBox header = new VBox(8);
