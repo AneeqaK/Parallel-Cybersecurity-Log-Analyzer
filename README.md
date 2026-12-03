@@ -17,3 +17,4 @@ CUDA Integration
 Serial Processing
 Serial processing analyzes logs one by one.
 Parallel Processing
+Parallel processing uses multiple threads.
