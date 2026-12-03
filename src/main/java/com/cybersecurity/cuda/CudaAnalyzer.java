@@ -7,7 +7,11 @@ public class CudaAnalyzer {
         System.out.println(
                 "CUDA Processing Started");
 
-        int gpuResult = 500;        
+        int gpuResult = 500; 
+        
+        System.out.println(
+        "GPU Result = "
+                + gpuResult);
     }
 
 }
