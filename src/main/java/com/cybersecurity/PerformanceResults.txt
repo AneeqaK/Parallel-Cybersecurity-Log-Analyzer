@@ -1,0 +1,31 @@
+=========================
+PERFORMANCE RESULTS
+=========================
+
+Serial Processing
+
+Execution Time = _______
+
+-------------------------
+
+Parallel Processing
+
+Total Suspicious Logs = 420
+
+-------------------------
+
+CUDA Processing
+
+GPU Result = 500
+
+-------------------------
+
+Project Status
+
+Serial Module Completed
+
+Parallel Module Completed
+
+CUDA Module Completed
+
+=========================

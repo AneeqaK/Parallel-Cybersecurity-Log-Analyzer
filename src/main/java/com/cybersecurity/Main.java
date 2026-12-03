@@ -20,9 +20,11 @@ public class Main {
                 new CpuParallelAnalyzer();
 
         parallel.startProcessing();
-        cuda.startCudaProcessing();
+
         CudaAnalyzer cuda =
-        new CudaAnalyzer();
+                new CudaAnalyzer();
+
+        cuda.startCudaProcessing();
 
         System.out.println(
                 "Application Finished");
