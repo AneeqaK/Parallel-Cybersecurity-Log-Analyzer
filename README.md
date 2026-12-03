@@ -30,3 +30,4 @@ Total Suspicious Logs = 420
 GPU Result = 500
 Application Finished
 Team Member 3 Contribution
+Serial Analyzer
