@@ -36,3 +36,4 @@ Callable and Future
 CUDA Module
 Performance Results
 Conclusion
+The project successfully demonstrates serial and parallel cybersecurity log analysis.
