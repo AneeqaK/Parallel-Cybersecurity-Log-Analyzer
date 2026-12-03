@@ -31,3 +31,4 @@ GPU Result = 500
 Application Finished
 Team Member 3 Contribution
 Serial Analyzer
+CPU Parallel Analyzer
