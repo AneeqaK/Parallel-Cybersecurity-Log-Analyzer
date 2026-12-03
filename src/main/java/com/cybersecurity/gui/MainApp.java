@@ -117,6 +117,10 @@ modeComboBox.setPrefWidth(250);
         "Total Log Entries",
         "0"
 );
+        VBox failedLoginsCard = createSummaryCard(
+        "Failed Login Attempts",
+        "0"
+);
         // Dashboard content
         VBox content = new VBox(20);
         content.setAlignment(Pos.CENTER);
@@ -128,7 +132,8 @@ modeComboBox.setPrefWidth(250);
         modeComboBox,
         threadLabel,
         threadComboBox,
-        totalLogsCard
+        totalLogsCard,
+        failedLoginsCard
 );
         // Header
         VBox header = new VBox(8);
