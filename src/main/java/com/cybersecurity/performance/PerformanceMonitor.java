@@ -67,4 +67,13 @@ public BenchmarkResult createBenchmarkResult() {
 
     return result;
 }
+public BenchmarkResult compare() {
+
+    BenchmarkResult result =
+            new BenchmarkResult();
+
+    result.setBenchmarkStatus("COMPLETED");
+
+    return result;
+}
 }
