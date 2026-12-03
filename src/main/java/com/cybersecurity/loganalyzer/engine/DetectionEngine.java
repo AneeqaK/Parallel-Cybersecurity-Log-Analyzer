@@ -58,6 +58,7 @@ public AnalysisResult analyze(List<LogEntry> entries) {
         }
     }
     detectRepeatedAccountFailures(entries, alerts);
+    detectRepeatedIpFailures(entries, alerts);
     long processingTime = System.nanoTime() - startTime;
 
     return new AnalysisResult(
@@ -132,6 +133,74 @@ alertGenerated = true;
 
 }
 
+}
+private void detectRepeatedIpFailures(
+        List<LogEntry> entries,
+        List<Alert> alerts) {
+
+    int threshold = config.getIpFailureThreshold();
+    long windowMinutes = config.getIpFailureWindowMinutes();
+
+    Map<String, List<LogEntry>> ipFailures = new HashMap<>();
+
+    // Group failed logins by IP address
+    for (LogEntry entry : entries) {
+
+        if (entry.isFailed()) {
+
+            String sourceIp = entry.getSourceIp();
+
+            ipFailures.putIfAbsent(sourceIp, new ArrayList<>());
+
+            ipFailures.get(sourceIp).add(entry);
+        }
+    }
+
+    // Check each IP address
+    for (Map.Entry<String, List<LogEntry>> ip
+            : ipFailures.entrySet()) {
+
+        List<LogEntry> failures = ip.getValue();
+
+        failures.sort(Comparator.comparing(LogEntry::getTimestamp));
+
+        boolean alertGenerated = false;
+
+        for (int start = 0; start < failures.size(); start++) {
+
+            Instant windowStart = failures.get(start).getTimestamp();
+
+            int count = 0;
+
+            for (int end = start; end < failures.size(); end++) {
+
+                long minutesElapsed = Duration.between(
+                        windowStart,
+                        failures.get(end).getTimestamp()
+                ).toMinutes();
+
+                if (minutesElapsed <= windowMinutes) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+
+            if (count >= threshold && !alertGenerated) {
+
+                alerts.add(new Alert(
+                        "IP_FAILURES",
+                        Alert.HIGH,
+                        ip.getKey(),
+                        failures.get(start).getUsername(),
+                        "Repeated failed login attempts detected from this IP.",
+                        count
+                ));
+
+                alertGenerated = true;
+            }
+        }
+    }
 }
 
 }
