@@ -1,0 +1,7 @@
+CUDA Testing
+
+CudaAnalyzer compiled successfully.
+
+CUDA status method tested.
+
+CUDA benchmark methods tested.
