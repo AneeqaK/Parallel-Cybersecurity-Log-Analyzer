@@ -14,3 +14,4 @@ Parallel Processing
 Chunk Division
 Result Aggregation
 CUDA Integration
+Serial Processing
