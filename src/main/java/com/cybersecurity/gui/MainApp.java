@@ -124,10 +124,17 @@ modeComboBox.setPrefWidth(250);
                 resetButton
 );
 startAnalysisButton.setOnAction(event -> {
+        if (selectedLogFile == null) {
         analysisStatusLabel.setText(
-                "Analysis engine is not connected yet."
+                "Please select a log file first."
+        );
+        analysisStatusLabel.setTextFill(Color.web("#dc2626"));
+    } else {
+        analysisStatusLabel.setText(
+                "File selected. Analysis engine is not connected yet."
         );
         analysisStatusLabel.setTextFill(Color.web("#d97706"));
+    }
 });
 resetButton.setOnAction(event -> {
         selectedLogFile = null;
