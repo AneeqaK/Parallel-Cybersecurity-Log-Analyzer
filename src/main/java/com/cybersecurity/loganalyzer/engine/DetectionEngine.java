@@ -7,6 +7,15 @@ import com.cybersecurity.loganalyzer.config.DetectionConfig;
  */
 public class DetectionEngine {
     private final DetectionConfig config;
+    public DetectionEngine(DetectionConfig config) {
+
+    if (config == null) {
+        throw new IllegalArgumentException(
+                "Detection configuration cannot be null.");
+    }
+
+    this.config = config;
+}
     
 
 
