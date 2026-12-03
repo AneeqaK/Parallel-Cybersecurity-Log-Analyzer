@@ -35,6 +35,7 @@ public class DetectionConfig {
             this.rapidAttemptThreshold = rapidAttemptThreshold;
             this.rapidAttemptWindowMinutes = rapidAttemptWindowMinutes;
             this.successAfterFailureThreshold = successAfterFailureThreshold;
+            this.successAfterFailureWindowMinutes = successAfterFailureWindowMinutes;
             
 
 
