@@ -1,0 +1,5 @@
+Speedup = Serial Time / Parallel Time
+
+Throughput = Processed Records / Execution Time
+
+Efficiency = Speedup / Thread Count
