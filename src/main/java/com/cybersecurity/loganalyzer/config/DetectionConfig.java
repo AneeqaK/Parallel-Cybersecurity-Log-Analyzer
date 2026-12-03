@@ -35,6 +35,9 @@ if (accountFailureWindowMinutes <= 0) {
 if (ipFailureThreshold <= 0) {
     throw new IllegalArgumentException("IP failure threshold must be positive.");
 }
+if (ipFailureWindowMinutes <= 0) {
+    throw new IllegalArgumentException("IP failure window must be positive.");
+}
             this.accountFailureThreshold = accountFailureThreshold;
             this.accountFailureWindowMinutes = accountFailureWindowMinutes;
             this.ipFailureThreshold = ipFailureThreshold;
