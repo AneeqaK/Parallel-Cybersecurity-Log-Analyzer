@@ -34,6 +34,6 @@ Serial Analyzer
 CPU Parallel Analyzer
 Callable and Future
 CUDA Module
-Performance Results
+performance Results
 Conclusion
 The project successfully demonstrates serial and parallel cybersecurity log analysis.
