@@ -57,7 +57,7 @@ public AnalysisResult analyze(List<LogEntry> entries) {
             successfulLogins++;
         }
     }
-
+    detectRepeatedAccountFailures(entries, alerts);
     long processingTime = System.nanoTime() - startTime;
 
     return new AnalysisResult(
