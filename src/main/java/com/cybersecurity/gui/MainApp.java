@@ -157,7 +157,6 @@ resetButton.setOnAction(event -> {
         analysisStatusLabel.setTextFill(Color.web("#16a34a"));
         analysisProgressBar.setProgress(0);
         progressPercentLabel.setText("0%");
-    
         selectedFileLabel.setText("No file selected");
 });
         selectedFileLabel.setFont(Font.font("Arial", 13));
