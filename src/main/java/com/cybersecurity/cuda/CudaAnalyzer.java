@@ -9,4 +9,8 @@ public class CudaAnalyzer {
 
     return "CUDA Not Available";
 }
+public String getHardwareInfo() {
+
+    return "NVIDIA GPU Information Not Available";
+}
 }
