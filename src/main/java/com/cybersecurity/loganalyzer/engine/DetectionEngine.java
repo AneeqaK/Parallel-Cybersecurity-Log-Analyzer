@@ -103,6 +103,7 @@ for (Map.Entry<String, List<LogEntry>> account
         windowStart,
         failures.get(end).getTimestamp()
 ).toMinutes();
+
 if (minutesElapsed <= windowMinutes) {
 
     count++;
@@ -110,6 +111,9 @@ if (minutesElapsed <= windowMinutes) {
 } else {
 
     break;
+
+}
+if (count >= threshold && !alertGenerated) {
 
 }
 
