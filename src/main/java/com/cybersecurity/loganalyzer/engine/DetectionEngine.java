@@ -103,6 +103,15 @@ for (Map.Entry<String, List<LogEntry>> account
         windowStart,
         failures.get(end).getTimestamp()
 ).toMinutes();
+if (minutesElapsed <= windowMinutes) {
+
+    count++;
+
+} else {
+
+    break;
+
+}
 
 }
 }
