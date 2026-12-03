@@ -1,5 +1,5 @@
-
 package com.cybersecurity.model;
+
 public class BenchmarkResult {
 
     private double serialTimeMs;
@@ -104,6 +104,54 @@ public class BenchmarkResult {
     public void setRecordCount(int recordCount) {
         this.recordCount = recordCount;
     }
+
+    public String getProcessingMode() {
+        return processingMode;
+    }
+
+    public void setProcessingMode(String processingMode) {
+        this.processingMode = processingMode;
+    }
+    public String getProcessingMode() {
+    return processingMode;
+}
+
+public void setProcessingMode(String processingMode) {
+    this.processingMode = processingMode;
+}
+
+// YAHAN ADD KARO 👇
+
+public double getCudaKernelTimeMs() {
+    return cudaKernelTimeMs;
+}
+
+public void setCudaKernelTimeMs(double cudaKernelTimeMs) {
+    this.cudaKernelTimeMs = cudaKernelTimeMs;
+}
+
+public double getCudaEndToEndTimeMs() {
+    return cudaEndToEndTimeMs;
+}
+
+public void setCudaEndToEndTimeMs(double cudaEndToEndTimeMs) {
+    this.cudaEndToEndTimeMs = cudaEndToEndTimeMs;
+}
+
+public int getThreadCount() {
+    return threadCount;
+}
+
+public void setThreadCount(int threadCount) {
+    this.threadCount = threadCount;
+}
+
+
+public String getSummary() {
+    return "Speedup: " + speedup +
+            ", Throughput: " + throughput +
+            ", Efficiency: " + efficiency;
+}
 
     public String getSummary() {
         return "Speedup: " + speedup +
