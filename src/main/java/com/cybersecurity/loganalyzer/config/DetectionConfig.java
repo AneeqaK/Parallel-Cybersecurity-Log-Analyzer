@@ -26,6 +26,7 @@ public class DetectionConfig {
         long rapidAttemptWindowMinutes,
         int successAfterFailureThreshold,
         long successAfterFailureWindowMinutes) {
+            this.accountFailureThreshold = accountFailureThreshold;
 
 }
 }
