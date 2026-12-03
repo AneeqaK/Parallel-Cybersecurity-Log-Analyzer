@@ -26,8 +26,9 @@ public class MainApp extends Application {
         
         VBox card = new VBox(12);
         card.setPadding(new Insets(20));
-        card.setPrefWidth(220);
-        card.setPrefHeight(110);
+        card.setPrefWidth(250);
+        card.setPrefHeight(130);
+        card.setMinWidth(220);
         card.setStyle(
             "-fx-background-color: white;" +
             "-fx-background-radius: 10;" +
@@ -130,8 +131,10 @@ modeComboBox.setPrefWidth(250);
         VBox content = new VBox(20);
         content.setAlignment(Pos.CENTER);
         // Summary cards arranged horizontally
-        HBox summaryCards = new HBox(20);
+        HBox summaryCards = new HBox(15);
         summaryCards.setAlignment(Pos.CENTER);
+        summaryCards.setPadding(new Insets(15));
+        summaryCards.setMaxWidth(Double.MAX_VALUE);
         summaryCards.getChildren().addAll(
         totalLogsCard,
         failedLoginsCard,
