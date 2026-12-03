@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -150,7 +151,13 @@ modeComboBox.setPrefWidth(250);
         VBox header = new VBox(8);
         header.getChildren().addAll(title, subtitle);
         root.setTop(header);
-        root.setCenter(content);
+        ScrollPane scrollPane = new ScrollPane();
+        scrollPane.setContent(content);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
+root.setCenter(scrollPane);
         // Create scene
         Scene scene = new Scene(root, 1100, 700);
         stage.setTitle("Parallel Cybersecurity Log Analyzer");
