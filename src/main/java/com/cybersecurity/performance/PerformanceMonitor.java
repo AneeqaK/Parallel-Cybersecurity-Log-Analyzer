@@ -1,46 +1,49 @@
 package com.cybersecurity.performance;
 
 public class PerformanceMonitor {
+
     public double calculateSpeedup(
-        double serialTime,
-        double parallelTime) {
+            double serialTime,
+            double parallelTime) {
 
-    if (parallelTime <= 0) {
-        return 0;
+        if (parallelTime <= 0) {
+            return 0;
+        }
+
+        return serialTime / parallelTime;
     }
 
-    return serialTime / parallelTime;
-}
-public double calculateThroughput(
-        int records,
-        double timeMs) {
+    public double calculateThroughput(
+            int records,
+            double timeMs) {
 
-    if (timeMs <= 0) {
-        return 0;
+        if (timeMs <= 0) {
+            return 0;
+        }
+
+        return records / (timeMs / 1000.0);
     }
 
-    return records / (timeMs / 1000.0);
-}
-public double calculateEfficiency(
-        double speedup,
-        int threadCount) {
+    public double calculateEfficiency(
+            double speedup,
+            int threadCount) {
 
-    if (threadCount <= 0) {
-        return 0;
+        if (threadCount <= 0) {
+            return 0;
+        }
+
+        return speedup / threadCount;
     }
 
-    return speedup / threadCount;
-}
-public double calculateAverageTime(
-        double run1,
-        double run2,
-        double run3) {
+    public double calculateAverageTime(
+            double run1,
+            double run2,
+            double run3) {
 
-    if (run1 < 0 || run2 < 0 || run3 < 0) {
-        return 0;
+        if (run1 < 0 || run2 < 0 || run3 < 0) {
+            return 0;
+        }
+
+        return (run1 + run2 + run3) / 3;
     }
-
-    return (run1 + run2 + run3) / 3;
-}
-
 }
