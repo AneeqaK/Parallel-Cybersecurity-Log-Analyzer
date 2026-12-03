@@ -10,6 +10,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.time.Duration;
 import java.time.Instant;
+
+import java.util.Comparator;
 /**
  * Implements cybersecurity detection rules
  * for identifying suspicious login activities.
@@ -89,6 +91,7 @@ for (Map.Entry<String, List<LogEntry>> account
         : accountFailures.entrySet()) {
 
     List<LogEntry> failures = account.getValue();
+    failures.sort(Comparator.comparing(LogEntry::getTimestamp));
 
 }
 
