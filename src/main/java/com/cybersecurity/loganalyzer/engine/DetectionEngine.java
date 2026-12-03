@@ -34,6 +34,7 @@ public AnalysisResult analyze(List<LogEntry> entries) {
     int totalEntries = entries.size();
     int failedLogins = 0;
     int successfulLogins = 0;
+    List<Alert> alerts = new ArrayList<>();
 
     for (LogEntry entry : entries) {
 
