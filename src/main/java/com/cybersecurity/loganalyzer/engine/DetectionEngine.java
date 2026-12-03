@@ -293,6 +293,44 @@ for (Map.Entry<String, List<LogEntry>> ip
     List<LogEntry> attempts = ip.getValue();
 
     attempts.sort(Comparator.comparing(LogEntry::getTimestamp));
+    
+    boolean alertGenerated = false;
+
+for (int start = 0; start < attempts.size(); start++) {
+
+    Instant windowStart = attempts.get(start).getTimestamp();
+
+    int count = 0;
+    for (int end = start; end < attempts.size(); end++) {
+
+    long minutesElapsed = Duration.between(
+            windowStart,
+            attempts.get(end).getTimestamp()
+    ).toMinutes();
+
+    if (minutesElapsed <= windowMinutes) {
+        count++;
+    } else {
+        break;
+    }
+
+}
+if (count >= threshold && !alertGenerated) {
+
+    alerts.add(new Alert(
+            "RAPID_ATTEMPTS",
+            Alert.HIGH,
+            ip.getKey(),
+            attempts.get(start).getUsername(),
+            "Rapid login attempts detected from one IP address.",
+            count
+    ));
+
+    alertGenerated = true;
+}
+    
+
+}
 
 }
 
