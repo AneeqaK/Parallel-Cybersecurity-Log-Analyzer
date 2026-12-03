@@ -12,6 +12,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.stage.FileChooser;
 import java.io.File;
+import javafx.scene.control.ComboBox;
 public class MainApp extends Application {
 @Override
     public void start(Stage stage) {
@@ -36,6 +37,17 @@ public class MainApp extends Application {
         welcome.setFont(Font.font("Arial", 16));
         // Browse button (functionality will be added next)
         Button browseButton = new Button("Browse Log File");
+        // Analysis Mode Selection
+        Label modeLabel = new Label("Select Analysis Mode:");
+        modeLabel.setFont(Font.font("Arial", 16));
+        ComboBox<String> modeComboBox = new ComboBox<>();
+        modeComboBox.getItems().addAll(
+        "Serial Processing",
+        "CPU Parallel Processing",
+        "CUDA Processing"
+);
+modeComboBox.setValue("Serial Processing");
+modeComboBox.setPrefWidth(250);
         Label selectedFileLabel = new Label("No file selected");
         selectedFileLabel.setFont(Font.font("Arial", 13));
         selectedFileLabel.setTextFill(Color.web("#475569"));
@@ -75,10 +87,12 @@ public class MainApp extends Application {
         VBox content = new VBox(20);
         content.setAlignment(Pos.CENTER);
         content.getChildren().addAll(
-                welcome,
-                browseButton,
-                selectedFileLabel
-        );
+        welcome,
+        browseButton,
+        selectedFileLabel,
+        modeLabel,
+        modeComboBox
+);
         // Header
         VBox header = new VBox(8);
         header.getChildren().addAll(title, subtitle);
