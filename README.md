@@ -11,3 +11,4 @@ CUDA
 Features
 Serial Log Analysis
 Parallel Processing
+Chunk Division
