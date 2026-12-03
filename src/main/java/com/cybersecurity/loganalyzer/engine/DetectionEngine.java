@@ -12,7 +12,11 @@ import java.time.Duration;
 import java.time.Instant;
 
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
 /**
+ * 
+ 
  * Implements cybersecurity detection rules
  * for identifying suspicious login activities.
  */
@@ -59,6 +63,7 @@ public AnalysisResult analyze(List<LogEntry> entries) {
     }
     detectRepeatedAccountFailures(entries, alerts);
     detectRepeatedIpFailures(entries, alerts);
+    detectMultipleUsernames(entries, alerts);
     long processingTime = System.nanoTime() - startTime;
 
     return new AnalysisResult(
@@ -195,6 +200,71 @@ private void detectRepeatedIpFailures(
                         failures.get(start).getUsername(),
                         "Repeated failed login attempts detected from this IP.",
                         count
+                ));
+
+                alertGenerated = true;
+            }
+        }
+    }
+}
+private void detectMultipleUsernames(
+        List<LogEntry> entries,
+        List<Alert> alerts) {
+
+    int threshold = config.getMultipleUsernameThreshold();
+    long windowMinutes = config.getMultipleUsernameWindowMinutes();
+
+    Map<String, List<LogEntry>> ipEntries = new HashMap<>();
+
+    for (LogEntry entry : entries) {
+
+        String sourceIp = entry.getSourceIp();
+
+        ipEntries.putIfAbsent(sourceIp, new ArrayList<>());
+
+        ipEntries.get(sourceIp).add(entry);
+    }
+
+    for (Map.Entry<String, List<LogEntry>> ip
+            : ipEntries.entrySet()) {
+
+        List<LogEntry> records = ip.getValue();
+
+        records.sort(Comparator.comparing(LogEntry::getTimestamp));
+
+        boolean alertGenerated = false;
+
+        for (int start = 0; start < records.size(); start++) {
+
+            Instant windowStart = records.get(start).getTimestamp();
+
+            Set<String> usernames = new HashSet<>();
+
+            for (int end = start; end < records.size(); end++) {
+
+                long minutesElapsed = Duration.between(
+                        windowStart,
+                        records.get(end).getTimestamp()
+                ).toMinutes();
+
+                if (minutesElapsed <= windowMinutes) {
+
+                    usernames.add(records.get(end).getUsername());
+
+                } else {
+                    break;
+                }
+            }
+
+            if (usernames.size() >= threshold && !alertGenerated) {
+
+                alerts.add(new Alert(
+                        "MULTIPLE_USERNAMES",
+                        Alert.HIGH,
+                        ip.getKey(),
+                        records.get(start).getUsername(),
+                        "Multiple usernames detected from one IP address.",
+                        usernames.size()
                 ));
 
                 alertGenerated = true;
