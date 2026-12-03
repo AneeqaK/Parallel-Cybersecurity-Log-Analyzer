@@ -77,6 +77,7 @@ private void detectRepeatedAccountFailures(
             for (LogEntry entry : entries) {
                 if (entry.isFailed()) {
                     String username = entry.getUsername();
+                    accountFailures.putIfAbsent(username, new ArrayList<>());
 
 }
 
