@@ -2,6 +2,7 @@
 package com.cybersecurity.loganalyzer;
 
 import com.cybersecurity.loganalyzer.model.LogReadResult;
+import com.cybersecurity.loganalyzer.model.LogEntry;
 import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 
 import java.nio.file.Path;
@@ -39,7 +40,8 @@ public class LogReaderTest {
         for (String error : result.getErrors()) {
             System.out.println(error);
         }
-                // Missing file test
+
+        // Missing file test
         System.out.println("\nMissing File Test:");
 
         Path missingFile = Path.of("test-data/missing.csv");
@@ -53,7 +55,8 @@ public class LogReaderTest {
         } else {
             System.out.println("Test Failed: Missing file was accepted.");
         }
-                // Empty CSV file test
+
+        // Empty CSV file test
         System.out.println("\nEmpty CSV File Test:");
 
         Path emptyFile = Path.of("test-data/empty.csv");
@@ -67,7 +70,8 @@ public class LogReaderTest {
         } else {
             System.out.println("Test Failed: Empty CSV file was accepted.");
         }
-                // Unsupported file format test
+
+        // Unsupported file format test
         System.out.println("\nUnsupported File Format Test:");
 
         Path unsupportedFile = Path.of("test-data/unsupported.json");
@@ -81,7 +85,8 @@ public class LogReaderTest {
         } else {
             System.out.println("Test Failed: Unsupported file format was accepted.");
         }
-                // Invalid CSV header test
+
+        // Invalid CSV header test
         System.out.println("\nInvalid CSV Header Test:");
 
         Path invalidHeaderFile = Path.of("test-data/invalid-header.csv");
@@ -94,6 +99,91 @@ public class LogReaderTest {
             System.out.println("Test Passed: Invalid CSV header detected.");
         } else {
             System.out.println("Test Failed: Invalid CSV header was accepted.");
+        }
+
+        // Dedicated parseLine tests
+        testParseLine(reader);
+    }
+
+    // Test individual log record parsing
+    public static void testParseLine(LogReader reader) {
+
+        System.out.println("\nDedicated Log Record Parsing Tests");
+        System.out.println("----------------------------------");
+
+        // Valid record test
+        System.out.println("\nValid Record Test:");
+
+        try {
+            LogEntry entry = reader.parseLine(
+                "2026-12-03T10:30:00,192.168.1.10,hawwa,SUCCESS"
+            );
+
+            System.out.println("Timestamp: " + entry.getTimestamp());
+            System.out.println("Source IP: " + entry.getSourceIp());
+            System.out.println("Username: " + entry.getUsername());
+            System.out.println("Status: " + entry.getStatus());
+            System.out.println("Test Passed: Valid record parsed.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        }
+
+        // Invalid IP test
+        testInvalidRecord(
+            reader,
+            "Invalid IP Test",
+            "2026-12-03T10:30:00,999.168.1.10,hawwa,SUCCESS"
+        );
+
+        // Invalid timestamp test
+        testInvalidRecord(
+            reader,
+            "Invalid Timestamp Test",
+            "invalid-date,192.168.1.10,hawwa,SUCCESS"
+        );
+
+        // Missing username test
+        testInvalidRecord(
+            reader,
+            "Missing Username Test",
+            "2026-12-03T10:30:00,192.168.1.10,,SUCCESS"
+        );
+
+        // Invalid login status test
+        testInvalidRecord(
+            reader,
+            "Invalid Login Status Test",
+            "2026-12-03T10:30:00,192.168.1.10,hawwa,UNKNOWN"
+        );
+
+        // Incorrect number of columns test
+        testInvalidRecord(
+            reader,
+            "Incorrect Columns Test",
+            "2026-12-03T10:30:00,192.168.1.10,hawwa"
+        );
+
+        // Empty record test
+        testInvalidRecord(
+            reader,
+            "Empty Record Test",
+            ""
+        );
+    }
+
+    // Check whether an invalid record is rejected
+    private static void testInvalidRecord(
+            LogReader reader, String testName, String line) {
+
+        System.out.println("\n" + testName + ":");
+
+        try {
+            reader.parseLine(line);
+            System.out.println("Test Failed: Invalid record was accepted.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: " + e.getMessage());
         }
     }
 }
