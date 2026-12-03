@@ -74,6 +74,9 @@ private void detectRepeatedAccountFailures(
             int threshold = config.getAccountFailureThreshold();
             long windowMinutes = config.getAccountFailureWindowMinutes();
             Map<String, List<LogEntry>> accountFailures = new HashMap<>();
+            for (LogEntry entry : entries) {
+
+}
 
 }
 
