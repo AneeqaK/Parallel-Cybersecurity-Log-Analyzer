@@ -1,5 +1,5 @@
-package com.cybersecurity.loganalyzer.model;
 
+package com.cybersecurity.model;
 public class BenchmarkResult {
 
     private double serialTimeMs;
