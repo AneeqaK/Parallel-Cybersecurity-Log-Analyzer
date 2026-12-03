@@ -87,6 +87,9 @@ public int getIpFailureThreshold() {
 public long getIpFailureWindowMinutes() {
     return ipFailureWindowMinutes;
 }
+public int getMultipleUsernameThreshold() {
+    return multipleUsernameThreshold;
+}
             
 
 
