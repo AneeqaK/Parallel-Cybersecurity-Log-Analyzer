@@ -18,4 +18,9 @@ public void startCudaBenchmark() {
     System.out.println(
             "CUDA Benchmark Started");
 }
+public void stopCudaBenchmark() {
+
+    System.out.println(
+            "CUDA Benchmark Finished");
+}
 }
