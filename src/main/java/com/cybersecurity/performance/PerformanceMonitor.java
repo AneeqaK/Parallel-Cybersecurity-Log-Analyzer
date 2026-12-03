@@ -50,4 +50,9 @@ public class PerformanceMonitor {
 
     System.out.println("Benchmark Started");
 }
+
+public void stopBenchmark() {
+
+    System.out.println("Benchmark Finished");
+}
 }
