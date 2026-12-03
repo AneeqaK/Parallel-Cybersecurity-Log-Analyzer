@@ -92,6 +92,8 @@ for (Map.Entry<String, List<LogEntry>> account
 
     List<LogEntry> failures = account.getValue();
     failures.sort(Comparator.comparing(LogEntry::getTimestamp));
+    boolean alertGenerated = false;
+
 
 }
 
