@@ -1,5 +1,4 @@
-# Parallel-Cybersecurity-Log-AnalyzeE
-
+# Parallel-Cybersecurity-Log-Analyzer
 A Java-based multithreaded cybersecurity log analyzer that detects suspicious login activities and compares serial and parallel execution performance.
 Project Overview
 This project analyzes cybersecurity logs using serial and parallel processing.
