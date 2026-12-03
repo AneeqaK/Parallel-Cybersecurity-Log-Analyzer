@@ -27,6 +27,7 @@ public class DetectionConfig {
         int successAfterFailureThreshold,
         long successAfterFailureWindowMinutes) {
             this.accountFailureThreshold = accountFailureThreshold;
+            this.accountFailureWindowMinutes = accountFailureWindowMinutes;
 
 }
 }
