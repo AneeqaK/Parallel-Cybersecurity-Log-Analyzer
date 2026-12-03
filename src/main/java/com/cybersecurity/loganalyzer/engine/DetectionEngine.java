@@ -272,5 +272,14 @@ private void detectMultipleUsernames(
         }
     }
 }
+private void detectRapidAttempts(
+        List<LogEntry> entries,
+        List<Alert> alerts) {
+            int threshold = config.getRapidAttemptThreshold();
+long windowMinutes = config.getRapidAttemptWindowMinutes();
+
+Map<String, List<LogEntry>> ipAttempts = new HashMap<>();
+
+}
 
 }
