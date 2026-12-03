@@ -6,5 +6,8 @@ import com.cybersecurity.loganalyzer.config.DetectionConfig;
  * for identifying suspicious login activities.
  */
 public class DetectionEngine {
+    private final DetectionConfig config;
+    
+
 
 }
