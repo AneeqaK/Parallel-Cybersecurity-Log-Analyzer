@@ -28,3 +28,4 @@ Output Example
 Application Started
 Total Suspicious Logs = 420
 GPU Result = 500
+Application Finished
