@@ -11,5 +11,15 @@ public class PerformanceMonitor {
 
     return serialTime / parallelTime;
 }
+public double calculateThroughput(
+        int records,
+        double timeMs) {
+
+    if (timeMs <= 0) {
+        return 0;
+    }
+
+    return records / (timeMs / 1000.0);
+}
 
 }
