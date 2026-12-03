@@ -21,6 +21,9 @@ public class Main {
 
         parallel.startProcessing();
 
+        CudaAnalyzer cuda =
+        new CudaAnalyzer();
+
         System.out.println(
                 "Application Finished");
     }
