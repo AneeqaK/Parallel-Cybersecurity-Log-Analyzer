@@ -99,6 +99,10 @@ for (Map.Entry<String, List<LogEntry>> account
     int count = 0;
 
     for (int end = start; end < failures.size(); end++) {
+        long minutesElapsed = Duration.between(
+        windowStart,
+        failures.get(end).getTimestamp()
+).toMinutes();
 
 }
 }
