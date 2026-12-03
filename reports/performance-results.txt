@@ -1,0 +1,5 @@
+Performance Monitor Results
+
+Speedup calculation tested.
+Throughput calculation tested.
+Efficiency calculation tested.
