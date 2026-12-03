@@ -78,6 +78,9 @@ if (successAfterFailureWindowMinutes <= 0) {
 public int getAccountFailureThreshold() {
     return accountFailureThreshold;
 }
+public long getAccountFailureWindowMinutes() {
+    return accountFailureWindowMinutes;
+}
             
 
 
