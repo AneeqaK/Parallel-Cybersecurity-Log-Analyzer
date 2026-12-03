@@ -19,6 +19,7 @@ public class BenchmarkResult {
 
     private String hardwareDescription;
     private String benchmarkStatus;
+    private String processingMode;
 
     public BenchmarkResult() {
 
