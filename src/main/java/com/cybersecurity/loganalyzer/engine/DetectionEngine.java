@@ -1,5 +1,11 @@
 package com.cybersecurity.loganalyzer.engine;
 import com.cybersecurity.loganalyzer.config.DetectionConfig;
+import com.cybersecurity.loganalyzer.model.Alert;
+import com.cybersecurity.loganalyzer.model.AnalysisResult;
+import com.cybersecurity.loganalyzer.model.LogEntry;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Implements cybersecurity detection rules
