@@ -12,3 +12,4 @@ Features
 Serial Log Analysis
 Parallel Processing
 Chunk Division
+Result Aggregation
