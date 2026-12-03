@@ -41,6 +41,9 @@ if (ipFailureWindowMinutes <= 0) {
 if (multipleUsernameThreshold <= 0) {
     throw new IllegalArgumentException("Multiple username threshold must be positive.");
 }
+if (multipleUsernameWindowMinutes <= 0) {
+    throw new IllegalArgumentException("Multiple username window must be positive.");
+}
             this.accountFailureThreshold = accountFailureThreshold;
             this.accountFailureWindowMinutes = accountFailureWindowMinutes;
             this.ipFailureThreshold = ipFailureThreshold;
