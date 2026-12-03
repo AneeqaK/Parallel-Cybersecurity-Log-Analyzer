@@ -15,4 +15,17 @@ public class DetectionConfig {
     private long rapidAttemptWindowMinutes;
     private int successAfterFailureThreshold;
     private long successAfterFailureWindowMinutes;
+    public DetectionConfig(
+        int accountFailureThreshold,
+        long accountFailureWindowMinutes,
+        int ipFailureThreshold,
+        long ipFailureWindowMinutes,
+        int multipleUsernameThreshold,
+        long multipleUsernameWindowMinutes,
+        int rapidAttemptThreshold,
+        long rapidAttemptWindowMinutes,
+        int successAfterFailureThreshold,
+        long successAfterFailureWindowMinutes) {
+
+}
 }
