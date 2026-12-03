@@ -71,6 +71,7 @@ private void detectRepeatedAccountFailures(
         List<LogEntry> entries,
         List<Alert> alerts) {
             int threshold = config.getAccountFailureThreshold();
+            long windowMinutes = config.getAccountFailureWindowMinutes();
 
 }
 
