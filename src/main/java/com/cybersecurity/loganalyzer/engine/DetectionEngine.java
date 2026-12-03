@@ -22,7 +22,48 @@ public class DetectionEngine {
 
     this.config = config;
 }
-    
+public AnalysisResult analyze(List<LogEntry> entries) {
 
+    if (entries == null) {
+        throw new IllegalArgumentException(
+                "Log entries cannot be null.");
+    }
+
+    long startTime = System.nanoTime();
+
+    int totalEntries = entries.size();
+    int failedLogins = 0;
+    int successfulLogins = 0;
+
+    for (LogEntry entry : entries) {
+
+        if (entry == null) {
+            throw new IllegalArgumentException(
+                    "Log entries cannot contain null values.");
+        }
+
+        if (entry.isFailed()) {
+            failedLogins++;
+        }
+
+        if (entry.isSuccessful()) {
+            successfulLogins++;
+        }
+    }
+
+    long processingTime = System.nanoTime() - startTime;
+
+    return new AnalysisResult(
+            "DETECTION_ENGINE",
+            totalEntries,
+            failedLogins,
+            successfulLogins,
+            new ArrayList<Alert>(),
+            new ArrayList<String>(),
+            processingTime,
+            "SUCCESS",
+            "Log analysis completed successfully."
+    );
+}
 
 }
