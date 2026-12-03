@@ -13,7 +13,29 @@ import javafx.stage.Stage;
 import javafx.stage.FileChooser;
 import java.io.File;
 import javafx.scene.control.ComboBox;
+import javafx.scene.layout.HBox;
 public class MainApp extends Application {
+        private VBox createSummaryCard(String title, String value) {
+        Label titleLabel = new Label(title);
+        titleLabel.setFont(Font.font("Arial", 14));
+        titleLabel.setTextFill(Color.web("#64748b"));
+        Label valueLabel = new Label(value);
+        valueLabel.setFont(Font.font("Arial", 28));
+        valueLabel.setTextFill(Color.web("#172554"));
+        
+        VBox card = new VBox(12);
+        card.setPadding(new Insets(20));
+        card.setPrefWidth(220);
+        card.setPrefHeight(110);
+        card.setStyle(
+            "-fx-background-color: white;" +
+            "-fx-background-radius: 10;" +
+            "-fx-border-color: #e2e8f0;" +
+            "-fx-border-radius: 10;"
+    );
+    card.getChildren().addAll(titleLabel, valueLabel);
+    return card;
+}
 @Override
     public void start(Stage stage) {
        // Main layout
@@ -90,6 +112,11 @@ modeComboBox.setPrefWidth(250);
                 "-fx-font-size: 14px;" +
                 "-fx-background-radius: 6;"
         );
+        // Total Log Entries Card
+        VBox totalLogsCard = createSummaryCard(
+        "Total Log Entries",
+        "0"
+);
         // Dashboard content
         VBox content = new VBox(20);
         content.setAlignment(Pos.CENTER);
@@ -100,7 +127,8 @@ modeComboBox.setPrefWidth(250);
         modeLabel,
         modeComboBox,
         threadLabel,
-        threadComboBox
+        threadComboBox,
+        totalLogsCard
 );
         // Header
         VBox header = new VBox(8);
