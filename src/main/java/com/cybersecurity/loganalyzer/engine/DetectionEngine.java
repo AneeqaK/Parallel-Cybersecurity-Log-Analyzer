@@ -122,6 +122,7 @@ if (count >= threshold && !alertGenerated) {
         "Repeated failed login attempts detected for this account.",
         count
 ));
+alertGenerated = true;
 
 }
 
