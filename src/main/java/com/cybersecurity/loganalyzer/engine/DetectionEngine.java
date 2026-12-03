@@ -85,6 +85,12 @@ private void detectRepeatedAccountFailures(
 }
 
 }
+for (Map.Entry<String, List<LogEntry>> account
+        : accountFailures.entrySet()) {
+
+    List<LogEntry> failures = account.getValue();
+
+}
 
 }
 
