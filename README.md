@@ -15,3 +15,4 @@ Chunk Division
 Result Aggregation
 CUDA Integration
 Serial Processing
+Serial processing analyzes logs one by one.
