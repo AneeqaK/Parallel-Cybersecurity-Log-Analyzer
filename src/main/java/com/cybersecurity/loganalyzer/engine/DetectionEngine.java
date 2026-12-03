@@ -60,8 +60,8 @@ public AnalysisResult analyze(List<LogEntry> entries) {
             totalEntries,
             failedLogins,
             successfulLogins,
-            new ArrayList<Alert>(),
-            new ArrayList<String>(),
+           alerts,
+           suspiciousIps,
             processingTime,
             "SUCCESS",
             "Log analysis completed successfully."
