@@ -1,4 +1,5 @@
 package com.cybersecurity.loganalyzer.engine;
+import com.cybersecurity.loganalyzer.config.DetectionConfig;
 
 /**
  * Implements cybersecurity detection rules
