@@ -33,3 +33,4 @@ Team Member 3 Contribution
 Serial Analyzer
 CPU Parallel Analyzer
 Callable and Future
+CUDA Module
