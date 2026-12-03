@@ -27,5 +27,11 @@ public String getCudaVersion() {
 
     return "CUDA Version Unknown";
 }
+public boolean runCudaTest() {
 
+    System.out.println(
+            "CUDA Test Running");
+
+    return false;
+}
 }
