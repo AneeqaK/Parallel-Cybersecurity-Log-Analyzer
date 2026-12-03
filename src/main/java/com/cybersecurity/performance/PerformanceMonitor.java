@@ -21,5 +21,15 @@ public double calculateThroughput(
 
     return records / (timeMs / 1000.0);
 }
+public double calculateEfficiency(
+        double speedup,
+        int threadCount) {
+
+    if (threadCount <= 0) {
+        return 0;
+    }
+
+    return speedup / threadCount;
+}
 
 }
