@@ -66,6 +66,7 @@ if (successAfterFailureWindowMinutes <= 0) {
             this.rapidAttemptWindowMinutes = rapidAttemptWindowMinutes;
             this.successAfterFailureThreshold = successAfterFailureThreshold;
             this.successAfterFailureWindowMinutes = successAfterFailureWindowMinutes;
+}
             public static DetectionConfig defaultConfig() {
     return new DetectionConfig(
             5, 10,
@@ -108,5 +109,5 @@ public long getSuccessAfterFailureWindowMinutes() {
             
 
 
-}
+
 }
