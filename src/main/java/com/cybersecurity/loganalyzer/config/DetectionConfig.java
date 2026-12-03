@@ -53,6 +53,9 @@ if (rapidAttemptWindowMinutes <= 0) {
 if (successAfterFailureThreshold <= 0) {
     throw new IllegalArgumentException("Success after failure threshold must be positive.");
 }
+if (successAfterFailureWindowMinutes <= 0) {
+    throw new IllegalArgumentException("Success after failure window must be positive.");
+}
             this.accountFailureThreshold = accountFailureThreshold;
             this.accountFailureWindowMinutes = accountFailureWindowMinutes;
             this.ipFailureThreshold = ipFailureThreshold;
