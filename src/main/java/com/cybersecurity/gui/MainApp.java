@@ -204,6 +204,7 @@ resetButton.setOnAction(event -> {
         analysisStatusLabel,
         progressLabel,
         progressContainer,
+        actionButtons,
         modeLabel,
         modeComboBox,
         threadLabel,
