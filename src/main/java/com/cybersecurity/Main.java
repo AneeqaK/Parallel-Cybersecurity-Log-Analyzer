@@ -2,6 +2,7 @@ package com.cybersecurity;
 
 import com.cybersecurity.serial.SerialAnalyzer;
 import com.cybersecurity.parallel.CpuParallelAnalyzer;
+import com.cybersecurity.cuda.CudaAnalyzer;
 
 public class Main {
 
