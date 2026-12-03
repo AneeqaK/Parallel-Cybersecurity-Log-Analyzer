@@ -76,6 +76,7 @@ private void detectRepeatedAccountFailures(
             Map<String, List<LogEntry>> accountFailures = new HashMap<>();
             for (LogEntry entry : entries) {
                 if (entry.isFailed()) {
+                    String username = entry.getUsername();
 
 }
 
