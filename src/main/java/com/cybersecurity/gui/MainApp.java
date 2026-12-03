@@ -17,6 +17,7 @@ import java.io.File;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
 public class MainApp extends Application {
+        private File selectedLogFile;
         private VBox createSummaryCard(String title, String value) {
         Label titleLabel = new Label(title);
         titleLabel.setFont(Font.font("Arial", 14));
@@ -129,6 +130,7 @@ startAnalysisButton.setOnAction(event -> {
         analysisStatusLabel.setTextFill(Color.web("#d97706"));
 });
 resetButton.setOnAction(event -> {
+        selectedLogFile = null;
         analysisStatusLabel.setText(
                 "Analysis Status: Ready - Select a log file to begin"
         );
@@ -151,16 +153,19 @@ resetButton.setOnAction(event -> {
     if (selectedFile != null) {
         String fileName = selectedFile.getName().toLowerCase();
         if (fileName.endsWith(".csv") || fileName.endsWith(".txt")) {
+                selectedLogFile = selectedFile;
                 selectedFileLabel.setText(
                         "Selected file: " + selectedFile.getName()
                  );
     } else {
+        selectedLogFile = null;
         selectedFileLabel.setText(
                 "Invalid file! Please select CSV or TXT."
         );
     }
 } else {
-    selectedFileLabel.setText("No file selected");
+        selectedLogFile = null;
+        selectedFileLabel.setText("No file selected");
 }
 });
         browseButton.setPrefWidth(180);
