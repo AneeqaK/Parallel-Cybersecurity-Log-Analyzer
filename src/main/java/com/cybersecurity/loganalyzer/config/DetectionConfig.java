@@ -90,6 +90,9 @@ public long getIpFailureWindowMinutes() {
 public int getMultipleUsernameThreshold() {
     return multipleUsernameThreshold;
 }
+public long getMultipleUsernameWindowMinutes() {
+    return multipleUsernameWindowMinutes;
+}
             
 
 
