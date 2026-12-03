@@ -29,6 +29,9 @@ public class DetectionConfig {
             this.accountFailureThreshold = accountFailureThreshold;
             this.accountFailureWindowMinutes = accountFailureWindowMinutes;
             this.ipFailureThreshold = ipFailureThreshold;
+            this.ipFailureWindowMinutes = ipFailureWindowMinutes;
+            
+
 
 }
 }
