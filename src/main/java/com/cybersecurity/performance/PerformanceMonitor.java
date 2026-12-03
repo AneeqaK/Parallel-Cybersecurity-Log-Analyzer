@@ -31,5 +31,16 @@ public double calculateEfficiency(
 
     return speedup / threadCount;
 }
+public double calculateAverageTime(
+        double run1,
+        double run2,
+        double run3) {
+
+    if (run1 < 0 || run2 < 0 || run3 < 0) {
+        return 0;
+    }
+
+    return (run1 + run2 + run3) / 3;
+}
 
 }
