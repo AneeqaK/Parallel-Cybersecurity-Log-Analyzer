@@ -13,4 +13,9 @@ public String getHardwareInfo() {
 
     return "NVIDIA GPU Information Not Available";
 }
+public void startCudaBenchmark() {
+
+    System.out.println(
+            "CUDA Benchmark Started");
+}
 }
