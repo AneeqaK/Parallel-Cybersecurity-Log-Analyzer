@@ -279,6 +279,22 @@ private void detectRapidAttempts(
 long windowMinutes = config.getRapidAttemptWindowMinutes();
 
 Map<String, List<LogEntry>> ipAttempts = new HashMap<>();
+for (LogEntry entry : entries) {
+
+    String sourceIp = entry.getSourceIp();
+
+    ipAttempts.putIfAbsent(sourceIp, new ArrayList<>());
+
+    ipAttempts.get(sourceIp).add(entry);
+}
+for (Map.Entry<String, List<LogEntry>> ip
+        : ipAttempts.entrySet()) {
+
+    List<LogEntry> attempts = ip.getValue();
+
+    attempts.sort(Comparator.comparing(LogEntry::getTimestamp));
+
+}
 
 }
 
