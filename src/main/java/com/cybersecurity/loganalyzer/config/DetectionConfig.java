@@ -47,6 +47,9 @@ if (multipleUsernameWindowMinutes <= 0) {
 if (rapidAttemptThreshold <= 0) {
     throw new IllegalArgumentException("Rapid attempt threshold must be positive.");
 }
+if (rapidAttemptWindowMinutes <= 0) {
+    throw new IllegalArgumentException("Rapid attempt window must be positive.");
+}
             this.accountFailureThreshold = accountFailureThreshold;
             this.accountFailureWindowMinutes = accountFailureWindowMinutes;
             this.ipFailureThreshold = ipFailureThreshold;
