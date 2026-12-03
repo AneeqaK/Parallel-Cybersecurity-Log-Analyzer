@@ -1,5 +1,7 @@
 package com.cybersecurity.performance;
 
+import com.cybersecurity.model.BenchmarkResult;
+
 public class PerformanceMonitor {
 
     public double calculateSpeedup(
@@ -54,5 +56,15 @@ public class PerformanceMonitor {
 public void stopBenchmark() {
 
     System.out.println("Benchmark Finished");
+}
+
+public BenchmarkResult createBenchmarkResult() {
+
+    BenchmarkResult result =
+            new BenchmarkResult();
+
+    result.setBenchmarkStatus("READY");
+
+    return result;
 }
 }
