@@ -81,6 +81,9 @@ public int getAccountFailureThreshold() {
 public long getAccountFailureWindowMinutes() {
     return accountFailureWindowMinutes;
 }
+public int getIpFailureThreshold() {
+    return ipFailureThreshold;
+}
             
 
 
