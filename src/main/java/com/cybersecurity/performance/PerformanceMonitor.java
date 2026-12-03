@@ -46,4 +46,8 @@ public class PerformanceMonitor {
 
         return (run1 + run2 + run3) / 3;
     }
+    public void startBenchmark() {
+
+    System.out.println("Benchmark Started");
+}
 }
