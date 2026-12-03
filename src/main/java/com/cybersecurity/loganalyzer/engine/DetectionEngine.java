@@ -96,6 +96,7 @@ for (Map.Entry<String, List<LogEntry>> account
     for (int start = 0; start < failures.size(); start++) {
 
     Instant windowStart = failures.get(start).getTimestamp();
+    int count = 0;
 
 }
 
