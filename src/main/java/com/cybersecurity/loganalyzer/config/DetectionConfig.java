@@ -10,5 +10,5 @@ public class DetectionConfig {
     private int ipFailureThreshold;
     private long ipFailureWindowMinutes;
     private int multipleUsernameThreshold;
-
+    private long multipleUsernameWindowMinutes;
 }
