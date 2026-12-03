@@ -20,6 +20,7 @@ public class MainApp extends Application{
         private File selectedLogFile;
         private Label totalLogsValue;
         private Label failedLoginsValue;
+        private Label suspiciousAttemptsValue;
         private VBox createSummaryCard(String title, String value) {
         Label titleLabel = new Label(title);
         titleLabel.setFont(Font.font("Arial", 14));
@@ -29,6 +30,8 @@ public class MainApp extends Application{
                 totalLogsValue = valueLabel;
         } else if (title.equals("Failed Login Attempts")) {
                 failedLoginsValue = valueLabel;
+        } else if (title.equals("Suspicious Login Attempts")) {
+                suspiciousAttemptsValue = valueLabel;
         }
         valueLabel.setFont(Font.font("Arial", 28));
         valueLabel.setTextFill(Color.web("#172554"));
@@ -147,6 +150,7 @@ resetButton.setOnAction(event -> {
         selectedLogFile = null;
         totalLogsValue.setText("0");
         failedLoginsValue.setText("0");
+        suspiciousAttemptsValue.setText("0");
         analysisStatusLabel.setText(
                 "Analysis Status: Ready - Select a log file to begin"
         );
