@@ -93,6 +93,11 @@ for (Map.Entry<String, List<LogEntry>> account
     List<LogEntry> failures = account.getValue();
     failures.sort(Comparator.comparing(LogEntry::getTimestamp));
     boolean alertGenerated = false;
+    for (int start = 0; start < failures.size(); start++) {
+
+    Instant windowStart = failures.get(start).getTimestamp();
+
+}
 
 
 }
