@@ -100,6 +100,43 @@ modeComboBox.setPrefWidth(250);
                 analysisProgressBar,
                 progressPercentLabel
         );
+        Button startAnalysisButton = new Button("Start Analysis");
+        Button resetButton = new Button("Reset");
+        startAnalysisButton.setStyle(
+                "-fx-background-color: #2563eb;" +
+                "-fx-text-fill: white;" +
+                "-fx-font-size: 14px;" +
+                "-fx-padding: 10 25 10 25;" +
+                "-fx-background-radius: 6;"
+        );
+        resetButton.setStyle(
+                "-fx-background-color: #e2e8f0;" +
+                "-fx-text-fill: #172554;" +
+                "-fx-font-size: 14px;" +
+                "-fx-padding: 10 25 10 25;" +
+                "-fx-background-radius: 6;"
+        );
+        HBox actionButtons = new HBox(15);
+        actionButtons.setAlignment(Pos.CENTER);
+        actionButtons.getChildren().addAll(
+                startAnalysisButton,
+                resetButton
+);
+startAnalysisButton.setOnAction(event -> {
+        analysisStatusLabel.setText(
+                "Analysis engine is not connected yet."
+        );
+        analysisStatusLabel.setTextFill(Color.web("#d97706"));
+});
+resetButton.setOnAction(event -> {
+        analysisStatusLabel.setText(
+                "Analysis Status: Ready - Select a log file to begin"
+        );
+        analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+        analysisProgressBar.setProgress(0);
+        progressPercentLabel.setText("0%");
+    selectedFileLabel.setText("No file selected");
+});
         selectedFileLabel.setFont(Font.font("Arial", 13));
         selectedFileLabel.setTextFill(Color.web("#475569"));
         browseButton.setOnAction(event -> {
