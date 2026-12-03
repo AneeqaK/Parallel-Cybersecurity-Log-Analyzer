@@ -5,5 +5,6 @@ package com.cybersecurity.loganalyzer.config;
  * for cybersecurity detection rules.
  */
 public class DetectionConfig {
+    private int accountFailureThreshold;
 
 }
