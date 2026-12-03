@@ -19,6 +19,7 @@ import javafx.scene.layout.HBox;
 public class MainApp extends Application{
         private File selectedLogFile;
         private Label totalLogsValue;
+        private Label failedLoginsValue;
         private VBox createSummaryCard(String title, String value) {
         Label titleLabel = new Label(title);
         titleLabel.setFont(Font.font("Arial", 14));
@@ -26,6 +27,8 @@ public class MainApp extends Application{
         Label valueLabel = new Label(value);
         if (title.equals("Total Log Entries")) {
                 totalLogsValue = valueLabel;
+        } else if (title.equals("Failed Login Attempts")) {
+                failedLoginsValue = valueLabel;
         }
         valueLabel.setFont(Font.font("Arial", 28));
         valueLabel.setTextFill(Color.web("#172554"));
@@ -143,6 +146,7 @@ startAnalysisButton.setOnAction(event -> {
 resetButton.setOnAction(event -> {
         selectedLogFile = null;
         totalLogsValue.setText("0");
+        failedLoginsValue.setText("0");
         analysisStatusLabel.setText(
                 "Analysis Status: Ready - Select a log file to begin"
         );
