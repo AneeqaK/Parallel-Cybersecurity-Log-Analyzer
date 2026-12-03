@@ -1,2 +1,32 @@
-# Parallel-Cybersecurity-Log-Analyzer
-A Java-based multithreaded cybersecurity log analyzer that detects suspicious login activities and compares serial and parallel execution performance.
+Module 4 - Performance Measurement and Benchmarking
+Owner: Zahra
+
+Features Implemented
+BenchmarkResult model
+PerformanceMonitor
+CUDA Analyzer
+Speedup calculation
+Throughput calculation
+Efficiency calculation
+Average execution time calculation
+Benchmark start and stop controls
+CUDA benchmark methods
+CSV export support
+Speedup Formula
+Speedup = Serial Time / Parallel Time
+
+Throughput Formula
+Throughput = Processed Records / Execution Time
+
+Efficiency Formula
+Efficiency = Speedup / Thread Count
+
+CUDA Status
+CUDA support implemented through CudaAnalyzer class.
+
+Benchmark Methodology
+Serial execution time measured
+Parallel execution time measured
+Average execution time calculated
+CUDA benchmark status reported
+Benchmark results stored using BenchmarkResult
