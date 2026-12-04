@@ -36,6 +36,7 @@ Future objects collect results returned by callable tasks.
 Callable tasks return results through Future objects.
 Output Example
 Application Started
+Performance Analysis
 Total Suspicious Logs = 420
 GPU Result = 500
 Application Finished
