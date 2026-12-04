@@ -108,6 +108,7 @@ public class LogReaderTest {
         testTxtFileSupport(reader);
         testStatusNormalization(reader);
         testHeaderOnlyFile(reader);
+        testBlankLineHandling(reader);
     }
 
     // Test individual log record parsing
