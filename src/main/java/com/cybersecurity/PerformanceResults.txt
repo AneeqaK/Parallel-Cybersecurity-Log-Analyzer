@@ -7,3 +7,4 @@ Serial Processing
 Execution Time = 161900
 -------------------------
 Parallel Processing
+Total Suspicious Logs = 420
