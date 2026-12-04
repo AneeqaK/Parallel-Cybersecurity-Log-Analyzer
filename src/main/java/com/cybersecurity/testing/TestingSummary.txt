@@ -6,3 +6,4 @@ Status = Passed
 Parallel Test
 Status = Passed
 --------------------
+CUDA Test
