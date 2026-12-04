@@ -3,3 +3,4 @@ Benchmark Results
 ====================
 
 Serial Processing
+Execution Time = 161900
