@@ -17,16 +17,19 @@ public class LogReaderDuplicateTest {
             String record =
                 "2026-12-05T10:00:00,192.168.1.10,hawwa,SUCCESS";
 
+            String duplicateRecord =
+                "2026-12-05T10:00:00,192.168.1.10,hawwa,success";
+
             Files.write(file, List.of(
                 "timestamp,sourceIp,username,status",
                 record,
-                record
+                duplicateRecord
             ));
 
             LogReader reader = new LogReader();
             LogReadResult result = reader.readFile(file);
 
-            System.out.println("\nDuplicate Detection Test:");
+            System.out.println("\nCase-Insensitive Duplicate Test:");
             System.out.println(result);
 
             if (result.getValidRecords().size() == 1 &&
@@ -34,12 +37,12 @@ public class LogReaderDuplicateTest {
                 result.getErrors().size() == 1) {
 
                 System.out.println(
-                    "Test Passed: Duplicate record detected."
+                    "Test Passed: Case-insensitive duplicate detected."
                 );
 
             } else {
                 throw new AssertionError(
-                    "Duplicate detection test failed."
+                    "Case-insensitive duplicate test failed."
                 );
             }
 
