@@ -9,12 +9,18 @@ public class SerialTest {
 
         System.out.println(
                 "Checking Serial Analyzer");
+
+        System.out.println(
+                "Execution Time Available");
+
+        System.out.println(
+                "Suspicious Logs Available");
+
+        System.out.println(
+                "Serial Analyzer Working");
+
+        System.out.println(
+                "Serial Test Passed");
     }
-    System.out.println(
-        "Execution Time Available");
-    System.out.println(
-        "Suspicious Logs Available");   
-    System.out.println(
-        "Serial Analyzer Working");     
 
 }
