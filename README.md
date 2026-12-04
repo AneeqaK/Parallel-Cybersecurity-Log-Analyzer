@@ -18,6 +18,7 @@ Parallel Processing
 Chunk Division
 Result Aggregation
 CUDA Integration
+Performance Comparison
 Serial Processing
 Serial processing analyzes logs one by one.
 Parallel Processing
