@@ -12,6 +12,7 @@ Callable
 Future
 CUDA
 Features
+Execution Time Tracking
 Serial Log Analysis
 Parallel Processing
 Chunk Division
