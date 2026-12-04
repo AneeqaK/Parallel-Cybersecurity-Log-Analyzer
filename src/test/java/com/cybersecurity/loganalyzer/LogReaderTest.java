@@ -239,7 +239,22 @@ public static void testHeaderOnlyFile(LogReader reader) {
         } else {
             System.out.println("Test Failed: Login status not normalized.");
         }
+
     }
+    // Test blank line handling
+public static void testBlankLineHandling(LogReader reader) {
+
+    System.out.println("\nBlank Line Handling Test:");
+
+    LogEntry entry = null;
+
+    try {
+        entry = reader.parseLine("");
+        System.out.println("Test Failed: Blank line was accepted.");
+    } catch (IllegalArgumentException e) {
+        System.out.println("Test Passed: Blank line was rejected.");
+    }
+}
 }
 
 
