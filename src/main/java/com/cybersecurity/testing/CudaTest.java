@@ -8,6 +8,8 @@ System.out.println(
         "CUDA Test Started");
         System.out.println(
         "Checking CUDA Module");
+        System.out.println(
+        "Checking GPU Result");
     }
 
 }
