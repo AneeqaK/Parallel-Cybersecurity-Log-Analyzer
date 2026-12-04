@@ -59,7 +59,7 @@ public class LogReader {
 
             System.out.println("Total lines read: " + lines.size());
 
-                       // Validate CSV-style header
+            // Validate CSV-style header
             String expectedHeader =
                 "timestamp,sourceIp,username,status";
 
@@ -80,7 +80,10 @@ public class LogReader {
                 );
                 return result;
             }
-                
+
+            // Track already processed log records
+            Set<String> processedRecords = new HashSet<>();
+
             // Process records after header
             for (int i = 1; i < lines.size(); i++) {
 
@@ -88,6 +91,17 @@ public class LogReader {
 
                 try {
                     LogEntry entry = parseLine(line);
+
+                    // Check for duplicate records
+                    String normalizedRecord = line.trim();
+
+                    if (!processedRecords.add(normalizedRecord)) {
+                        result.addRejectedRow(line);
+                        result.addError(
+                            "Duplicate log record detected: " + line
+                        );
+                        continue;
+                    }
 
                     result.addValidRecord(entry);
 
