@@ -1,4 +1,6 @@
-package com.cybersecurity.testing;
+package com.cybersecurity.testing;/**
+ * Tests serial processing module
+ */
 
 public class SerialTest {
 
