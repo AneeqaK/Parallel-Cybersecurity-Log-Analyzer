@@ -4,3 +4,4 @@ Serial Test
 Status = Passed
 --------------------
 Parallel Test
+Status = Passed
