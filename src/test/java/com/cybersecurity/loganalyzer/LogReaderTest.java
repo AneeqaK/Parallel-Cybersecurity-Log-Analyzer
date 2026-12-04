@@ -224,9 +224,8 @@ public class LogReaderTest {
     }
 }
 
-}
 
-}
+
 
     
 
