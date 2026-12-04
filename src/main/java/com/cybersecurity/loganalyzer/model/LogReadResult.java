@@ -52,9 +52,9 @@ public class LogReadResult {
         return errors.size();
     }
 
-    public int getTotalRecords() {
-        return validRecords.size() + rejectedRows.size();
-    }
+ public boolean hasErrors() {
+    return !errors.isEmpty();
+}
 
     @Override
     public String toString() {
