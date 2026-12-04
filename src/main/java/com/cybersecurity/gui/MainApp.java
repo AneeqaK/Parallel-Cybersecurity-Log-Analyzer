@@ -91,6 +91,12 @@ threadComboBox.getItems().addAll(1, 2, 4, 8, 16);
 threadComboBox.setValue(4);
 threadComboBox.setPrefWidth(250);
 modeComboBox.setPrefWidth(250);
+modeComboBox.setStyle(
+        "-fx-font-size: 14px;"
+);
+threadComboBox.setStyle(
+        "-fx-font-size: 14px;"
+);
         Label selectedFileLabel = new Label("No file selected");
         Label analysisStatusLabel = new Label("Analysis Status: Ready - Select a log file to begin");
         analysisStatusLabel.setFont(Font.font("Arial", 14));
