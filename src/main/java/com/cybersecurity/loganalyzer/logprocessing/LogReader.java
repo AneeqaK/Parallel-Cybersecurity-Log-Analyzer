@@ -57,7 +57,7 @@ public class LogReader {
                 return result;
             }
 
-            System.out.println("Total lines read: " + lines.size());
+           
 
             // Validate CSV-style header
             String expectedHeader =
