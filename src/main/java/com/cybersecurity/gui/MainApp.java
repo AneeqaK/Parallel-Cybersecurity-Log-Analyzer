@@ -1,5 +1,7 @@
 package com.cybersecurity.gui;
 import javafx.collections.ObservableList;
+import javafx.collections.FXCollections;
+import javafx.collections.transformation.FilteredList;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -12,6 +14,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.paint.Color;
@@ -258,6 +261,11 @@ resetButton.setOnAction(event -> {
 );
 // Analysis Results Tabl
 TableView<ObservableList<String>> resultsTable = new TableView<>();
+ObservableList<ObservableList<String>> tableData =
+        FXCollections.observableArrayList();
+FilteredList<ObservableList<String>> filteredData =
+        new FilteredList<>(tableData, row -> true);
+resultsTable.setItems(filteredData);
 TableColumn<ObservableList<String>, String> timestampColumn =
 new TableColumn<>("Timestamp");
 timestampColumn.setCellValueFactory(
@@ -289,6 +297,29 @@ resultsTable.getColumns().addAll(
         usernameColumn,
         eventColumn,
         statusColumn
+);
+TextField searchField = new TextField();
+searchField.setPromptText(
+        "Search by timestamp, IP, username, event type, or status..."
+);
+searchField.setMaxWidth(Double.MAX_VALUE);
+searchField.textProperty().addListener(
+        (observable, oldValue, newValue) -> {
+            String searchText = newValue == null
+                    ? ""
+                    : newValue.toLowerCase().trim();
+
+            filteredData.setPredicate(row -> {
+                if (searchText.isEmpty()) {
+                    return true;
+                }
+
+                return row.stream().anyMatch(value ->
+                        value != null
+                        && value.toLowerCase().contains(searchText)
+                );
+            });
+        }
 );
 resultsTable.setPlaceholder(
         new Label("No analysis results available yet.")
@@ -337,6 +368,7 @@ resultsTitle.setFont(Font.font("Arial", 20));
 resultsTitle.setTextFill(Color.web("#172554"));
 content.getChildren().addAll(
         resultsTitle,
+        searchField,
         resultsTable
 );
         // Header
