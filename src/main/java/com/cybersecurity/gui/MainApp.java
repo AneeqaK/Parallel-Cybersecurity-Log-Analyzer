@@ -297,6 +297,9 @@ resultsTable.setColumnResizePolicy(
         TableView.CONSTRAINED_RESIZE_POLICY
 );
 resultsTable.setPrefHeight(250);
+resultsTable.setStyle(
+        "-fx-font-size: 13px;"
+);
         content.getChildren().addAll(
         welcome,
         browseButton,
