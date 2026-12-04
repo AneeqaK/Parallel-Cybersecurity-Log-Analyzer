@@ -186,5 +186,26 @@ public class LogReaderTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+        // Test error status checking
+public static void testHasErrors() {
+
+    System.out.println("\nError Status Test:");
+
+    LogReadResult result = new LogReadResult();
+
+    if (!result.hasErrors()) {
+        System.out.println("Test Passed: No errors detected.");
+    } else {
+        System.out.println("Test Failed: Unexpected errors found.");
+    }
+
+    result.addError("Sample processing error");
+
+    if (result.hasErrors()) {
+        System.out.println("Test Passed: Errors detected.");
+    } else {
+        System.out.println("Test Failed: Error was not detected.");
+    }
+}
     }
 }
