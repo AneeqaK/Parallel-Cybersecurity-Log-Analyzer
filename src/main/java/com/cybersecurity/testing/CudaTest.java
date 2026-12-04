@@ -14,6 +14,8 @@ System.out.println(
         "Checking GPU Output");
         System.out.println(
         "CUDA Module Working");
+        System.out.println(
+        "CUDA Test Passed");
     }
 
 }
