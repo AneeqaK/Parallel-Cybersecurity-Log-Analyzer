@@ -14,3 +14,4 @@ CUDA Processing
 GPU Result = 500
 -------------------------
 Project Status
+Serial Module Completed
