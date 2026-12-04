@@ -107,6 +107,7 @@ public class LogReaderTest {
         testHasErrors();
         testTxtFileSupport(reader);
         testStatusNormalization(reader);
+        testHeaderOnlyFile(reader);
     }
 
     // Test individual log record parsing
