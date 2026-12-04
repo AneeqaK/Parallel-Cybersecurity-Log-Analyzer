@@ -32,6 +32,7 @@ Chunk Division
 The workload is divided equally among four chunks.
 Workload is divided into four chunks.
 Future and Callable
+Future objects collect results returned by callable tasks.
 Callable tasks return results through Future objects.
 Output Example
 Application Started
