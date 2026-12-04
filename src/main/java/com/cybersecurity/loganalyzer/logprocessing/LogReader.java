@@ -109,11 +109,7 @@ public class LogReader {
 
                     result.addValidRecord(entry);
 
-                    System.out.println("Timestamp: " + entry.getTimestamp());
-                    System.out.println("Source IP: " + entry.getSourceIp());
-                    System.out.println("Username: " + entry.getUsername());
-                    System.out.println("Status: " + entry.getStatus());
-                    System.out.println("--------------------");
+                   
 
                 } catch (IllegalArgumentException e) {
                     result.addRejectedRow(line);
