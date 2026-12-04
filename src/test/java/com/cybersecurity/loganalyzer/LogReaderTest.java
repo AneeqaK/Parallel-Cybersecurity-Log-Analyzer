@@ -105,6 +105,7 @@ public class LogReaderTest {
         testParseLine(reader);
         testHasErrors();
         testTxtFileSupport(reader);
+
     }
 
     // Test individual log record parsing
@@ -189,6 +190,34 @@ public class LogReaderTest {
         }
     }
         // Test error status checking
+() {
+
+    System.out.println("\nError Status Test:");
+
+    LogReadResult result = new LogReadResult();
+
+    if (!result.hasErrors()) {
+        System.out.println("Test Passed: No errors detected.");
+    } else {
+        System.out.println("Test Failed: Unexpected errors found.");
+    }
+
+// Check whether an invalid record is rejected
+private static void testInvalidRecord(
+        LogReader reader, String testName, String line) {
+
+    System.out.println("\n" + testName + ":");
+
+    try {
+        reader.parseLine(line);
+        System.out.println("Test Failed: Invalid record was accepted.");
+
+    } catch (IllegalArgumentException e) {
+        System.out.println("Test Passed: " + e.getMessage());
+    }
+}
+
+// Test error status checking
 public static void testHasErrors() {
 
     System.out.println("\nError Status Test:");
@@ -208,13 +237,14 @@ public static void testHasErrors() {
     } else {
         System.out.println("Test Failed: Error was not detected.");
     }
-    // Test TXT file support
+}
+
+// Test TXT file support
 public static void testTxtFileSupport(LogReader reader) {
 
     System.out.println("\nTXT File Support Test:");
 
     Path txtFile = Path.of("test-data/sample.txt");
-
     LogReadResult result = reader.readFile(txtFile);
 
     System.out.println(result);
@@ -226,5 +256,27 @@ public static void testTxtFileSupport(LogReader reader) {
         System.out.println("Test Failed: TXT file could not be read.");
     }
 }
-}
+
+// Test login status normalization
+public static void testStatusNormalization(LogReader reader) {
+
+    System.out.println("\nLogin Status Normalization Test:");
+
+    LogEntry entry = reader.parseLine(
+        "2026-12-04T09:45:00,192.168.1.30,hawwa,success"
+    );
+
+    System.out.println("Normalized Status: " + entry.getStatus());
+
+    if (entry.getStatus().equals("SUCCESS")) {
+        System.out.println("Test Passed: Login status normalized.");
+    } else {
+        System.out.println("Test Failed: Login status not normalized.");
     }
+}
+}
+
+}
+
+    
+
