@@ -196,8 +196,8 @@ resetButton.setOnAction(event -> {
                 selectedLogFile = selectedFile;
                 startAnalysisButton.setDisable(false);
                 selectedFileLabel.setText(
-                        "Selected file: " + selectedFile.getName()
-                 );
+                        "Selected file: " + selectedFile.getAbsolutePath()
+                );
     } else {
         selectedLogFile = null;
         startAnalysisButton.setDisable(true);
