@@ -13,6 +13,8 @@ public class SerialTest {
     System.out.println(
         "Execution Time Available");
     System.out.println(
-        "Suspicious Logs Available");    
+        "Suspicious Logs Available");   
+    System.out.println(
+        "Serial Analyzer Working");     
 
 }
