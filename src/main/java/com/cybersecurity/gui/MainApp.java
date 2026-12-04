@@ -14,6 +14,9 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableView;
+import javafx.stage.FileChooser.ExtensionFilter;
+import java.io.FileWriter;
+import java.io.IOException;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -313,6 +316,62 @@ clearSearchButton.setStyle(
 );
 clearSearchButton.setOnAction(event -> {
     searchField.clear();
+});
+Button exportButton = new Button("Export CSV");
+exportButton.setStyle(
+        "-fx-background-color: #2563eb;"
+        + "-fx-text-fill: white;"
+        + "-fx-font-size: 12px;"
+        + "-fx-padding: 8 14 8 14;"
+        + "-fx-background-radius: 6;"
+);
+exportButton.setOnAction(event -> {
+    if (filteredData.isEmpty()) {
+        analysisStatusLabel.setText(
+                "No results available to export."
+        );
+        analysisStatusLabel.setTextFill(Color.web("#d97706"));
+        return;
+    }
+    FileChooser fileChooser = new FileChooser();
+    fileChooser.setTitle("Save Analysis Results");
+    fileChooser.setInitialFileName("analysis-results.csv");
+    fileChooser.getExtensionFilters().add(
+            new FileChooser.ExtensionFilter(
+                    "CSV Files (*.csv)", "*.csv"
+            )
+    );
+    File file = fileChooser.showSaveDialog(stage);
+    if (file != null) {
+        try (FileWriter writer = new FileWriter(file)) {
+            writer.write(
+                    "Timestamp,IP Address,Username,Event Type,Status\n"
+            );
+            for (ObservableList<String> row : filteredData) {
+                for (int i = 0; i < row.size(); i++) {
+                    String value = row.get(i) == null
+                            ? ""
+                            : row.get(i);
+                    writer.write(
+                            "\"" + value.replace("\"", "\"\"") + "\""
+                    );
+                    if (i < row.size() - 1) {
+                        writer.write(",");
+                    }
+                }
+                writer.write(System.lineSeparator());
+            }
+            analysisStatusLabel.setText(
+                    "Results exported successfully."
+            );
+            analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+        } catch (IOException ex) {
+            analysisStatusLabel.setText(
+                    "Export failed: " + ex.getMessage()
+            );
+            analysisStatusLabel.setTextFill(Color.web("#dc2626"));
+        }
+    }
 });
 searchField.textProperty().addListener(
         (observable, oldValue, newValue) -> {
