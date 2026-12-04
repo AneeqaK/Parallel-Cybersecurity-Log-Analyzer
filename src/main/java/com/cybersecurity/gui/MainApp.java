@@ -440,7 +440,8 @@ HBox searchContainer = new HBox(10);
 searchContainer.setAlignment(Pos.CENTER_LEFT);
 searchContainer.getChildren().addAll(
         searchField,
-        clearSearchButton
+        clearSearchButton,
+        exportButton
 );
 content.getChildren().addAll(
         resultsTitle,
