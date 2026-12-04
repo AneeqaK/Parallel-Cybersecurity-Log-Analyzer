@@ -20,6 +20,7 @@ Result Aggregation
 CUDA Integration
 Performance Comparison
 Serial Processing
+Logs are processed sequentially using a single execution path.
 Serial processing analyzes logs one by one.
 Parallel Processing
 Parallel processing uses multiple threads.
