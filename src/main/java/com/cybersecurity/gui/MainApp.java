@@ -448,6 +448,31 @@ content.getChildren().addAll(
         searchContainer,
         resultsTable
 );
+Label performanceTitle = new Label("Performance Monitoring");
+performanceTitle.setFont(Font.font("Arial", 20));
+performanceTitle.setTextFill(Color.web("#172554"));
+HBox performanceCards = new HBox(15);
+performanceCards.setAlignment(Pos.CENTER_LEFT);
+
+VBox serialPerformanceCard = createSummaryCard(
+        "Serial Execution Time",
+        "Not measured"
+);
+performanceCards.getChildren().add(serialPerformanceCard);
+VBox parallelPerformanceCard = createSummaryCard(
+        "CPU Parallel Execution Time",
+        "Not measured"
+);
+performanceCards.getChildren().add(parallelPerformanceCard);
+VBox cudaPerformanceCard = createSummaryCard(
+        "CUDA Execution Time",
+        "Not measured"
+);
+performanceCards.getChildren().add(cudaPerformanceCard);
+content.getChildren().addAll(
+        performanceTitle,
+        performanceCards
+);
         // Header
         VBox header = new VBox(8);
         header.getChildren().addAll(title, subtitle);
