@@ -64,6 +64,8 @@ public AnalysisResult analyze(List<LogEntry> entries) {
     detectRepeatedAccountFailures(entries, alerts);
     detectRepeatedIpFailures(entries, alerts);
     detectMultipleUsernames(entries, alerts);
+    detectRapidAttempts(entries, alerts);
+
     long processingTime = System.nanoTime() - startTime;
 
     return new AnalysisResult(
@@ -98,6 +100,8 @@ for (Map.Entry<String, List<LogEntry>> account
 
     List<LogEntry> failures = account.getValue();
     failures.sort(Comparator.comparing(LogEntry::getTimestamp));
+    Set<String> alertedSources = new HashSet<>();
+
     boolean alertGenerated = false;
     for (int start = 0; start < failures.size(); start++) {
 
