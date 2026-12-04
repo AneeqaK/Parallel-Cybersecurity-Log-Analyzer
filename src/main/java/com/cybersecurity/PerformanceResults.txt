@@ -3,3 +3,5 @@ PERFORMANCE RESULTS
 =========================
 
 Serial Processing
+
+Execution Time = 161900
