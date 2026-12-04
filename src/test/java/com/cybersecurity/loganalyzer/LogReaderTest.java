@@ -101,14 +101,12 @@ public class LogReaderTest {
             System.out.println("Test Failed: Invalid CSV header was accepted.");
         }
 
+        
         // Dedicated parseLine tests
         testParseLine(reader);
         testHasErrors();
         testTxtFileSupport(reader);
-        testHasErrors();
-testTxtFileSupport(reader);
-testStatusNormalization(reader);
-
+        testStatusNormalization(reader);
     }
 
     // Test individual log record parsing
@@ -117,7 +115,6 @@ testStatusNormalization(reader);
         System.out.println("\nDedicated Log Record Parsing Tests");
         System.out.println("----------------------------------");
 
-        // Valid record test
         System.out.println("\nValid Record Test:");
 
         try {
@@ -135,47 +132,22 @@ testStatusNormalization(reader);
             System.out.println("Test Failed: " + e.getMessage());
         }
 
-        // Invalid IP test
-        testInvalidRecord(
-            reader,
-            "Invalid IP Test",
-            "2026-12-03T10:30:00,999.168.1.10,hawwa,SUCCESS"
-        );
+        testInvalidRecord(reader, "Invalid IP Test",
+            "2026-12-03T10:30:00,999.168.1.10,hawwa,SUCCESS");
 
-        // Invalid timestamp test
-        testInvalidRecord(
-            reader,
-            "Invalid Timestamp Test",
-            "invalid-date,192.168.1.10,hawwa,SUCCESS"
-        );
+        testInvalidRecord(reader, "Invalid Timestamp Test",
+            "invalid-date,192.168.1.10,hawwa,SUCCESS");
 
-        // Missing username test
-        testInvalidRecord(
-            reader,
-            "Missing Username Test",
-            "2026-12-03T10:30:00,192.168.1.10,,SUCCESS"
-        );
+        testInvalidRecord(reader, "Missing Username Test",
+            "2026-12-03T10:30:00,192.168.1.10,,SUCCESS");
 
-        // Invalid login status test
-        testInvalidRecord(
-            reader,
-            "Invalid Login Status Test",
-            "2026-12-03T10:30:00,192.168.1.10,hawwa,UNKNOWN"
-        );
+        testInvalidRecord(reader, "Invalid Login Status Test",
+            "2026-12-03T10:30:00,192.168.1.10,hawwa,UNKNOWN");
 
-        // Incorrect number of columns test
-        testInvalidRecord(
-            reader,
-            "Incorrect Columns Test",
-            "2026-12-03T10:30:00,192.168.1.10,hawwa"
-        );
+        testInvalidRecord(reader, "Incorrect Columns Test",
+            "2026-12-03T10:30:00,192.168.1.10,hawwa");
 
-        // Empty record test
-        testInvalidRecord(
-            reader,
-            "Empty Record Test",
-            ""
-        );
+        testInvalidRecord(reader, "Empty Record Test", "");
     }
 
     // Check whether an invalid record is rejected
@@ -192,91 +164,66 @@ testStatusNormalization(reader);
             System.out.println("Test Passed: " + e.getMessage());
         }
     }
-        // Test error status checking
-() {
 
-    System.out.println("\nError Status Test:");
+    // Test error status checking
+    public static void testHasErrors() {
 
-    LogReadResult result = new LogReadResult();
+        System.out.println("\nError Status Test:");
 
-    if (!result.hasErrors()) {
-        System.out.println("Test Passed: No errors detected.");
-    } else {
-        System.out.println("Test Failed: Unexpected errors found.");
+        LogReadResult result = new LogReadResult();
+
+        if (!result.hasErrors()) {
+            System.out.println("Test Passed: No errors detected.");
+        } else {
+            System.out.println("Test Failed: Unexpected errors found.");
+        }
+
+        result.addError("Sample processing error");
+
+        if (result.hasErrors()) {
+            System.out.println("Test Passed: Errors detected.");
+        } else {
+            System.out.println("Test Failed: Error was not detected.");
+        }
     }
 
-// Check whether an invalid record is rejected
-private static void testInvalidRecord(
-        LogReader reader, String testName, String line) {
+    // Test TXT file support
+    public static void testTxtFileSupport(LogReader reader) {
 
-    System.out.println("\n" + testName + ":");
+        System.out.println("\nTXT File Support Test:");
 
-    try {
-        reader.parseLine(line);
-        System.out.println("Test Failed: Invalid record was accepted.");
+        Path txtFile = Path.of("test-data/sample.txt");
+        LogReadResult result = reader.readFile(txtFile);
 
-    } catch (IllegalArgumentException e) {
-        System.out.println("Test Passed: " + e.getMessage());
-    }
-}
+        System.out.println(result);
 
-// Test error status checking
-public static void testHasErrors() {
-
-    System.out.println("\nError Status Test:");
-
-    LogReadResult result = new LogReadResult();
-
-    if (!result.hasErrors()) {
-        System.out.println("Test Passed: No errors detected.");
-    } else {
-        System.out.println("Test Failed: Unexpected errors found.");
+        if (result.getTotalValidRecords() == 1 &&
+                !result.hasErrors()) {
+            System.out.println("Test Passed: TXT file read successfully.");
+        } else {
+            System.out.println("Test Failed: TXT file could not be read.");
+        }
     }
 
-    result.addError("Sample processing error");
+    // Test login status normalization
+    public static void testStatusNormalization(LogReader reader) {
 
-    if (result.hasErrors()) {
-        System.out.println("Test Passed: Errors detected.");
-    } else {
-        System.out.println("Test Failed: Error was not detected.");
-    }
-}
+        System.out.println("\nLogin Status Normalization Test:");
 
-// Test TXT file support
-public static void testTxtFileSupport(LogReader reader) {
+        LogEntry entry = reader.parseLine(
+            "2026-12-04T09:45:00,192.168.1.30,hawwa,success"
+        );
 
-    System.out.println("\nTXT File Support Test:");
+        System.out.println("Normalized Status: " + entry.getStatus());
 
-    Path txtFile = Path.of("test-data/sample.txt");
-    LogReadResult result = reader.readFile(txtFile);
-
-    System.out.println(result);
-
-    if (result.getTotalValidRecords() == 1 &&
-            !result.hasErrors()) {
-        System.out.println("Test Passed: TXT file read successfully.");
-    } else {
-        System.out.println("Test Failed: TXT file could not be read.");
+        if (entry.getStatus().equals("SUCCESS")) {
+            System.out.println("Test Passed: Login status normalized.");
+        } else {
+            System.out.println("Test Failed: Login status not normalized.");
+        }
     }
 }
 
-// Test login status normalization
-public static void testStatusNormalization(LogReader reader) {
-
-    System.out.println("\nLogin Status Normalization Test:");
-
-    LogEntry entry = reader.parseLine(
-        "2026-12-04T09:45:00,192.168.1.30,hawwa,success"
-    );
-
-    System.out.println("Normalized Status: " + entry.getStatus());
-
-    if (entry.getStatus().equals("SUCCESS")) {
-        System.out.println("Test Passed: Login status normalized.");
-    } else {
-        System.out.println("Test Failed: Login status not normalized.");
-    }
-}
 }
 
 }
