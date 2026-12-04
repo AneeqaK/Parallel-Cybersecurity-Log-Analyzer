@@ -84,115 +84,82 @@ public AnalysisResult analyze(List<LogEntry> entries) {
             "Log analysis completed successfully."
     );
 }
+
 private void detectRepeatedAccountFailures(
         List<LogEntry> entries,
         List<Alert> alerts) {
-            int threshold = config.getAccountFailureThreshold();
-            long windowMinutes = config.getAccountFailureWindowMinutes();
-            Map<String, List<LogEntry>> accountFailures = new HashMap<>();
-            for (LogEntry entry : entries) {
-                if (entry.isFailed()) {
-                    String username = entry.getUsername();
-                    accountFailures.putIfAbsent(username, new ArrayList<>());
-                    accountFailures.get(username).add(entry);
 
-}
+    int threshold = config.getAccountFailureThreshold();
+    long windowMinutes = config.getAccountFailureWindowMinutes();
 
-}
-for (Map.Entry<String, List<LogEntry>> account
-        : accountFailures.entrySet()) {
+    Map<String, List<LogEntry>> accountFailures = new HashMap<>();
 
-    List<LogEntry> failures = account.getValue();
-    failures.sort(Comparator.comparing(LogEntry::getTimestamp));
-    Set<String> alertedSources = new HashSet<>();
-    for (int i = 0; i < records.size(); i++) {
+    // Group failed logins by username
+    for (LogEntry entry : entries) {
 
-    LogEntry currentEntry = records.get(i);
+        if (entry.isFailed()) {
 
-    if (currentEntry.isSuccessful()) {
-        String sourceIp = currentEntry.getSourceIp();
+            String username = entry.getUsername();
 
-int failedCount = 0;
-for (int j = i - 1; j >= 0; j--) {
+            accountFailures.putIfAbsent(
+                    username, new ArrayList<>());
 
-
-    LogEntry previousEntry = records.get(j);
-
-    long minutesElapsed = Duration.between(
-            previousEntry.getTimestamp(),
-            currentEntry.getTimestamp()
-    ).toMinutes();
-
-    if (minutesElapsed > windowMinutes) {
-        break;
+            accountFailures.get(username).add(entry);
+        }
     }
 
-    if (previousEntry.isFailed()
-            && previousEntry.getSourceIp().equals(sourceIp)) {
+    // Check each account separately
+    for (Map.Entry<String, List<LogEntry>> account
+            : accountFailures.entrySet()) {
 
-        failedCount++;
+        List<LogEntry> failures = account.getValue();
+
+        failures.sort(
+                Comparator.comparing(LogEntry::getTimestamp));
+
+        boolean alertGenerated = false;
+
+        for (int start = 0; start < failures.size(); start++) {
+
+            Instant windowStart =
+                    failures.get(start).getTimestamp();
+
+            int count = 0;
+
+            for (int end = start; end < failures.size(); end++) {
+
+                long minutesElapsed = Duration.between(
+                        windowStart,
+                        failures.get(end).getTimestamp()
+                ).toMinutes();
+
+                if (minutesElapsed <= windowMinutes) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+
+            if (count >= threshold && !alertGenerated) {
+
+                alerts.add(new Alert(
+                        "ACCOUNT_FAILURES",
+                        Alert.HIGH,
+                        failures.get(start).getSourceIp(),
+                        account.getKey(),
+                        "Repeated failed login attempts detected for this account.",
+                        count
+                ));
+
+                alertGenerated = true;
+            }
+        }
     }
 }
 
-if (failedCount >= threshold
-        && !alertedSources.contains(sourceIp)) {
-
-    alerts.add(new Alert(
-            "SUCCESS_AFTER_FAILURES",
-            Alert.HIGH,
-            sourceIp,
-            account.getKey(),
-            "Successful login detected after repeated failed attempts.",
-            failedCount
-    ));
-
-    alertedSources.add(sourceIp);
-}
-    }
-}
 
 
-    boolean alertGenerated = false;
-    for (int start = 0; start < failures.size(); start++) {
 
-    Instant windowStart = failures.get(start).getTimestamp();
-    int count = 0;
-
-    for (int end = start; end < failures.size(); end++) {
-        long minutesElapsed = Duration.between(
-        windowStart,
-        failures.get(end).getTimestamp()
-).toMinutes();
-
-if (minutesElapsed <= windowMinutes) {
-
-    count++;
-
-} else {
-
-    break;
-
-}
-if (count >= threshold && !alertGenerated) {
-    alerts.add(new Alert(
-        "ACCOUNT_FAILURES",
-        Alert.HIGH,
-        failures.get(start).getSourceIp(),
-        account.getKey(),
-        "Repeated failed login attempts detected for this account.",
-        count
-));
-alertGenerated = true;
-
-}
-
-}
-}
-
-
-}
-
-}
 private void detectRepeatedIpFailures(
         List<LogEntry> entries,
         List<Alert> alerts) {
@@ -388,6 +355,83 @@ if (count >= threshold && !alertGenerated) {
 
 }
 
+}
+private void detectSuccessAfterFailures(
+        List<LogEntry> entries,
+        List<Alert> alerts) {
+
+    int threshold = config.getSuccessAfterFailureThreshold();
+    long windowMinutes = config.getSuccessAfterFailureWindowMinutes();
+
+    Map<String, List<LogEntry>> accountEntries = new HashMap<>();
+
+    // Group log entries by username
+    for (LogEntry entry : entries) {
+        String username = entry.getUsername();
+
+        accountEntries.putIfAbsent(username, new ArrayList<>());
+        accountEntries.get(username).add(entry);
+    }
+
+    // Check each account separately
+    for (Map.Entry<String, List<LogEntry>> account
+            : accountEntries.entrySet()) {
+
+        List<LogEntry> records = account.getValue();
+
+        records.sort(Comparator.comparing(LogEntry::getTimestamp));
+
+        Set<String> alertedSources = new HashSet<>();
+
+        for (int i = 0; i < records.size(); i++) {
+
+            LogEntry currentEntry = records.get(i);
+
+            if (currentEntry.isSuccessful()) {
+
+                String sourceIp = currentEntry.getSourceIp();
+
+                int failedCount = 0;
+
+                // Check earlier failed attempts
+                for (int j = i - 1; j >= 0; j--) {
+
+                    LogEntry previousEntry = records.get(j);
+
+                    long minutesElapsed = Duration.between(
+                            previousEntry.getTimestamp(),
+                            currentEntry.getTimestamp()
+                    ).toMinutes();
+
+                    if (minutesElapsed > windowMinutes) {
+                        break;
+                    }
+
+                    if (previousEntry.isFailed()
+                            && previousEntry.getSourceIp().equals(sourceIp)) {
+
+                        failedCount++;
+                    }
+                }
+
+                // Generate alert if threshold is reached
+                if (failedCount >= threshold
+                        && !alertedSources.contains(sourceIp)) {
+
+                    alerts.add(new Alert(
+                            "SUCCESS_AFTER_FAILURES",
+                            Alert.HIGH,
+                            sourceIp,
+                            account.getKey(),
+                            "Successful login detected after repeated failed attempts.",
+                            failedCount
+                    ));
+
+                    alertedSources.add(sourceIp);
+                }
+            }
+        }
+    }
 }
 
 }
