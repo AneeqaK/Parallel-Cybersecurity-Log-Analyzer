@@ -109,6 +109,25 @@ for (Map.Entry<String, List<LogEntry>> account
         String sourceIp = currentEntry.getSourceIp();
 
 int failedCount = 0;
+for (int j = i - 1; j >= 0; j--) {
+
+    LogEntry previousEntry = records.get(j);
+
+    long minutesElapsed = Duration.between(
+            previousEntry.getTimestamp(),
+            currentEntry.getTimestamp()
+    ).toMinutes();
+
+    if (minutesElapsed > windowMinutes) {
+        break;
+    }
+
+    if (previousEntry.isFailed()
+            && previousEntry.getSourceIp().equals(sourceIp)) {
+
+        failedCount++;
+    }
+}
 
     }
 }
