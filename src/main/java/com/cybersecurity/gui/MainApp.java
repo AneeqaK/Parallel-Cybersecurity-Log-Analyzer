@@ -195,13 +195,13 @@ resetButton.setOnAction(event -> {
         if (fileName.endsWith(".csv") || fileName.endsWith(".txt")) {
                 selectedLogFile = selectedFile;
                 startAnalysisButton.setDisable(false);
+                double fileSizeKB = selectedFile.length() / 1024.0;
                 double fileSizeMB = selectedFile.length() / (1024.0 * 1024.0);
                 selectedFileLabel.setText(
                         "Selected file: " + selectedFile.getAbsolutePath()
-                        + " | Size: " + String.format("%.2f", fileSizeMB) + " MB"
-                );
-                selectedFileLabel.setText(
-                        "Selected file: " + selectedFile.getAbsolutePath()
+                        + "\nFile Size: "
+                        + String.format("%.2f", fileSizeKB) + " KB ("
+                        + String.format("%.2f", fileSizeMB) + " MB)"
                 );
     } else {
         selectedLogFile = null;
