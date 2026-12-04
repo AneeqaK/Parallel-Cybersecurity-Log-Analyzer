@@ -105,6 +105,9 @@ public class LogReaderTest {
         testParseLine(reader);
         testHasErrors();
         testTxtFileSupport(reader);
+        testHasErrors();
+testTxtFileSupport(reader);
+testStatusNormalization(reader);
 
     }
 
