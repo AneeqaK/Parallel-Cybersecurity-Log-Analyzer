@@ -1,4 +1,6 @@
 package com.cybersecurity.gui;
+import javafx.collections.ObservableList;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -9,6 +11,9 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -251,6 +256,47 @@ resetButton.setOnAction(event -> {
         failedLoginsCard,
         suspiciousAttemptsCard
 );
+// Analysis Results Tabl
+TableView<ObservableList<String>> resultsTable = new TableView<>();
+TableColumn<ObservableList<String>, String> timestampColumn =
+new TableColumn<>("Timestamp");
+timestampColumn.setCellValueFactory(
+        data -> new ReadOnlyStringWrapper(data.getValue().get(0))
+);
+TableColumn<ObservableList<String>, String> ipColumn =
+new TableColumn<>("IP Address");
+ipColumn.setCellValueFactory(
+        data -> new ReadOnlyStringWrapper(data.getValue().get(1))
+);
+TableColumn<ObservableList<String>, String> usernameColumn =
+new TableColumn<>("Username");
+usernameColumn.setCellValueFactory(
+        data -> new ReadOnlyStringWrapper(data.getValue().get(2))
+);
+TableColumn<ObservableList<String>, String> eventColumn =
+new TableColumn<>("Event Type");
+eventColumn.setCellValueFactory(
+        data -> new ReadOnlyStringWrapper(data.getValue().get(3))
+);
+TableColumn<ObservableList<String>, String> statusColumn =
+new TableColumn<>("Status");
+statusColumn.setCellValueFactory(
+        data -> new ReadOnlyStringWrapper(data.getValue().get(4))
+);
+resultsTable.getColumns().addAll(
+        timestampColumn,
+        ipColumn,
+        usernameColumn,
+        eventColumn,
+        statusColumn
+);
+resultsTable.setPlaceholder(
+        new Label("No analysis results available yet.")
+);
+resultsTable.setColumnResizePolicy(
+        TableView.CONSTRAINED_RESIZE_POLICY
+);
+resultsTable.setPrefHeight(250);
         content.getChildren().addAll(
         welcome,
         browseButton,
@@ -264,6 +310,14 @@ resetButton.setOnAction(event -> {
         threadLabel,
         threadComboBox,
         summaryCards
+);
+// Analysis Results Section
+Label resultsTitle = new Label("Analysis Results");
+resultsTitle.setFont(Font.font("Arial", 20));
+resultsTitle.setTextFill(Color.web("#172554"));
+content.getChildren().addAll(
+        resultsTitle,
+        resultsTable
 );
         // Header
         VBox header = new VBox(8);
