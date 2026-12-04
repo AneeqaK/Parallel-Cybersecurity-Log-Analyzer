@@ -186,6 +186,7 @@ public class LogReaderTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Test Passed: " + e.getMessage());
         }
+    }
         // Test error status checking
 public static void testHasErrors() {
 
