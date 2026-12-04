@@ -13,4 +13,6 @@ System.out.println(
         "Checking Callable Tasks");
         System.out.println(
         "Checking Future Results");
+        System.out.println(
+        "Checking Result Aggregation");
 }
