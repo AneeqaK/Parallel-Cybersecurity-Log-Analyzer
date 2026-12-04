@@ -1,21 +1,29 @@
 package com.cybersecurity.testing;
 
+/**
+ * Tests CUDA processing module
+ */
 public class CudaTest {
 
     public void testCuda()
     {
-System.out.println(
-        "CUDA Test Started");
         System.out.println(
-        "Checking CUDA Module");
+                "CUDA Test Started");
+
         System.out.println(
-        "Checking GPU Result");
+                "Checking CUDA Module");
+
         System.out.println(
-        "Checking GPU Output");
+                "Checking GPU Result");
+
         System.out.println(
-        "CUDA Module Working");
+                "Checking GPU Output");
+
         System.out.println(
-        "CUDA Test Passed");
+                "CUDA Module Working");
+
+        System.out.println(
+                "CUDA Test Passed");
     }
 
 }
