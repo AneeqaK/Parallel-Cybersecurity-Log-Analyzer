@@ -469,6 +469,11 @@ VBox cudaPerformanceCard = createSummaryCard(
         "Not measured"
 );
 performanceCards.getChildren().add(cudaPerformanceCard);
+VBox speedupPerformanceCard = createSummaryCard(
+        "Parallel Speedup",
+        "Not measured"
+);
+performanceCards.getChildren().add(speedupPerformanceCard);
 content.getChildren().addAll(
         performanceTitle,
         performanceCards
