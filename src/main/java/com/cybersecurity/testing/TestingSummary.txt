@@ -1,11 +1,21 @@
 Testing Summary
+
 ====================
+
 Serial Test
+
 Status = Passed
+
 --------------------
+
 Parallel Test
+
 Status = Passed
+
 --------------------
+
 CUDA Test
+
 Status = Passed
+
 ====================
