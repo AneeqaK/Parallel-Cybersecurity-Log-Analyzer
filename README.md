@@ -29,6 +29,7 @@ CUDA Module
 The CUDA module demonstrates GPU based processing simulation.
 CUDA processing simulates GPU based execution.
 Chunk Division
+The workload is divided equally among four chunks.
 Workload is divided into four chunks.
 Future and Callable
 Callable tasks return results through Future objects.
