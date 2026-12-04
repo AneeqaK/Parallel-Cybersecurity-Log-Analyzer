@@ -208,6 +208,23 @@ public static void testHasErrors() {
     } else {
         System.out.println("Test Failed: Error was not detected.");
     }
-}
+    // Test TXT file support
+public static void testTxtFileSupport(LogReader reader) {
+
+    System.out.println("\nTXT File Support Test:");
+
+    Path txtFile = Path.of("test-data/sample.txt");
+
+    LogReadResult result = reader.readFile(txtFile);
+
+    System.out.println(result);
+
+    if (result.getTotalValidRecords() == 1 &&
+            !result.hasErrors()) {
+        System.out.println("Test Passed: TXT file read successfully.");
+    } else {
+        System.out.println("Test Failed: TXT file could not be read.");
     }
 }
+}
+    }
