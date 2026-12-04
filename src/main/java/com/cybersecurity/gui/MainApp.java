@@ -148,6 +148,9 @@ startAnalysisButton.setOnAction(event -> {
 });
 resetButton.setOnAction(event -> {
         selectedLogFile = null;
+        modeComboBox.setValue("Serial Processing");
+        threadComboBox.setValue(4);
+
         totalLogsValue.setText("0");
         failedLoginsValue.setText("0");
         suspiciousAttemptsValue.setText("0");
