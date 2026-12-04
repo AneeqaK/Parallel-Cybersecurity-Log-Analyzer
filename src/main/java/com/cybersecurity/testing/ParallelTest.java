@@ -4,7 +4,8 @@ public class ParallelTest {
 
     public void testParallel()
     {
-
+System.out.println(
+        "Parallel Test Started");
     }
 
 }
