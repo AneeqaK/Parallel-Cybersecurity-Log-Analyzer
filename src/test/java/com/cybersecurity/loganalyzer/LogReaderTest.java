@@ -207,7 +207,23 @@ public class LogReaderTest {
     }
 
     // Test login status normalization
-    public static void testStatusNormalization(LogReader reader) {
+    public static void testStatusNormalization(LogReader reader) 
+    // Test file containing only a header
+public static void testHeaderOnlyFile(LogReader reader) {
+
+    System.out.println("\nHeader Only File Test:");
+
+    Path file = Path.of("test-data/header-only.csv");
+    LogReadResult result = reader.readFile(file);
+
+    System.out.println(result);
+
+    if (result.hasErrors()) {
+        System.out.println("Test Passed: Header-only file detected.");
+    } else {
+        System.out.println("Test Failed: Empty dataset was not detected.");
+    }
+}{
 
         System.out.println("\nLogin Status Normalization Test:");
 
