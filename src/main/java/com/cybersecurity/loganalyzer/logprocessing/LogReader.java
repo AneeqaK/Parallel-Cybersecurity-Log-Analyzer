@@ -47,7 +47,7 @@ public class LogReader {
             String expectedHeader =
                 "timestamp,sourceIp,username,status";
 
-            String actualHeader = lines.get(0).trim();
+            String actualHeader = lines.get(0).replace("\uFEFF", "").trim();
 
             if (!actualHeader.equalsIgnoreCase(expectedHeader)) {
                 result.addError(
