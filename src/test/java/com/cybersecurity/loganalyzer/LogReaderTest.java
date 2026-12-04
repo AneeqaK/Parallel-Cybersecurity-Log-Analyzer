@@ -208,7 +208,7 @@ public class LogReaderTest {
     }
 
     // Test login status normalization
-    public static void testStatusNormalization(LogReader reader) 
+    public static void testStatusNormalization(LogReader reader) {
     // Test file containing only a header
 public static void testHeaderOnlyFile(LogReader reader) {
 
