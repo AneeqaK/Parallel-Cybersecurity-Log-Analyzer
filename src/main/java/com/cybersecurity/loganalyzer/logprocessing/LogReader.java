@@ -93,7 +93,11 @@ public class LogReader {
                     LogEntry entry = parseLine(line);
 
                     // Check for duplicate records
-                    String normalizedRecord = line.trim();
+                    String normalizedRecord =
+    entry.getTimestamp() + "," +
+    entry.getSourceIp() + "," +
+    entry.getUsername().trim() + "," +
+    entry.getStatus();
 
                     if (!processedRecords.add(normalizedRecord)) {
                         result.addRejectedRow(line);
