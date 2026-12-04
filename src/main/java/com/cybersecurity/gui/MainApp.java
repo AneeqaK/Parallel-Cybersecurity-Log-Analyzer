@@ -103,6 +103,14 @@ modeComboBox.setPrefWidth(250);
         analysisProgressBar.setPrefWidth(400);
         analysisProgressBar.setMaxWidth(400);
         Label progressPercentLabel = new Label("0%");
+        analysisProgressBar.progressProperty().addListener(
+        (observable, oldValue, newValue) -> {
+            int percentage = (int) Math.round(
+                    newValue.doubleValue() * 100
+            );
+            progressPercentLabel.setText(percentage + "%");
+        }
+);
         progressPercentLabel.setFont(Font.font("Arial", 14));
         progressPercentLabel.setTextFill(Color.web("#172554"));
         HBox progressContainer = new HBox(12);
