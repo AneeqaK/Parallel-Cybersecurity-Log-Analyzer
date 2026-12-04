@@ -12,5 +12,7 @@ public class SerialTest {
     }
     System.out.println(
         "Execution Time Available");
+    System.out.println(
+        "Suspicious Logs Available");    
 
 }
