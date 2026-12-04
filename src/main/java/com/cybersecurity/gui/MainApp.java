@@ -112,6 +112,7 @@ modeComboBox.setPrefWidth(250);
                 progressPercentLabel
         );
         Button startAnalysisButton = new Button("Start Analysis");
+        startAnalysisButton.setDisable(true);
         Button resetButton = new Button("Reset");
         startAnalysisButton.setStyle(
                 "-fx-background-color: #2563eb;" +
@@ -177,6 +178,7 @@ resetButton.setOnAction(event -> {
         String fileName = selectedFile.getName().toLowerCase();
         if (fileName.endsWith(".csv") || fileName.endsWith(".txt")) {
                 selectedLogFile = selectedFile;
+                startAnalysisButton.setDisable(false);
                 selectedFileLabel.setText(
                         "Selected file: " + selectedFile.getName()
                  );
