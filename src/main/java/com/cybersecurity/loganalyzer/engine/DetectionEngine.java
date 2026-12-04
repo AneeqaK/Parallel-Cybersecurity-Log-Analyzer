@@ -111,6 +111,7 @@ for (Map.Entry<String, List<LogEntry>> account
 int failedCount = 0;
 for (int j = i - 1; j >= 0; j--) {
 
+
     LogEntry previousEntry = records.get(j);
 
     long minutesElapsed = Duration.between(
@@ -129,6 +130,20 @@ for (int j = i - 1; j >= 0; j--) {
     }
 }
 
+if (failedCount >= threshold
+        && !alertedSources.contains(sourceIp)) {
+
+    alerts.add(new Alert(
+            "SUCCESS_AFTER_FAILURES",
+            Alert.HIGH,
+            sourceIp,
+            account.getKey(),
+            "Successful login detected after repeated failed attempts.",
+            failedCount
+    ));
+
+    alertedSources.add(sourceIp);
+}
     }
 }
 
