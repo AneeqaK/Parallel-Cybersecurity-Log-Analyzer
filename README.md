@@ -4,6 +4,7 @@ Project Overview
 The system is designed to identify suspicious login activities from cybersecurity logs.
 This project analyzes cybersecurity logs using serial and parallel processing.
 Technologies Used
+Java Multithreading
 Java
 ExecutorService
 Callable
