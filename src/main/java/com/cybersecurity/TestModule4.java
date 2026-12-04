@@ -12,5 +12,10 @@ public class TestModule4 {
         System.out.println(
                 "Speedup = " +
                 pm.calculateSpeedup(1000, 500));
+                    System.out.println(
+                      "Throughput = " +
+                       pm.calculateThroughput(
+                        10000,
+                          2000));
     }
 }
