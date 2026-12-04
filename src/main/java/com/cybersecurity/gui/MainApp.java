@@ -141,6 +141,7 @@ startAnalysisButton.setOnAction(event -> {
         );
         analysisStatusLabel.setTextFill(Color.web("#dc2626"));
     } else {
+        startAnalysisButton.setDisable(true);
         analysisStatusLabel.setText(
                 "File selected. Analysis engine is not connected yet."
         );
