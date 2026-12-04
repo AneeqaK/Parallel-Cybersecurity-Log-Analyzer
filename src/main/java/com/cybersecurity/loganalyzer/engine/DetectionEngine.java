@@ -65,6 +65,10 @@ public AnalysisResult analyze(List<LogEntry> entries) {
     detectRepeatedIpFailures(entries, alerts);
     detectMultipleUsernames(entries, alerts);
     detectRapidAttempts(entries, alerts);
+    detectSuccessAfterFailures(entries, alerts);
+    
+
+
 
     long processingTime = System.nanoTime() - startTime;
 
