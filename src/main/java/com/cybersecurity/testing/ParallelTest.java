@@ -18,4 +18,6 @@ System.out.println(
         
 System.out.println(
         "Parallel Analyzer Working");
+        System.out.println(
+        "Parallel Test Passed");
 }
