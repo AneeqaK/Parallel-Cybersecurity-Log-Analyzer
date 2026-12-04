@@ -16,3 +16,4 @@ GPU Result = 500
 Project Status
 Serial Module Completed
 Parallel Module Completed
+CUDA Module Completed
