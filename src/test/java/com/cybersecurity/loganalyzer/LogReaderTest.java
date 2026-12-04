@@ -103,6 +103,7 @@ public class LogReaderTest {
 
         // Dedicated parseLine tests
         testParseLine(reader);
+        testHasErrors();
     }
 
     // Test individual log record parsing
