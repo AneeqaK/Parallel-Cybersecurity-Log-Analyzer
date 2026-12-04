@@ -198,11 +198,12 @@ resetButton.setOnAction(event -> {
                 double fileSizeKB = selectedFile.length() / 1024.0;
                 double fileSizeMB = selectedFile.length() / (1024.0 * 1024.0);
                 selectedFileLabel.setText(
-                        "Selected file: " + selectedFile.getAbsolutePath()
+                        "File Name: " + selectedFile.getName()
+                        + "\nFile Path: " + selectedFile.getAbsolutePath()
                         + "\nFile Size: "
                         + String.format("%.2f", fileSizeKB) + " KB ("
                         + String.format("%.2f", fileSizeMB) + " MB)"
-                );
+);
     } else {
         selectedLogFile = null;
         startAnalysisButton.setDisable(true);
