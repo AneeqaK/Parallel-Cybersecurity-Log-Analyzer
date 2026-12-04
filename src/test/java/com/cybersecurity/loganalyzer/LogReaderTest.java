@@ -134,6 +134,17 @@ public class LogReaderTest {
             "2026-12-03T10:30:00,192.168.1.10,hawwa");
 
         testInvalidRecord(reader, "Empty Record Test", "");
+                testInvalidRecord(reader, "Missing Timestamp Test",
+            ",192.168.1.10,hawwa,SUCCESS");
+
+        testInvalidRecord(reader, "Missing IP Test",
+            "2026-12-03T10:30:00,,hawwa,SUCCESS");
+
+        testInvalidRecord(reader, "Missing Status Test",
+            "2026-12-03T10:30:00,192.168.1.10,hawwa,");
+
+        testInvalidRecord(reader, "Extra Columns Test",
+            "2026-12-03T10:30:00,192.168.1.10,hawwa,SUCCESS,EXTRA");
     }
 
     // Check whether an invalid record is rejected
