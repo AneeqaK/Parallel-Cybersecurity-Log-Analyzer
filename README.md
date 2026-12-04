@@ -23,6 +23,7 @@ Serial Processing
 Logs are processed sequentially using a single execution path.
 Serial processing analyzes logs one by one.
 Parallel Processing
+Tasks are distributed among multiple threads for faster execution.
 Parallel processing uses multiple threads.
 CUDA Module
 CUDA processing simulates GPU based execution.
