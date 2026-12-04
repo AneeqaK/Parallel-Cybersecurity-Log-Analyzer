@@ -14,22 +14,15 @@ public class LogReaderTest {
         LogReader reader = new LogReader();
 
         Path file = Path.of("test-data/sample.csv");
-
         LogReadResult result = reader.readFile(file);
 
         System.out.println("Log File Reading Test");
         System.out.println("---------------------");
-
         System.out.println(result);
 
-        System.out.println("Valid Records: "
-                + result.getTotalValidRecords());
-
-        System.out.println("Rejected Records: "
-                + result.getTotalRejectedRecords());
-
-        System.out.println("Total Errors: "
-                + result.getTotalErrors());
+        System.out.println("Valid Records: " + result.getTotalValidRecords());
+        System.out.println("Rejected Records: " + result.getTotalRejectedRecords());
+        System.out.println("Total Errors: " + result.getTotalErrors());
 
         System.out.println("\nRejected Rows:");
         for (String row : result.getRejectedRows()) {
@@ -43,10 +36,8 @@ public class LogReaderTest {
 
         // Missing file test
         System.out.println("\nMissing File Test:");
-
-        Path missingFile = Path.of("test-data/missing.csv");
-
-        LogReadResult missingResult = reader.readFile(missingFile);
+        LogReadResult missingResult =
+                reader.readFile(Path.of("test-data/missing.csv"));
 
         System.out.println(missingResult);
 
@@ -58,10 +49,8 @@ public class LogReaderTest {
 
         // Empty CSV file test
         System.out.println("\nEmpty CSV File Test:");
-
-        Path emptyFile = Path.of("test-data/empty.csv");
-
-        LogReadResult emptyResult = reader.readFile(emptyFile);
+        LogReadResult emptyResult =
+                reader.readFile(Path.of("test-data/empty.csv"));
 
         System.out.println(emptyResult);
 
@@ -73,10 +62,8 @@ public class LogReaderTest {
 
         // Unsupported file format test
         System.out.println("\nUnsupported File Format Test:");
-
-        Path unsupportedFile = Path.of("test-data/unsupported.json");
-
-        LogReadResult unsupportedResult = reader.readFile(unsupportedFile);
+        LogReadResult unsupportedResult =
+                reader.readFile(Path.of("test-data/unsupported.json"));
 
         System.out.println(unsupportedResult);
 
@@ -88,10 +75,8 @@ public class LogReaderTest {
 
         // Invalid CSV header test
         System.out.println("\nInvalid CSV Header Test:");
-
-        Path invalidHeaderFile = Path.of("test-data/invalid-header.csv");
-
-        LogReadResult headerResult = reader.readFile(invalidHeaderFile);
+        LogReadResult headerResult =
+                reader.readFile(Path.of("test-data/invalid-header.csv"));
 
         System.out.println(headerResult);
 
@@ -101,8 +86,7 @@ public class LogReaderTest {
             System.out.println("Test Failed: Invalid CSV header was accepted.");
         }
 
-        
-        // Dedicated parseLine tests
+        // Run individual tests
         testParseLine(reader);
         testHasErrors();
         testTxtFileSupport(reader);
@@ -199,8 +183,7 @@ public class LogReaderTest {
 
         System.out.println(result);
 
-        if (result.getTotalValidRecords() == 1 &&
-                !result.hasErrors()) {
+        if (result.getTotalValidRecords() == 1 && !result.hasErrors()) {
             System.out.println("Test Passed: TXT file read successfully.");
         } else {
             System.out.println("Test Failed: TXT file could not be read.");
@@ -209,22 +192,6 @@ public class LogReaderTest {
 
     // Test login status normalization
     public static void testStatusNormalization(LogReader reader) {
-    // Test file containing only a header
-public static void testHeaderOnlyFile(LogReader reader) {
-
-    System.out.println("\nHeader Only File Test:");
-
-    Path file = Path.of("test-data/header-only.csv");
-    LogReadResult result = reader.readFile(file);
-
-    System.out.println(result);
-
-    if (result.hasErrors()) {
-        System.out.println("Test Passed: Header-only file detected.");
-    } else {
-        System.out.println("Test Failed: Empty dataset was not detected.");
-    }
-}{
 
         System.out.println("\nLogin Status Normalization Test:");
 
@@ -239,26 +206,36 @@ public static void testHeaderOnlyFile(LogReader reader) {
         } else {
             System.out.println("Test Failed: Login status not normalized.");
         }
-
     }
+
+    // Test file containing only a header
+    public static void testHeaderOnlyFile(LogReader reader) {
+
+        System.out.println("\nHeader Only File Test:");
+
+        Path file = Path.of("test-data/header-only.csv");
+        LogReadResult result = reader.readFile(file);
+
+        System.out.println(result);
+
+        if (result.hasErrors()) {
+            System.out.println("Test Passed: Header-only file detected.");
+        } else {
+            System.out.println("Test Failed: Empty dataset was not detected.");
+        }
+    }
+
     // Test blank line handling
-public static void testBlankLineHandling(LogReader reader) {
+    public static void testBlankLineHandling(LogReader reader) {
 
-    System.out.println("\nBlank Line Handling Test:");
+        System.out.println("\nBlank Line Handling Test:");
 
-    LogEntry entry = null;
+        try {
+            reader.parseLine("");
+            System.out.println("Test Failed: Blank line was accepted.");
 
-    try {
-        entry = reader.parseLine("");
-        System.out.println("Test Failed: Blank line was accepted.");
-    } catch (IllegalArgumentException e) {
-        System.out.println("Test Passed: Blank line was rejected.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Test Passed: Blank line was rejected.");
+        }
     }
 }
-}
-
-
-
-
-    
-
