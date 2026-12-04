@@ -6,6 +6,8 @@ public class CudaTest {
     {
 System.out.println(
         "CUDA Test Started");
+        System.out.println(
+        "Checking CUDA Module");
     }
 
 }
