@@ -106,6 +106,9 @@ for (Map.Entry<String, List<LogEntry>> account
     LogEntry currentEntry = records.get(i);
 
     if (currentEntry.isSuccessful()) {
+        String sourceIp = currentEntry.getSourceIp();
+
+int failedCount = 0;
 
     }
 }
