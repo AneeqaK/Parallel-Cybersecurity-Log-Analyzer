@@ -10,6 +10,8 @@ System.out.println(
         "Checking CUDA Module");
         System.out.println(
         "Checking GPU Result");
+        System.out.println(
+        "Checking GPU Output");
     }
 
 }
