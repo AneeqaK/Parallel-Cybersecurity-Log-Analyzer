@@ -6,6 +6,9 @@ public class SerialTest {
     {
         System.out.println(
                 "Serial Test Started");
+
+        System.out.println(
+                "Checking Serial Analyzer");
     }
 
 }
