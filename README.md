@@ -42,6 +42,7 @@ Total Suspicious Logs = 420
 GPU Result = 500
 Application Finished
 Testing
+Serial, Parallel and CUDA modules were tested successfully.
 Team Member 3 Contribution
 Serial Analyzer
 CPU Parallel Analyzer
