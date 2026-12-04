@@ -6,6 +6,7 @@ This project analyzes cybersecurity logs using serial and parallel processing.
 Technologies Used
 Java Multithreading
 Java
+Git and GitHub
 ExecutorService
 Callable
 Future
