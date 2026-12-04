@@ -9,3 +9,4 @@ Parallel Processing
 Total Suspicious Logs = 420
 Thread Pool Size = 4
 --------------------
+CUDA Processing
