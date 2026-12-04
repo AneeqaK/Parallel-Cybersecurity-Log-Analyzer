@@ -300,6 +300,23 @@ resultsTable.setPrefHeight(250);
 resultsTable.setStyle(
         "-fx-font-size: 13px;"
 );
+resultsTable.setRowFactory(table -> new javafx.scene.control.TableRow<>() {
+    @Override
+    protected void updateItem(
+            javafx.collections.ObservableList<String> item,
+            boolean empty
+    ) {
+        super.updateItem(item, empty);
+
+        if (empty) {
+            setStyle("");
+        } else if (getIndex() % 2 == 0) {
+            setStyle("-fx-background-color: #f8fafc;");
+        } else {
+            setStyle("-fx-background-color: white;");
+        }
+    }
+});
         content.getChildren().addAll(
         welcome,
         browseButton,
