@@ -10,5 +10,7 @@ public class SerialTest {
         System.out.println(
                 "Checking Serial Analyzer");
     }
+    System.out.println(
+        "Execution Time Available");
 
 }
