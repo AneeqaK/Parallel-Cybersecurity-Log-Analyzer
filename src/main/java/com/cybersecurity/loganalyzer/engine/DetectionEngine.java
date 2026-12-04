@@ -101,6 +101,15 @@ for (Map.Entry<String, List<LogEntry>> account
     List<LogEntry> failures = account.getValue();
     failures.sort(Comparator.comparing(LogEntry::getTimestamp));
     Set<String> alertedSources = new HashSet<>();
+    for (int i = 0; i < records.size(); i++) {
+
+    LogEntry currentEntry = records.get(i);
+
+    if (currentEntry.isSuccessful()) {
+
+    }
+}
+
 
     boolean alertGenerated = false;
     for (int start = 0; start < failures.size(); start++) {
