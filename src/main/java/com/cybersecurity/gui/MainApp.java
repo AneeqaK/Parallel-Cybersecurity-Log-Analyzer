@@ -303,6 +303,17 @@ searchField.setPromptText(
         "Search by timestamp, IP, username, event type, or status..."
 );
 searchField.setMaxWidth(Double.MAX_VALUE);
+Button clearSearchButton = new Button("Clear Search");
+clearSearchButton.setStyle(
+        "-fx-background-color: #64748b;"
+        + "-fx-text-fill: white;"
+        + "-fx-font-size: 12px;"
+        + "-fx-padding: 8 14 8 14;"
+        + "-fx-background-radius: 6;"
+);
+clearSearchButton.setOnAction(event -> {
+    searchField.clear();
+});
 searchField.textProperty().addListener(
         (observable, oldValue, newValue) -> {
             String searchText = newValue == null
@@ -366,9 +377,15 @@ resultsTable.setRowFactory(table -> new javafx.scene.control.TableRow<>() {
 Label resultsTitle = new Label("Analysis Results");
 resultsTitle.setFont(Font.font("Arial", 20));
 resultsTitle.setTextFill(Color.web("#172554"));
+HBox searchContainer = new HBox(10);
+searchContainer.setAlignment(Pos.CENTER_LEFT);
+searchContainer.getChildren().addAll(
+        searchField,
+        clearSearchButton
+);
 content.getChildren().addAll(
         resultsTitle,
-        searchField,
+        searchContainer,
         resultsTable
 );
         // Header
