@@ -104,6 +104,7 @@ public class LogReaderTest {
         // Dedicated parseLine tests
         testParseLine(reader);
         testHasErrors();
+        testTxtFileSupport(reader);
     }
 
     // Test individual log record parsing
