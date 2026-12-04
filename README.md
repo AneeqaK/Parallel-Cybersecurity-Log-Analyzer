@@ -37,6 +37,7 @@ Callable tasks return results through Future objects.
 Output Example
 Application Started
 Performance Analysis
+Parallel execution improves workload handling compared with serial execution.
 Total Suspicious Logs = 420
 GPU Result = 500
 Application Finished
