@@ -3,3 +3,4 @@ Testing Summary
 Serial Test
 Status = Passed
 --------------------
+Parallel Test
