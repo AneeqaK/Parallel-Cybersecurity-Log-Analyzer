@@ -6,6 +6,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.cybersecurity.loganalyzer.model.LogEntry;
 import com.cybersecurity.loganalyzer.model.LogReadResult;
