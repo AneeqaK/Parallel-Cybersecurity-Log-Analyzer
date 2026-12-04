@@ -15,4 +15,7 @@ System.out.println(
         "Checking Future Results");
         System.out.println(
         "Checking Result Aggregation");
+        
+System.out.println(
+        "Parallel Analyzer Working");
 }
