@@ -13,3 +13,4 @@ Thread Pool Size = 4
 CUDA Processing
 GPU Result = 500
 -------------------------
+Project Status
