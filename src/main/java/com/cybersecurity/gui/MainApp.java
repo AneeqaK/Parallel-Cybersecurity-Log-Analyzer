@@ -185,12 +185,14 @@ resetButton.setOnAction(event -> {
                  );
     } else {
         selectedLogFile = null;
+        startAnalysisButton.setDisable(true);
         selectedFileLabel.setText(
                 "Invalid file! Please select CSV or TXT."
         );
     }
 } else {
         selectedLogFile = null;
+        startAnalysisButton.setDisable(true);
         selectedFileLabel.setText("No file selected");
 }
 });
