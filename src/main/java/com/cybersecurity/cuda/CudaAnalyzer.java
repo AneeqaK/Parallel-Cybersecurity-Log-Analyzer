@@ -30,6 +30,10 @@ public String getCudaVersion() {
 
     return "CUDA Version Unknown";
 }
+public boolean isCudaVersionValid() {
+    return getCudaVersion() != null &&
+            !getCudaVersion().equals("CUDA Version Unknown");
+}
 public boolean runCudaTest() {
 
     System.out.println(
