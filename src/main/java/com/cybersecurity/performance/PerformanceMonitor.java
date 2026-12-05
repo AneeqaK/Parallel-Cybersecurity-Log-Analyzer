@@ -117,4 +117,8 @@ public String getBenchmarkType() {
 
     return "Performance Analysis";
 }
+public String getAnalysisMode() {
+
+    return "CPU Parallel";
+}
 }
