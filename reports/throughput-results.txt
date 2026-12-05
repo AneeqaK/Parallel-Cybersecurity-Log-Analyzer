@@ -16,3 +16,8 @@ Records = 10000
 Throughput Test Report
 
 Records = 10000
+Throughput Test Report
+
+Records = 10000
+
+Execution Time = 2000
