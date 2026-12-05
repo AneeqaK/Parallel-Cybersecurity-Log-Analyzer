@@ -62,6 +62,10 @@ public String getDeviceStatus() {
 
     return "Device Not Detected";
 }
+public String getDeviceInformation() {
+    return "Device: " + deviceName +
+            ", Status: " + getDeviceStatus();
+}
 public String getDriverStatus() {
 
     return "Driver Status Unknown";
