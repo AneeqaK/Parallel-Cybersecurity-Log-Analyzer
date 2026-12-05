@@ -153,6 +153,14 @@ public void setThreadCount(int threadCount) {
         return "Cybersecurity Log Analyzer Benchmark Report";
 
     }
+    public double calculateSpeedup() {
+    if (cpuParallelTimeMs <= 0) {
+        return 0;
+    }
+
+    speedup = serialTimeMs / cpuParallelTimeMs;
+    return speedup;
+}
     public String getBenchmarkOwner() {
 
     return "Zahra";
