@@ -20,7 +20,7 @@ public class TestModule4 {
                 pm.calculateThroughput(
                         10000,
                         2000));
-
+System.out.println("Running Efficiency Test...");
         System.out.println(
                 "Efficiency = " +
                 pm.calculateEfficiency(
