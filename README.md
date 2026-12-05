@@ -40,3 +40,5 @@ Benchmark results stored using BenchmarkResult
 
 Testing Status
 All Module 4 methods tested successfully.
+Performance Notes
+Performance calculations verified using sample values.
