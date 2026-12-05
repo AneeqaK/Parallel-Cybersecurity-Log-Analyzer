@@ -14,7 +14,9 @@ public class PerformanceMonitor {
 
         return serialTime / parallelTime;
     }
-
+public boolean isSerialTimeValid(double serialTime) {
+    return serialTime > 0;
+}
     public double calculateThroughput(
             int records,
             double timeMs) {
