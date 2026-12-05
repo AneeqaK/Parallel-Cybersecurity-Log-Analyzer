@@ -1,11 +1,9 @@
 package com.cybersecurity;
-
 public class AnalysisResult {
-
     private int totalLogs;
     private int suspiciousLogs;
     private long processingTime;
-
+    private java.util.Set<com.cybersecurity.loganalyzer.model.LogEntry> suspiciousRecords;
     public AnalysisResult(
             int totalLogs,
             int suspiciousLogs,
