@@ -131,5 +131,27 @@ void shouldDetectRepeatedIpFailures() {
                     alert.getRuleId().equals("IP_FAILURES")
             ));
 }
+@Test
+void shouldNotDetectIpFailuresBelowThreshold() {
+
+    List<LogEntry> entries = List.of(
+            new LogEntry(Instant.parse("2026-12-04T10:00:00Z"), "192.168.1.30", "user1", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:01:00Z"), "192.168.1.30", "user2", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:02:00Z"), "192.168.1.30", "user3", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:03:00Z"), "192.168.1.30", "user4", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:04:00Z"), "192.168.1.30", "user5", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:05:00Z"), "192.168.1.30", "user6", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:06:00Z"), "192.168.1.30", "user7", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:07:00Z"), "192.168.1.30", "user8", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:08:00Z"), "192.168.1.30", "user9", LogEntry.FAILED, null)
+    );
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertFalse(result.getAlerts().stream()
+            .anyMatch(alert ->
+                    alert.getRuleId().equals("IP_FAILURES")
+            ));
+}
 
 }
