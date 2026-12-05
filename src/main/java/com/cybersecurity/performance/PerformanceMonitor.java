@@ -111,6 +111,10 @@ public String getMonitorName() {
 
     return "Performance Monitor";
 }
+
+public String getCPUMode() {
+    return "CPU Based Processing";
+}
 public String getModuleOwner() {
 
     return "Zahra";
