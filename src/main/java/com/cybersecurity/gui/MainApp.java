@@ -479,6 +479,17 @@ resultsTable.setRowFactory(table -> new javafx.scene.control.TableRow<>() {
 Label resultsTitle = new Label("Analysis Results");
 resultsTitle.setFont(Font.font("Arial", 20));
 resultsTitle.setTextFill(Color.web("#172554"));
+
+Label resultsCountLabel = new Label("Showing 0 results");
+resultsCountLabel.setFont(Font.font("Arial", 12));
+resultsCountLabel.setTextFill(Color.web("#64748b"));
+filteredData.addListener(
+        (javafx.collections.ListChangeListener<ObservableList<String>>) change -> {
+            resultsCountLabel.setText(
+                    "Showing " + filteredData.size() + " results"
+            );
+        }
+);
 HBox searchContainer = new HBox(10);
 searchContainer.setAlignment(Pos.CENTER_LEFT);
 searchContainer.getChildren().addAll(
@@ -489,6 +500,7 @@ searchContainer.getChildren().addAll(
 );
 content.getChildren().addAll(
         resultsTitle,
+        resultsCountLabel,
         searchContainer,
         resultsTable
 );
