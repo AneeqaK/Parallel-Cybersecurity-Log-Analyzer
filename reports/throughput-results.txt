@@ -10,3 +10,5 @@ Records = 10000
 Time = 2000 ms
 
 Output = 5000
+Observation:
+Throughput increased with faster execution.
