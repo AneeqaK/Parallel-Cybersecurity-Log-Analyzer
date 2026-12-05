@@ -374,12 +374,17 @@ startAnalysisButton.setOnAction(event -> {
                         };
                         analysisTask.setOnFailed(taskEvent -> {
                                 Throwable error = analysisTask.getException();
+                                analysisProgressBar.progressProperty().unbind();
+                                analysisProgressBar.setProgress(0);
                                 analysisStatusLabel.setText(
-                                        "Analysis failed: " + error.getMessage()
-                                );
-                                analysisStatusLabel.setTextFill(Color.web("#dc2626"));
-                                startAnalysisButton.setDisable(false);
-                        });
+                                        "Analysis failed: "
+                                        + (error != null
+                                                ? error.getMessage()
+                                                : "An unexpected error occurred.")
+                                        );
+                                        analysisStatusLabel.setTextFill(Color.web("#dc2626"));
+                                        startAnalysisButton.setDisable(false);
+});
                         analysisProgressBar.progressProperty().bind(
                                 analysisTask.progressProperty()
                         );
