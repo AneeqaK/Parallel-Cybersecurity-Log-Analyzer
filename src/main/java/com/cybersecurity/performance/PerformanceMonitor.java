@@ -40,7 +40,17 @@ public String getThroughputUnit() {
         if (threadCount <= 0) {
             return 0;
         }
+public String getEfficiencyStatus(double efficiency) {
+    if (efficiency >= 0.8) {
+        return "High Efficiency";
+    }
 
+    if (efficiency >= 0.5) {
+        return "Moderate Efficiency";
+    }
+
+    return "Low Efficiency";
+}
         return speedup / threadCount;
     }
 
