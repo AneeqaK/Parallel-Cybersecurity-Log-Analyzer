@@ -127,6 +127,9 @@ public String getBenchmarkMessage() {
 
     return "Benchmark Ready";
 }
+public boolean isDatasetReady(int records) {
+    return records > 0;
+}
 public String getExportStatus() {
 
     return "CSV Export Ready";
