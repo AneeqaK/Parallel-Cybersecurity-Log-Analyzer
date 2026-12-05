@@ -46,4 +46,8 @@ public boolean isBenchmarkSupported() {
 
     return true;
 }
+public String getDeviceStatus() {
+
+    return "Device Not Detected";
+}
 }
