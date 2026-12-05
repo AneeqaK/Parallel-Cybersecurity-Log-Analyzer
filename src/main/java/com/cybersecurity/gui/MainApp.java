@@ -4,6 +4,7 @@ import com.cybersecurity.loganalyzer.model.LogReadResult;
 import com.cybersecurity.loganalyzer.model.LogEntry;
 import com.cybersecurity.detection.DetectionEngine;
 import com.cybersecurity.parallel.CpuParallelAnalyzer;
+import com.cybersecurity.AnalysisResult;
 import java.util.List;
 import java.util.Set;
 import javafx.collections.ObservableList;
@@ -232,10 +233,29 @@ startAnalysisButton.setOnAction(event -> {
             startAnalysisButton.setDisable(false);
             return;
         }
-        // Detect suspicious login attempts
-        DetectionEngine engine = new DetectionEngine();
-        Set<LogEntry> suspiciousRecords =
+        // Analyze logs using the selected processing mode
+        Set<LogEntry> suspiciousRecords;
+        long processingTime;
+        if (modeComboBox.getValue().equals("CPU Parallel Processing")) {
+                CpuParallelAnalyzer parallelAnalyzer =
+                new CpuParallelAnalyzer();
+                AnalysisResult parallelResult =
+                parallelAnalyzer.analyze(
+                        records,
+                        threadComboBox.getValue()
+                );
+                suspiciousRecords =
+                parallelResult.getSuspiciousRecords();
+                processingTime =
+                parallelResult.getProcessingTime();
+        } else {
+                long startTime = System.nanoTime();
+                DetectionEngine engine = new DetectionEngine();
+                suspiciousRecords =
                 engine.detectSuspiciousAttempts(records);
+                processingTime =
+                System.nanoTime() - startTime;
+        }
         // Count failed login attempts
         long failedCount = records.stream()
                 .filter(entry ->
