@@ -109,4 +109,8 @@ public String getExportStatus() {
 
     return "CSV Export Ready";
 }
+public boolean canExport() {
+
+    return true;
+}
 }
