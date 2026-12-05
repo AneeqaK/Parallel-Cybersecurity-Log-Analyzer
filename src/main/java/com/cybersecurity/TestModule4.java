@@ -38,6 +38,7 @@ System.out.println("Running Average Time Test...");
         System.out.println("----------------------------");
         System.out.println("All performance tests completed.");
         System.out.println("=== End of Testing Module ===");
+        System.out.println("Processing Environment: CPU and CUDA");
 
         pm.stopBenchmark();
     }

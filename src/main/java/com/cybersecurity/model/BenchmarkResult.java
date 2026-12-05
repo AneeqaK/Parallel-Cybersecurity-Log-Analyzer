@@ -1,3 +1,4 @@
+
 package com.cybersecurity.model;
 
 public class BenchmarkResult {
@@ -22,7 +23,6 @@ public class BenchmarkResult {
     private String processingMode;
 
     public BenchmarkResult() {
-
     }
 
     public double getSerialTimeMs() {
@@ -39,6 +39,30 @@ public class BenchmarkResult {
 
     public void setCpuParallelTimeMs(double cpuParallelTimeMs) {
         this.cpuParallelTimeMs = cpuParallelTimeMs;
+    }
+
+    public double getCudaKernelTimeMs() {
+        return cudaKernelTimeMs;
+    }
+
+    public void setCudaKernelTimeMs(double cudaKernelTimeMs) {
+        this.cudaKernelTimeMs = cudaKernelTimeMs;
+    }
+
+    public double getCudaEndToEndTimeMs() {
+        return cudaEndToEndTimeMs;
+    }
+
+    public void setCudaEndToEndTimeMs(double cudaEndToEndTimeMs) {
+        this.cudaEndToEndTimeMs = cudaEndToEndTimeMs;
+    }
+
+    public int getThreadCount() {
+        return threadCount;
+    }
+
+    public void setThreadCount(int threadCount) {
+        this.threadCount = threadCount;
     }
 
     public double getSpeedup() {
@@ -109,39 +133,9 @@ public class BenchmarkResult {
         return processingMode;
     }
 
-   
-
-public void setProcessingMode(String processingMode) {
-    this.processingMode = processingMode;
-}
-
-// YAHAN ADD KARO 👇
-
-public double getCudaKernelTimeMs() {
-    return cudaKernelTimeMs;
-}
-
-public void setCudaKernelTimeMs(double cudaKernelTimeMs) {
-    this.cudaKernelTimeMs = cudaKernelTimeMs;
-}
-
-public double getCudaEndToEndTimeMs() {
-    return cudaEndToEndTimeMs;
-}
-
-public void setCudaEndToEndTimeMs(double cudaEndToEndTimeMs) {
-    this.cudaEndToEndTimeMs = cudaEndToEndTimeMs;
-}
-
-public int getThreadCount() {
-    return threadCount;
-}
-
-public void setThreadCount(int threadCount) {
-    this.threadCount = threadCount;
-}
-
-
+    public void setProcessingMode(String processingMode) {
+        this.processingMode = processingMode;
+    }
 
     public String getSummary() {
         return "Speedup: " + speedup +
@@ -151,88 +145,100 @@ public void setThreadCount(int threadCount) {
 
     public String getReportTitle() {
         return "Cybersecurity Log Analyzer Benchmark Report";
-
     }
+
     public double calculateSpeedup() {
-    if (cpuParallelTimeMs <= 0) {
-        return 0;
+        if (cpuParallelTimeMs <= 0) {
+            return 0;
+        }
+
+        speedup = serialTimeMs / cpuParallelTimeMs;
+        return speedup;
     }
+
     public double calculateThroughput() {
-    if (serialTimeMs <= 0) {
-        return 0;
+        if (serialTimeMs <= 0) {
+            return 0;
+        }
+
+        throughput = recordCount / (serialTimeMs / 1000.0);
+        return throughput;
     }
 
-    throughput = recordCount / (serialTimeMs / 1000.0);
-    return throughput;
-}
-public double calculateEfficiency() {
-    if (threadCount <= 0) {
-        return 0;
+    public double calculateEfficiency() {
+        if (threadCount <= 0) {
+            return 0;
+        }
+
+        efficiency = speedup / threadCount;
+        return efficiency;
     }
 
-    efficiency = speedup / threadCount;
-    return efficiency;
-}
-
-    speedup = serialTimeMs / cpuParallelTimeMs;
-    return speedup;
-}
     public String getBenchmarkOwner() {
+        return "Zahra";
+    }
 
-    return "Zahra";
-}
-public String getBenchmarkType() {
+    public String getBenchmarkType() {
+        return "Performance Measurement";
+    }
 
-    return "Performance Measurement";
-}
-public boolean hasCudaSupport() {
+    public boolean hasCudaSupport() {
+        return cudaAvailable;
+    }
 
-    return cudaAvailable;
+    public String getProcessingSummary() {
+        return processingMode;
+    }
+    public String getDetailedReport() {
+    return "Benchmark Report\n" +
+            "Owner: " + getBenchmarkOwner() + "\n" +
+            "Dataset: " + datasetSize + "\n" +
+            "Records: " + recordCount + "\n" +
+            "Threads: " + threadCount + "\n" +
+            "Speedup: " + speedup + "\n" +
+            "Throughput: " + throughput + "\n" +
+            "Efficiency: " + efficiency;
 }
-public String getProcessingSummary() {
 
-    return processingMode;
-}
-public boolean hasValidDataset() {
+    public boolean hasValidDataset() {
+        return datasetSize > 0;
+    }
 
-    return datasetSize > 0;
-}
-public boolean hasValidThreadCount() {
+    public boolean hasValidThreadCount() {
+        return threadCount > 0;
+    }
 
-    return threadCount > 0;
-}
-public boolean hasBenchmarkData() {
+    public boolean hasBenchmarkData() {
+        return speedup > 0;
+    }
 
-    return speedup > 0;
-}
-public String getBenchmarkStatusMessage() {
+    public String getBenchmarkStatusMessage() {
+        return benchmarkStatus;
+    }
 
-    return benchmarkStatus;
-}
-public boolean hasThroughputData() {
+    public boolean hasThroughputData() {
+        return throughput > 0;
+    }
 
-    return throughput > 0;
-}
-public boolean hasEfficiencyData() {
+    public boolean hasEfficiencyData() {
+        return efficiency > 0;
+    }
 
-    return efficiency > 0;
-}
-public boolean hasSpeedupData() {
+    public boolean hasSpeedupData() {
+        return speedup > 0;
+    }
 
-    return speedup > 0;
-}
-public boolean hasRecordData() {
+    public boolean hasRecordData() {
+        return recordCount > 0;
+    }
 
-    return recordCount > 0;
-}
-public boolean hasProcessingMode() {
+    public boolean hasProcessingMode() {
+        return processingMode != null;
+    }
 
-    return processingMode != null;
-}
-public boolean hasStatus() {
-
-    return benchmarkStatus != null;
-}
+    public boolean hasStatus() {
+        return benchmarkStatus != null;
+    }
 
     @Override
     public String toString() {
