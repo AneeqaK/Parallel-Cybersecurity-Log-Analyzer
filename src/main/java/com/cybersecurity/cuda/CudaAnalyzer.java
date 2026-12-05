@@ -38,4 +38,8 @@ public String getTestStatus() {
 
     return "CUDA Test Not Executed";
 }
+public String getBenchmarkMessage() {
+
+    return "CUDA Benchmark Ready";
+}
 }
