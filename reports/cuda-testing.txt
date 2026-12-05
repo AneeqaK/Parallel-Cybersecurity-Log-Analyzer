@@ -20,3 +20,5 @@ Device Status:
 Device Not Detected
 Driver Status:
 Driver Status Unknown
+CUDA Version:
+CUDA Version Unknown
