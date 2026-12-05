@@ -1,8 +1,14 @@
 package com.cybersecurity.loganalyzer.config;
 
 /**
- * Stores configurable thresholds and time windows
- * for cybersecurity detection rules.
+ * Stores configurable thresholds and time windows for
+ * cybersecurity login detection rules.
+ *
+ * Defines the required number of login events and the
+ * time duration used by each detection rule.
+ *
+ * Provides default configuration values and getter methods
+ * to access detection settings.
  */
 public class DetectionConfig {
     private int accountFailureThreshold;
