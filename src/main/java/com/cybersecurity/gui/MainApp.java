@@ -1,4 +1,10 @@
 package com.cybersecurity.gui;
+import com.cybersecurity.loganalyzer.logprocessing.LogReader;
+import com.cybersecurity.loganalyzer.model.LogReadResult;
+import com.cybersecurity.loganalyzer.model.LogEntry;
+import com.cybersecurity.detection.DetectionEngine;
+import java.util.List;
+import java.util.Set;
 import javafx.collections.ObservableList;
 import javafx.collections.FXCollections;
 import javafx.collections.transformation.FilteredList;
@@ -192,17 +198,91 @@ threadComboBox.setOnAction(event -> {
                 resetButton
 );
 startAnalysisButton.setOnAction(event -> {
-        if (selectedLogFile == null) {
+    if (selectedLogFile == null) {
         analysisStatusLabel.setText(
                 "Please select a log file first."
         );
         analysisStatusLabel.setTextFill(Color.web("#dc2626"));
-    } else {
-        startAnalysisButton.setDisable(true);
+        return;
+    }
+    if (!modeComboBox.getValue().equals("Serial Processing")) {
         analysisStatusLabel.setText(
-                "File selected. Analysis engine is not connected yet."
+                "Please select Serial Processing. Other modes are not connected yet."
         );
         analysisStatusLabel.setTextFill(Color.web("#d97706"));
+        return;
+    }
+    startAnalysisButton.setDisable(true);
+    analysisProgressBar.setProgress(0);
+    analysisStatusLabel.setText("Reading and analyzing log file...");
+    analysisStatusLabel.setTextFill(Color.web("#2563eb"));
+    try {
+        // Read the selected log file
+        LogReader reader = new LogReader();
+        LogReadResult result = reader.readFile(
+                selectedLogFile.toPath()
+        );
+        List<LogEntry> records = result.getValidRecords();
+        if (records.isEmpty()) {
+            analysisStatusLabel.setText(
+                    "No valid log records found in this file."
+            );
+            analysisStatusLabel.setTextFill(Color.web("#dc2626"));
+            startAnalysisButton.setDisable(false);
+            return;
+        }
+        // Detect suspicious login attempts
+        DetectionEngine engine = new DetectionEngine();
+        Set<LogEntry> suspiciousRecords =
+                engine.detectSuspiciousAttempts(records);
+        // Count failed login attempts
+        long failedCount = records.stream()
+                .filter(entry ->
+                        entry.getStatus().equalsIgnoreCase("FAILED")
+                )
+                .count();
+        // Update dashboard summary cards
+        totalLogsValue.setText(
+                String.valueOf(records.size())
+        );
+        failedLoginsValue.setText(
+                String.valueOf(failedCount)
+        );
+        suspiciousAttemptsValue.setText(
+                String.valueOf(suspiciousRecords.size())
+        );
+        // Populate results table
+        tableData.clear();
+        for (LogEntry entry : records) {
+            boolean suspicious = suspiciousRecords.contains(entry);
+            tableData.add(
+                    FXCollections.observableArrayList(
+                            entry.getTimestamp().toString(),
+                            entry.getSourceIp(),
+                            entry.getUsername(),
+                            "LOGIN_ATTEMPT",
+                            suspicious
+                                    ? "SUSPICIOUS - FAILED"
+                                    : entry.getStatus()
+                    )
+            );
+        }
+        // Update progress and status
+        analysisProgressBar.setProgress(1.0);
+        analysisStatusLabel.setText(
+                "Analysis completed! Valid Logs: "
+                + records.size()
+                + " | Rejected Logs: "
+                + result.getTotalRejectedRecords()
+        );
+        analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+    } catch (Exception ex) {
+        analysisStatusLabel.setText(
+                "Analysis failed: " + ex.getMessage()
+        );
+        analysisStatusLabel.setTextFill(Color.web("#dc2626"));
+    } finally {
+        startAnalysisButton.setDisable(false);
     }
 });
 resetButton.setOnAction(event -> {
