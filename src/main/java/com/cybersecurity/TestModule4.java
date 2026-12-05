@@ -66,6 +66,7 @@ public class TestModule4 {
         } else {
             System.out.println("Efficiency is within expected range.");
         }
+        System.out.println("Efficiency Test Completed Successfully.");
     }
 
     public static void runAverageTimeTest(PerformanceMonitor pm) {
