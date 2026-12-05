@@ -10,7 +10,8 @@ public class TestModule4 {
         System.out.println("=== Performance Testing Module ===");
 
         PerformanceMonitor pm = new PerformanceMonitor();
-
+        System.out.println("Initializing Performance Tests...");
+        System.out.println("Preparing Benchmark Environment...");
         pm.startBenchmark();
 
         runSpeedupTest(pm);
