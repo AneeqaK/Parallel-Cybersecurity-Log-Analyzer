@@ -113,7 +113,9 @@ threadComboBox.setStyle(
         "-fx-font-size: 14px;"
 );
         Label selectedFileLabel = new Label("No file selected");
-        Label analysisStatusLabel = new Label("Analysis Status: Ready - Select a log file to begin");
+        Label analysisStatusLabel = new Label(
+        "Status: Ready | Please select a log file to begin."
+);
         analysisStatusLabel.setFont(Font.font("Arial", 14));
         analysisStatusLabel.setTextFill(Color.web("#16a34a"));
         Label progressLabel = new Label("Analysis Progress");
@@ -216,6 +218,10 @@ resetButton.setOnAction(event -> {
         if (fileName.endsWith(".csv") || fileName.endsWith(".txt")) {
                 selectedLogFile = selectedFile;
                 startAnalysisButton.setDisable(false);
+                analysisStatusLabel.setText(
+                        "Status: File selected successfully. Ready for analysis."
+                );
+analysisStatusLabel.setTextFill(Color.web("#16a34a"));
                 double fileSizeKB = selectedFile.length() / 1024.0;
                 double fileSizeMB = selectedFile.length() / (1024.0 * 1024.0);
                 selectedFileLabel.setText(
