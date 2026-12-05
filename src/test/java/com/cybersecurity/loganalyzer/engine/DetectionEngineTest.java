@@ -549,5 +549,93 @@ void shouldReturnSuspiciousIpsAsUniqueValues() {
             .distinct()
             .count());
 }
+@Test
+void shouldHandleMultipleSuccessfulLogins() {
+
+    List<LogEntry> entries = new ArrayList<>();
+
+    Instant time = Instant.parse("2026-12-04T10:00:00Z");
+
+    for (int i = 0; i < 5; i++) {
+        entries.add(new LogEntry(
+                time.plusSeconds(i * 60),
+                "192.168.1.10",
+                "admin",
+                LogEntry.SUCCESS,
+                "Successful login"
+        ));
+    }
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertEquals(5, result.getSuccessfulLogins());
+    assertEquals(0, result.getFailedLogins());
+}
+
+@Test
+void shouldHandleMultipleFailedLogins() {
+
+    AnalysisResult result = engine.analyze(
+            createFailedLoginEntries(3, "admin", "192.168.1.10")
+    );
+
+    assertEquals(3, result.getFailedLogins());
+    assertEquals(0, result.getSuccessfulLogins());
+}
+
+@Test
+void shouldHandleMixedLoginEvents() {
+
+    List<LogEntry> entries = new ArrayList<>();
+
+    Instant time = Instant.parse("2026-12-04T10:00:00Z");
+
+    entries.add(new LogEntry(time, "192.168.1.10",
+            "admin", LogEntry.SUCCESS, "Success"));
+
+    entries.add(new LogEntry(time.plusSeconds(60), "192.168.1.10",
+            "admin", LogEntry.FAILED, "Failure"));
+
+    entries.add(new LogEntry(time.plusSeconds(120), "192.168.1.10",
+            "guest", LogEntry.SUCCESS, "Success"));
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertEquals(3, result.getTotalEntries());
+    assertEquals(2, result.getSuccessfulLogins());
+    assertEquals(1, result.getFailedLogins());
+}
+
+@Test
+void shouldReturnZeroCountsForEmptyLogList() {
+
+    AnalysisResult result = engine.analyze(new ArrayList<>());
+
+    assertEquals(0, result.getTotalEntries());
+    assertEquals(0, result.getFailedLogins());
+    assertEquals(0, result.getSuccessfulLogins());
+}
+
+@Test
+void shouldNotGenerateSuspiciousIpsForSuccessfulLoginsOnly() {
+
+    List<LogEntry> entries = new ArrayList<>();
+
+    Instant time = Instant.parse("2026-12-04T10:00:00Z");
+
+    for (int i = 0; i < 3; i++) {
+        entries.add(new LogEntry(
+                time.plusSeconds(i * 60),
+                "192.168.1.10",
+                "admin",
+                LogEntry.SUCCESS,
+                "Successful login"
+        ));
+    }
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertTrue(result.getSuspiciousIps().isEmpty());
+}
 
 }
