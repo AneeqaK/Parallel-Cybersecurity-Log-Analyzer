@@ -149,4 +149,30 @@ void shouldRejectNullSourceIp() {
             )
     );
 }
+@Test
+void shouldRejectNullUsername() {
+    assertThrows(IllegalArgumentException.class,
+            () -> new LogEntry(
+                    Instant.parse("2026-12-05T10:00:00Z"),
+                    "192.168.1.10",
+                    null,
+                    LogEntry.FAILED,
+                    null
+            ));
+}
+
+@Test
+void shouldRejectNullStatus() {
+    assertThrows(IllegalArgumentException.class,
+            () -> new LogEntry(
+                    Instant.parse("2026-12-05T10:00:00Z"),
+                    "192.168.1.10",
+                    "admin",
+                    null,
+                    null
+            ));
+}
+
+
+
 }
