@@ -33,9 +33,6 @@ public class CpuParallelAnalyzer {
 
     public CpuParallelAnalyzer()
     {
-        executor =
-                Executors.newFixedThreadPool(4);
-
         chunkSize =
                 totalLogs / totalThreads;
 
@@ -51,6 +48,7 @@ public class CpuParallelAnalyzer {
 
     public void startProcessing() throws Exception
     {
+        executor = Executors.newFixedThreadPool(4);
         int startIndex = 0;
         int endIndex = chunkSize;
 
