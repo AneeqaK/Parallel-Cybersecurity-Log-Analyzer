@@ -153,6 +153,36 @@ public String getAnalyzerConfigurationStatus() {
 
     return "Analyzer Configuration Completed";
 }
+public String getCudaDiagnosticReport() {
+
+    StringBuilder report = new StringBuilder();
+
+    report.append("=== CUDA Diagnostic Report ===\n");
+    report.append("Analyzer Name: ")
+            .append(getAnalyzerName()).append("\n");
+
+    report.append("Analyzer Version: ")
+            .append(getAnalyzerVersion()).append("\n");
+
+    report.append("Device Information: ")
+            .append(getDeviceInformation()).append("\n");
+
+    report.append("CUDA Status: ")
+            .append(getCudaStatus()).append("\n");
+
+    report.append("Driver Status: ")
+            .append(getDriverStatus()).append("\n");
+
+    report.append("CUDA Version: ")
+            .append(getCudaVersion()).append("\n");
+
+    report.append("Hardware Status: ")
+            .append(getHardwareAvailabilityMessage()).append("\n");
+
+    report.append("==============================");
+
+    return report.toString();
+}
 
 
 }
