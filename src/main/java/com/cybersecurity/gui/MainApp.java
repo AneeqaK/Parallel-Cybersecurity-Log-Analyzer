@@ -344,6 +344,22 @@ clearSearchButton.setStyle(
 clearSearchButton.setOnAction(event -> {
     searchField.clear();
 });
+Button clearResultsButton = new Button("Clear Results");
+clearResultsButton.setStyle(
+        "-fx-background-color: #dc2626;"
+        + "-fx-text-fill: white;"
+        + "-fx-font-size: 12px;"
+        + "-fx-padding: 8 14 8 14;"
+        + "-fx-background-radius: 6;"
+);
+clearResultsButton.setOnAction(event -> {
+        tableData.clear();
+        searchField.clear();
+        analysisStatusLabel.setText(
+                "Analysis results cleared."
+        );
+        analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+});
 Button exportButton = new Button("Export CSV");
 exportButton.setStyle(
         "-fx-background-color: #2563eb;"
@@ -468,6 +484,7 @@ searchContainer.setAlignment(Pos.CENTER_LEFT);
 searchContainer.getChildren().addAll(
         searchField,
         clearSearchButton,
+        clearResultsButton,
         exportButton
 );
 content.getChildren().addAll(
