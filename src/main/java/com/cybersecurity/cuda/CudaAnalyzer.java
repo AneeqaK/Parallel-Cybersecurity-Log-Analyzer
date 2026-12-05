@@ -121,4 +121,9 @@ public String getAnalyzerVersion() {
 public String getDeviceName() {
     return deviceName;
 }
+public String getCudaAvailabilityMessage() {
+    return isAvailable()
+            ? "CUDA Available"
+            : "CUDA Unavailable";
+}
 }
