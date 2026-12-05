@@ -9,6 +9,7 @@ public class TestModule4 {
 
         PerformanceMonitor pm =
                 new PerformanceMonitor();
+                System.out.println("Running Speedup Test...");
 
         System.out.println(
                 "Speedup = " +
