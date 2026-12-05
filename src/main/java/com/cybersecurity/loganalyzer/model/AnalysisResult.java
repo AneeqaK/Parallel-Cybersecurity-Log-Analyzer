@@ -35,8 +35,10 @@ if (successfulLogins < 0) {
 if (processingTimeNanos < 0) {
     throw new IllegalArgumentException("Processing time cannot be negative.");
 }
-if (failedLogins + successfulLogins > totalEntries) {
-    throw new IllegalArgumentException("Login counts cannot exceed total entries.");
+if ((long) failedLogins + successfulLogins > totalEntries) {
+    throw new IllegalArgumentException(
+        "Login counts cannot exceed total entries."
+    );
 }
 if (status == null || status.isBlank()) {
     throw new IllegalArgumentException("Status cannot be empty.");
