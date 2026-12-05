@@ -198,6 +198,13 @@ public boolean hasHardwareInformation() {
             cudaEndToEndTimeMs >= 0 &&
             cudaAvailable;
 }
+public double getCudaPerformanceRatio() {
+    if (cudaKernelTimeMs <= 0 || serialTimeMs <= 0) {
+        return 0;
+    }
+
+    return serialTimeMs / cudaKernelTimeMs;
+}
 public boolean isValidProcessingMode() {
     return processingMode != null &&
             !processingMode.trim().isEmpty();
