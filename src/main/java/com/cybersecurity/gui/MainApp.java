@@ -33,6 +33,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
 public class MainApp extends Application{
         private File selectedLogFile;
+        private TextField searchField;
         private Label totalLogsValue;
         private Label failedLoginsValue;
         private Label suspiciousAttemptsValue;
@@ -201,6 +202,7 @@ resetButton.setOnAction(event -> {
         analysisProgressBar.setProgress(0);
         progressPercentLabel.setText("0%");
         selectedFileLabel.setText("No file selected");
+        searchField.clear();
 });
         selectedFileLabel.setFont(Font.font("Arial", 13));
         selectedFileLabel.setTextFill(Color.web("#475569"));
@@ -325,7 +327,7 @@ resultsTable.getColumns().addAll(
         eventColumn,
         statusColumn
 );
-TextField searchField = new TextField();
+searchField = new TextField();
 searchField.setPromptText(
         "Search by timestamp, IP, username, event type, or status..."
 );
