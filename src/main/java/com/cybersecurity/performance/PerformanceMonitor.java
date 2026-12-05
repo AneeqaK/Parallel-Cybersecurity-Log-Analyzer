@@ -60,7 +60,9 @@ public void stopBenchmark() {
 
     System.out.println("Benchmark Finished");
 }
-
+public String getStopMessage() {
+    return "Performance Benchmark Stopped";
+}
 public BenchmarkResult createBenchmarkResult() {
 
     BenchmarkResult result =
