@@ -31,6 +31,8 @@ import javafx.stage.FileChooser;
 import java.io.File;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 public class MainApp extends Application{
         private File selectedLogFile;
         private TextField searchField;
@@ -188,6 +190,9 @@ startAnalysisButton.setOnAction(event -> {
     }
 });
 resetButton.setOnAction(event -> {
+        String currentTime = LocalDateTime.now().format(
+        DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss")
+);
         selectedLogFile = null;
         startAnalysisButton.setDisable(true);
         modeComboBox.setValue("Serial Processing");
@@ -197,7 +202,8 @@ resetButton.setOnAction(event -> {
         failedLoginsValue.setText("0");
         suspiciousAttemptsValue.setText("0");
         analysisStatusLabel.setText(
-                "Status: Ready | Please select a log file to begin."
+                "Status: Ready | Please select a log file to begin. | Last Updated: "
+                + currentTime
         );
         analysisStatusLabel.setTextFill(Color.web("#16a34a"));
         analysisProgressBar.setProgress(0);
