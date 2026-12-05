@@ -14,6 +14,13 @@ public class PerformanceMonitor {
 
         return serialTime / parallelTime;
     }
+    public String getSerialPerformanceStatus(double timeMs) {
+    if (timeMs <= 0) {
+        return "Invalid Serial Time";
+    }
+
+    return "Serial Benchmark Available";
+}
 public boolean isSerialTimeValid(double serialTime) {
     return serialTime > 0;
 }
