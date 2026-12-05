@@ -1,0 +1,33 @@
+PERFORMANCE RESULTS
+
+=========================
+
+Serial Processing
+
+Execution Time = 161900
+
+-------------------------
+
+Parallel Processing
+
+Total Suspicious Logs = 420
+
+Thread Pool Size = 4
+
+-------------------------
+
+CUDA Processing
+
+GPU Result = 500
+
+-------------------------
+
+Project Status
+
+Serial Module Completed
+
+Parallel Module Completed
+
+CUDA Module Completed
+
+=========================
