@@ -42,4 +42,8 @@ public String getBenchmarkMessage() {
 
     return "CUDA Benchmark Ready";
 }
+public boolean isBenchmarkSupported() {
+
+    return true;
+}
 }
