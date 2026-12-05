@@ -1,32 +1,25 @@
 package com.cybersecurity.loganalyzer.logprocessing;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.io.BufferedReader;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
-
 import com.cybersecurity.loganalyzer.model.LogEntry;
 import com.cybersecurity.loganalyzer.model.LogReadResult;
-
 public class LogReader {
-
     public LogReadResult readFile(Path file) {
-
         LogReadResult result = new LogReadResult();
-
         // Validate file path
         if (file == null || !Files.exists(file)) {
             result.addError("File does not exist: " + file);
             return result;
         }
-
         // Validate supported file format
         String fileName = file.toString().toLowerCase();
-
         if (!fileName.endsWith(".csv") &&
             !fileName.endsWith(".txt")) {
             result.addError(
@@ -34,7 +27,6 @@ public class LogReader {
             );
             return result;
         }
-
         // Check empty file
         try {
             if (Files.size(file) == 0) {
@@ -45,82 +37,62 @@ public class LogReader {
             result.addError("Unable to check file size: " + e.getMessage());
             return result;
         }
-
-        // Read file using UTF-8
-        try {
-            List<String> lines = Files.readAllLines(
-                file, StandardCharsets.UTF_8
-            );
-
-            if (lines.isEmpty()) {
+        // Read file line by line using UTF-8
+        try (BufferedReader reader = Files.newBufferedReader(
+                file, StandardCharsets.UTF_8)) {
+            // Read and validate the header
+            String expectedHeader =
+                    "timestamp,sourceIp,username,status";
+            String actualHeader = reader.readLine();
+            if (actualHeader == null) {
                 result.addError("The selected file is empty.");
                 return result;
             }
-
-           
-
-            // Validate CSV-style header
-            String expectedHeader =
-                "timestamp,sourceIp,username,status";
-
-            String actualHeader =
-                lines.get(0).replace("\uFEFF", "").trim();
-
+            actualHeader =
+                    actualHeader.replace("\uFEFF", "").trim();
             if (!actualHeader.equalsIgnoreCase(expectedHeader)) {
                 result.addError(
-                    "Invalid CSV header. Expected: " + expectedHeader
+                        "Invalid CSV header. Expected: " + expectedHeader
                 );
                 return result;
             }
-
-            // Check whether file contains only a header
-            if (lines.size() == 1) {
+            // Read the first log record
+            String line = reader.readLine();
+            if (line == null) {
                 result.addError(
-                    "The file contains a header but no log records."
+                        "The file contains a header but no log records."
                 );
                 return result;
             }
-
             // Track already processed log records
             Set<String> processedRecords = new HashSet<>();
-
-            // Process records after header
-            for (int i = 1; i < lines.size(); i++) {
-
-                String line = lines.get(i);
-
+            // Process records one by one
+            while (line != null) {
                 try {
                     LogEntry entry = parseLine(line);
-
                     // Check for duplicate records
                     String normalizedRecord =
-    entry.getTimestamp() + "," +
-    entry.getSourceIp() + "," +
-    entry.getUsername().trim() + "," +
-    entry.getStatus();
-
+                            entry.getTimestamp() + "," +
+                            entry.getSourceIp() + "," +
+                            entry.getUsername().trim() + "," +
+                            entry.getStatus();
                     if (!processedRecords.add(normalizedRecord)) {
                         result.addRejectedRow(line);
                         result.addError(
-                            "Duplicate log record detected: " + line
+                                "Duplicate log record detected: " + line
                         );
-                        continue;
+                    } else {
+                        result.addValidRecord(entry);
                     }
-
-                    result.addValidRecord(entry);
-
-                   
-
                 } catch (IllegalArgumentException e) {
                     result.addRejectedRow(line);
                     result.addError(e.getMessage());
                 }
+                line = reader.readLine();
             }
-
         } catch (IOException e) {
             result.addError("Unable to read file: " + e.getMessage());
         }
-
         return result;
     }
 
