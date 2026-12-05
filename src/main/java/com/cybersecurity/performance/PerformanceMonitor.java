@@ -52,6 +52,9 @@ public class PerformanceMonitor {
 
     System.out.println("Benchmark Started");
 }
+public String getStartMessage() {
+    return "Performance Benchmark Initialized";
+}
 
 public void stopBenchmark() {
 
@@ -121,4 +124,5 @@ public String getAnalysisMode() {
 
     return "CPU Parallel";
 }
+
 }
