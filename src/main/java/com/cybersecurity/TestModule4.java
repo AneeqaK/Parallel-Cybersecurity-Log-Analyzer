@@ -50,5 +50,10 @@ System.out.println("Running Average Time Test...");
         double speedup = pm.calculateSpeedup(1000, 500);
         System.out.println("Speedup Result: " + speedup);
     }
+
 }
-}
+    public static void runThroughputTest(PerformanceMonitor pm) {
+        System.out.println("Running Throughput Test...");
+        double throughput = pm.calculateThroughput(10000, 2000);
+        System.out.println("Throughput Result: " + throughput);
+    }
