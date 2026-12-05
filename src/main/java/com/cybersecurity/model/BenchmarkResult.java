@@ -165,6 +165,14 @@ public void setThreadCount(int threadCount) {
     throughput = recordCount / (serialTimeMs / 1000.0);
     return throughput;
 }
+public double calculateEfficiency() {
+    if (threadCount <= 0) {
+        return 0;
+    }
+
+    efficiency = speedup / threadCount;
+    return efficiency;
+}
 
     speedup = serialTimeMs / cpuParallelTimeMs;
     return speedup;
