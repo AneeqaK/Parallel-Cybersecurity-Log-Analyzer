@@ -189,6 +189,10 @@ public boolean hasThroughputData() {
 
     return throughput > 0;
 }
+public boolean hasEfficiencyData() {
+
+    return efficiency > 0;
+}
 
 
     @Override
