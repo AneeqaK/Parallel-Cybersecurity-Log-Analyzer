@@ -41,4 +41,45 @@ class DetectionConfigTest {
 
         assertEquals(10, config.getIpFailureWindowMinutes());
     }
+
+    @Test
+    void shouldRejectZeroAccountFailureThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        0, 10, 10, 10, 5, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectNegativeAccountFailureThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        -1, 10, 10, 10, 5, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectZeroAccountFailureWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 0, 10, 10, 5, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectZeroIpFailureThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 0, 10, 5, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectZeroIpFailureWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 0, 5, 15, 8, 1, 3, 10
+                ));
+    }
+
 }
