@@ -6,3 +6,12 @@ Parallel = 500
 
 Output:
 2.0
+
+Speedup Test Report
+
+Input:
+Serial Time = 1000 ms
+Parallel Time = 500 ms
+
+Output:
+Speedup = 2.0
