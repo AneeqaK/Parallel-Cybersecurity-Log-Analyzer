@@ -33,6 +33,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 public class MainApp extends Application{
         private File selectedLogFile;
         private TextField searchField;
@@ -373,12 +375,28 @@ clearResultsButton.setStyle(
         + "-fx-background-radius: 6;"
 );
 clearResultsButton.setOnAction(event -> {
-        tableData.clear();
-        searchField.clear();
-        analysisStatusLabel.setText(
-                "Analysis results cleared."
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Clear Analysis Results");
+        alert.setHeaderText("Confirm Clear Results");
+        alert.setContentText(
+                "Are you sure you want to clear all analysis results?"
         );
-        analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+        alert.getButtonTypes().setAll(
+                ButtonType.YES,
+                ButtonType.NO
+        );
+        alert.showAndWait().ifPresent(response -> {
+                if (response == ButtonType.YES) {
+                        tableData.clear();
+                        searchField.clear();
+                        analysisStatusLabel.setText(
+                                "Analysis results cleared."
+                        );
+                        analysisStatusLabel.setTextFill(
+                                Color.web("#16a34a")
+                        );
+                }
+        });
 });
 Button exportButton = new Button("Export CSV");
 exportButton.setStyle(
@@ -441,12 +459,10 @@ searchField.textProperty().addListener(
             String searchText = newValue == null
                     ? ""
                     : newValue.toLowerCase().trim();
-
             filteredData.setPredicate(row -> {
                 if (searchText.isEmpty()) {
                     return true;
                 }
-
                 return row.stream().anyMatch(value ->
                         value != null
                         && value.toLowerCase().contains(searchText)
