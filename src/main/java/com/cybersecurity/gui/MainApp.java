@@ -280,6 +280,27 @@ startAnalysisButton.setOnAction(event -> {
                         String.format("%.2fx", speedup)
                 );
         }
+        XYChart.Series<String, Number> executionSeries =
+        new XYChart.Series<>();
+        executionSeries.setName("Execution Time");
+        if (serialProcessingTime > 0) {
+                executionSeries.getData().add(
+                        new XYChart.Data<>(
+                                "Serial",
+                                serialProcessingTime / 1_000_000.0
+                        )
+                );
+        }
+        if (parallelProcessingTime > 0) {
+                executionSeries.getData().add(
+                        new XYChart.Data<>(
+                                "CPU Parallel",
+                                parallelProcessingTime / 1_000_000.0
+                        )
+                );
+        }
+        performanceChart.getData().clear();
+        performanceChart.getData().add(executionSeries);
         // Count failed login attempts
         long failedCount = records.stream()
                 .filter(entry ->
