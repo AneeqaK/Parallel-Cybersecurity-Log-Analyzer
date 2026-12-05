@@ -201,6 +201,10 @@ public boolean hasRecordData() {
 
     return recordCount > 0;
 }
+public boolean hasProcessingMode() {
+
+    return processingMode != null;
+}
 
     @Override
     public String toString() {
