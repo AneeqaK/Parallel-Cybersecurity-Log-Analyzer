@@ -238,6 +238,10 @@ analysisStatusLabel.setTextFill(Color.web("#16a34a"));
                 "Invalid file! Please select CSV or TXT."
         );
     }
+    analysisStatusLabel.setText(
+        "Status: Invalid file. Please select a CSV or TXT file."
+);
+analysisStatusLabel.setTextFill(Color.web("#dc2626"));
 } else {
         selectedLogFile = null;
         startAnalysisButton.setDisable(true);
