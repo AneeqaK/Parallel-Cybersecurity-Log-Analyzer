@@ -3,6 +3,7 @@ import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 import com.cybersecurity.loganalyzer.model.LogReadResult;
 import com.cybersecurity.loganalyzer.model.LogEntry;
 import com.cybersecurity.detection.DetectionEngine;
+import com.cybersecurity.parallel.CpuParallelAnalyzer;
 import java.util.List;
 import java.util.Set;
 import javafx.collections.ObservableList;
@@ -205,13 +206,13 @@ startAnalysisButton.setOnAction(event -> {
         analysisStatusLabel.setTextFill(Color.web("#dc2626"));
         return;
     }
-    if (!modeComboBox.getValue().equals("Serial Processing")) {
-        analysisStatusLabel.setText(
-                "Please select Serial Processing. Other modes are not connected yet."
-        );
-        analysisStatusLabel.setTextFill(Color.web("#d97706"));
-        return;
-    }
+    if (modeComboBox.getValue().equals("CUDA Processing")) {
+    analysisStatusLabel.setText(
+            "CUDA Processing is not connected yet."
+    );
+    analysisStatusLabel.setTextFill(Color.web("#d97706"));
+    return;
+}
     startAnalysisButton.setDisable(true);
     analysisProgressBar.setProgress(0);
     analysisStatusLabel.setText("Reading and analyzing log file...");
