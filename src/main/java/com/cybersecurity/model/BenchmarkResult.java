@@ -190,6 +190,10 @@ public class BenchmarkResult {
             cudaEndToEndTimeMs >= 0 &&
             cudaAvailable;
 }
+public boolean isValidProcessingMode() {
+    return processingMode != null &&
+            !processingMode.trim().isEmpty();
+}
 
 
     public String getProcessingSummary() {
