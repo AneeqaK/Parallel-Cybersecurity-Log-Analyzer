@@ -122,6 +122,12 @@ threadComboBox.setStyle(
 );
         analysisStatusLabel.setFont(Font.font("Arial", 14));
         analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+        modeComboBox.setOnAction(event -> {
+                analysisStatusLabel.setText(
+                        "Selected Processing Mode: " + modeComboBox.getValue()
+                );
+                analysisStatusLabel.setTextFill(Color.web("#2563eb"));
+});
         Label progressLabel = new Label("Analysis Progress");
         progressLabel.setMaxWidth(Double.MAX_VALUE);
         progressLabel.setAlignment(Pos.CENTER);
