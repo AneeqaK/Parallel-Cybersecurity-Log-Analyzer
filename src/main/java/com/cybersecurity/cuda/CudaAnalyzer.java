@@ -102,6 +102,12 @@ public String getTestSummary() {
 
     return "CUDA Test Completed";
 }
+public String getAnalyzerSummary() {
+    return "Analyzer: " + analyzerName +
+            "\nVersion: " + analyzerVersion +
+            "\nDevice: " + deviceName +
+            "\nCUDA Status: " + getCudaStatus();
+}
 public String getBenchmarkSummary() {
 
     return "CUDA Benchmark Ready";
