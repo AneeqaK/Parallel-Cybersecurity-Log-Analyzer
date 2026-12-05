@@ -65,6 +65,14 @@ public String getEfficiencyStatus(double efficiency) {
 
         return (run1 + run2 + run3) / 3;
     }
+    public String getExecutionSummary(
+        double serialTime,
+        double parallelTime) {
+
+    return "Serial Time: " + serialTime +
+            " ms, Parallel Time: " +
+            parallelTime + " ms";
+}
     public void startBenchmark() {
 
     System.out.println("Benchmark Started");
