@@ -14,3 +14,5 @@ PerformanceMonitor.java tested successfully.
 CudaAnalyzer.java tested successfully.
 Test 4:
 Benchmark start method tested successfully.
+Test 5:
+Benchmark stop method tested successfully.
