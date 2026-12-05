@@ -42,3 +42,6 @@ Testing Status
 All Module 4 methods tested successfully.
 Performance Notes
 Performance calculations verified using sample values.
+
+CUDA Testing
+CUDA analyzer methods tested successfully.
