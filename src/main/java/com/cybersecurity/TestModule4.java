@@ -36,6 +36,14 @@ public class TestModule4 {
         double speedup = pm.calculateSpeedup(1000, 500);
         System.out.println("Speedup Result: " + speedup);
     }
+    public static void runSpeedupTest(PerformanceMonitor pm) {
+    System.out.println("Running Speedup Test...");
+
+    double speedup = pm.calculateSpeedup(1000, 500);
+
+    System.out.println("Speedup Result: " + speedup);
+    System.out.println("Speedup Test Completed Successfully.");
+}
 
     public static void runThroughputTest(PerformanceMonitor pm) {
         System.out.println("Running Throughput Test...");
