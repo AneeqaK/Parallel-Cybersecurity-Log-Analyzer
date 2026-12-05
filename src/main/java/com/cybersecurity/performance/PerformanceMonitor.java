@@ -176,6 +176,12 @@ public String getTimingComparison(
     public boolean isDatasetReady(int records) {
         return records > 0;
     }
+    public boolean validateBenchmarkInput(
+        int records,
+        int threads) {
+
+    return records > 0 && threads > 0;
+}
 
     public String getExportStatus() {
         return "CSV Export Ready";
