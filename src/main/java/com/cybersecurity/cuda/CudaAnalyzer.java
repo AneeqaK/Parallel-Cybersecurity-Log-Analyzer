@@ -83,6 +83,9 @@ public boolean hasCudaDevice() {
 
     return false;
 }
+public boolean isHardwareAvailable() {
+    return hasCudaDevice() && isAvailable();
+}
 public boolean hasCudaDriver() {
 
     return false;
