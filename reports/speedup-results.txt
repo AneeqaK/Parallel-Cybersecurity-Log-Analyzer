@@ -15,3 +15,5 @@ Parallel Time = 500 ms
 
 Output:
 Speedup = 2.0
+Observation:
+Parallel execution performed faster than serial execution.
