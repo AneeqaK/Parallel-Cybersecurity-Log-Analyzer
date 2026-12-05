@@ -22,3 +22,6 @@ Driver Status:
 Driver Status Unknown
 CUDA Version:
 CUDA Version Unknown
+CUDA Testing Report
+
+CUDA Status Tested
