@@ -16,3 +16,5 @@ Test 4:
 Benchmark start method tested successfully.
 Test 5:
 Benchmark stop method tested successfully.
+Test 6:
+Average time calculation tested successfully.
