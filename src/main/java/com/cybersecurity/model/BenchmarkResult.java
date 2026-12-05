@@ -157,6 +157,14 @@ public void setThreadCount(int threadCount) {
     if (cpuParallelTimeMs <= 0) {
         return 0;
     }
+    public double calculateThroughput() {
+    if (serialTimeMs <= 0) {
+        return 0;
+    }
+
+    throughput = recordCount / (serialTimeMs / 1000.0);
+    return throughput;
+}
 
     speedup = serialTimeMs / cpuParallelTimeMs;
     return speedup;
