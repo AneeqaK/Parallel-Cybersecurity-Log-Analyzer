@@ -1,0 +1,8 @@
+Speedup Test
+
+Input:
+Serial = 1000
+Parallel = 500
+
+Output:
+2.0
