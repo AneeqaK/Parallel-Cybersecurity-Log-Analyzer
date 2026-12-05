@@ -131,4 +131,7 @@ public String getHardwareAvailabilityMessage() {
             ? "Hardware Available"
             : "Hardware Not Available";
 }
+public String getDriverInformation() {
+    return "Driver Information: " + getDriverStatus();
+}
 }
