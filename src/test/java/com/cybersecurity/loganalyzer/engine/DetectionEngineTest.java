@@ -311,4 +311,73 @@ void shouldRejectNullLogEntry() {
     );
 }
 
+    @Test
+    void shouldAnalyzeEmptyLogList() {
+        AnalysisResult result = engine.analyze(List.of());
+
+        assertEquals(0, result.getTotalEntries());
+        assertEquals(0, result.getFailedLogins());
+        assertEquals(0, result.getSuccessfulLogins());
+        assertTrue(result.getAlerts().isEmpty());
+    }
+
+    @Test
+    void shouldCountSuccessfulAndFailedLogins() {
+        List<LogEntry> entries = List.of(
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:00:00Z"),
+                        "192.168.1.10", "admin",
+                        LogEntry.FAILED, null
+                ),
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:01:00Z"),
+                        "192.168.1.11", "user1",
+                        LogEntry.SUCCESS, null
+                )
+        );
+
+        AnalysisResult result = engine.analyze(entries);
+
+        assertEquals(2, result.getTotalEntries());
+        assertEquals(1, result.getFailedLogins());
+        assertEquals(1, result.getSuccessfulLogins());
+    }
+
+    @Test
+    void shouldNotGenerateAlertForSingleSuccessfulLogin() {
+        List<LogEntry> entries = List.of(
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:00:00Z"),
+                        "192.168.1.10", "admin",
+                        LogEntry.SUCCESS, null
+                )
+        );
+
+        AnalysisResult result = engine.analyze(entries);
+
+        assertTrue(result.getAlerts().isEmpty());
+    }
+
+    @Test
+    void shouldNotGenerateAlertForSingleFailedLogin() {
+        List<LogEntry> entries = List.of(
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:00:00Z"),
+                        "192.168.1.10", "admin",
+                        LogEntry.FAILED, null
+                )
+        );
+
+        AnalysisResult result = engine.analyze(entries);
+
+        assertTrue(result.getAlerts().isEmpty());
+    }
+
+    @Test
+    void shouldRejectNullDetectionConfig() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionEngine(null));
+    }
+
+
 }
