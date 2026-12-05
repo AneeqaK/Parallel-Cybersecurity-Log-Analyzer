@@ -21,6 +21,9 @@ public void startCudaBenchmark() {
     System.out.println(
             "CUDA Benchmark Started");
 }
+public String getBenchmarkStartStatus() {
+    return "CUDA Benchmark Initialization Completed";
+}
 public void stopCudaBenchmark() {
 
     System.out.println(
