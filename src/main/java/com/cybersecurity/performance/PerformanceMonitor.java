@@ -113,4 +113,8 @@ public boolean canExport() {
 
     return true;
 }
+public String getBenchmarkType() {
+
+    return "Performance Analysis";
+}
 }
