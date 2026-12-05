@@ -56,4 +56,9 @@ public class TestModule4 {
         double throughput = pm.calculateThroughput(10000, 2000);
         System.out.println("Throughput Result: " + throughput);
     }
+        public static void runEfficiencyTest(PerformanceMonitor pm) {
+        System.out.println("Running Efficiency Test...");
+        double efficiency = pm.calculateEfficiency(2.0, 4);
+        System.out.println("Efficiency Result: " + efficiency);
+    }
 }
