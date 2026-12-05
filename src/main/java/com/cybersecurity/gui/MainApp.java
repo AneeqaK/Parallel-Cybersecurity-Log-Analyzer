@@ -246,6 +246,10 @@ analysisStatusLabel.setTextFill(Color.web("#dc2626"));
         selectedLogFile = null;
         startAnalysisButton.setDisable(true);
         selectedFileLabel.setText("No file selected");
+        analysisStatusLabel.setText(
+                "Status: File selection cancelled. You can try again."
+        );
+        analysisStatusLabel.setTextFill(Color.web("#64748b"));
 }
 });
         browseButton.setPrefWidth(180);
