@@ -280,5 +280,13 @@ void shouldNotDetectSuccessAfterFailuresBelowThreshold() {
                     alert.getRuleId().equals("SUCCESS_AFTER_FAILURES")
             ));
 }
+@Test
+void shouldRejectNullEntriesList() {
+
+    assertThrows(
+            IllegalArgumentException.class,
+            () -> engine.analyze(null)
+    );
+}
 
 }
