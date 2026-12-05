@@ -169,6 +169,10 @@ public String getProcessingSummary() {
 
     return processingMode;
 }
+public boolean hasValidDataset() {
+
+    return datasetSize > 0;
+}
 
 
     @Override
