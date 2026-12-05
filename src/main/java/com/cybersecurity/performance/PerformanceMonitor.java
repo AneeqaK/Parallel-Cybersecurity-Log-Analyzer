@@ -175,7 +175,9 @@ public String getTimingComparison(
     public String getBenchmarkMessage() {
         return "Benchmark Ready";
     }
-
+      public String getCompletionMessage() {
+    return "Performance analysis completed successfully";
+}
     public boolean isDatasetReady(int records) {
         return records > 0;
     }
