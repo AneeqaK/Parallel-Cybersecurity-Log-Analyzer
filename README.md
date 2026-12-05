@@ -7,6 +7,14 @@ security logs and identify suspicious activities.
 
 It uses serial and parallel processing techniques
 to improve log analysis performance.
+
+## Project Objectives
+
+- Analyze cybersecurity log records.
+- Identify suspicious activities.
+- Compare serial and parallel processing.
+- Measure execution time.
+- Evaluate processing performance.
 Features Implemented
 BenchmarkResult model
 PerformanceMonitor
