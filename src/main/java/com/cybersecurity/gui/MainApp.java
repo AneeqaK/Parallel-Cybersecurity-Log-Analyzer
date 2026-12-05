@@ -427,6 +427,20 @@ exportButton.setOnAction(event -> {
         analysisStatusLabel.setTextFill(Color.web("#d97706"));
         return;
     }
+    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+alert.setTitle("Confirm CSV Export");
+alert.setHeaderText("Export Analysis Results");
+alert.setContentText(
+        "Do you want to export the current analysis results to a CSV file?"
+);
+alert.getButtonTypes().setAll(
+        ButtonType.YES,
+        ButtonType.NO
+);
+java.util.Optional<ButtonType> response = alert.showAndWait();
+if (response.isEmpty() || response.get() != ButtonType.YES) {
+        return;
+}
     FileChooser fileChooser = new FileChooser();
     fileChooser.setTitle("Save Analysis Results");
     fileChooser.setInitialFileName("analysis-results.csv");
