@@ -5,6 +5,7 @@ import com.cybersecurity.performance.PerformanceMonitor;
 public class TestModule4 {
 
     public static void main(String[] args) {
+        System.out.println("=== Performance Testing Module ===");
 
         PerformanceMonitor pm =
                 new PerformanceMonitor();
