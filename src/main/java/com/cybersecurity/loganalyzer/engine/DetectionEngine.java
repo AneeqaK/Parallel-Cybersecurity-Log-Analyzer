@@ -66,6 +66,18 @@ public AnalysisResult analyze(List<LogEntry> entries) {
     detectMultipleUsernames(entries, alerts);
     detectRapidAttempts(entries, alerts);
     detectSuccessAfterFailures(entries, alerts);
+    // Collect unique suspicious IP addresses from generated alerts
+for (Alert alert : alerts) {
+
+    String sourceIp = alert.getSourceIp();
+
+    if (sourceIp != null
+            && !sourceIp.isBlank()
+            && !suspiciousIps.contains(sourceIp)) {
+
+        suspiciousIps.add(sourceIp);
+    }
+}
     
 
 
