@@ -473,6 +473,13 @@ if (response.isEmpty() || response.get() != ButtonType.YES) {
                     "Results exported successfully."
             );
             analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+            Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
+            successAlert.setTitle("Export Successful");
+            successAlert.setHeaderText("CSV File Exported");
+            successAlert.setContentText(
+                "Your analysis results have been exported successfully."
+        );
+successAlert.showAndWait();
         } catch (IOException ex) {
             analysisStatusLabel.setText(
                     "Export failed: " + ex.getMessage()
