@@ -121,4 +121,18 @@ void shouldRejectBlankStatus() {
             )
     );
 }
+@Test
+void shouldAllowNullRawLine() {
+
+    LogEntry entry = new LogEntry(
+            Instant.parse("2026-12-05T10:00:00Z"),
+            "192.168.1.10",
+            "admin",
+            LogEntry.FAILED,
+            null
+    );
+
+    assertNotNull(entry);
+    assertTrue(entry.isFailed());
+}
 }
