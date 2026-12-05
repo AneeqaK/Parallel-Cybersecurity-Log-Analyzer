@@ -26,7 +26,7 @@ System.out.println("Running Efficiency Test...");
                 pm.calculateEfficiency(
                         2.0,
                         4));
-
+System.out.println("Running Average Time Test...");
         System.out.println(
                 "Average Time = " +
                 pm.calculateAverageTime(
