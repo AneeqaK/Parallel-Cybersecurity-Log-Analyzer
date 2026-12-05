@@ -82,4 +82,44 @@ class DetectionConfigTest {
                 ));
     }
 
+    @Test
+    void shouldRejectZeroMultipleUsernameThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 0, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectZeroMultipleUsernameWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 0, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectZeroRapidAttemptThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 15, 0, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectZeroRapidAttemptWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 15, 8, 0, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectZeroSuccessAfterFailureThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 15, 8, 1, 0, 10
+                ));
+    }
+
 }
