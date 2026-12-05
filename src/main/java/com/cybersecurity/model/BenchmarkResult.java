@@ -177,6 +177,14 @@ public boolean hasValidThreadCount() {
 
     return threadCount > 0;
 }
+public boolean hasBenchmarkData() {
+
+    return speedup > 0;
+}
+public String getBenchmarkStatusMessage() {
+
+    return benchmarkStatus;
+}
 
 
     @Override
