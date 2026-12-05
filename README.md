@@ -1,74 +1,123 @@
-Module 4 - Performance Measurement and Benchmarking
-Owner: Zahra
+# Parallel Cybersecurity Log Analyzer
+
+A Java-based multithreaded cybersecurity log analyzer that processes login event records, identifies suspicious activities, and compares serial and parallel execution performance.
+
 ## Project Overview
 
-The Cybersecurity Log Analyzer is designed to analyze
-security logs and identify suspicious activities.
+The Parallel Cybersecurity Log Analyzer is developed using Java and Maven. It is organized into multiple modules covering log processing, cybersecurity detection, serial processing, parallel processing, performance measurement, CUDA simulation, and a JavaFX dashboard.
 
-It uses serial and parallel processing techniques
-to improve log analysis performance.
+The project demonstrates how multithreading and parallel computing can support cybersecurity log analysis.
 
-## Project Objectives
-
-- Analyze cybersecurity log records.
-- Identify suspicious activities.
-- Compare serial and parallel processing.
-- Measure execution time.
-- Evaluate processing performance.
 ## Technologies Used
 
 - Java
-- CUDA C++
-- NVIDIA CUDA Toolkit
-- Visual Studio Code
+- Apache Maven
+- Java Multithreading
+- ExecutorService
+- Callable and Future
+- JUnit 5
+- CUDA simulation
+- CUDA C++ and NVIDIA CUDA Toolkit (Module 4 development)
 - Git and GitHub
-Features Implemented
-BenchmarkResult model
-PerformanceMonitor
-CUDA Analyzer
-Speedup calculation
-Throughput calculation
-Efficiency calculation
-Average execution time calculation
-Benchmark start and stop controls
-CUDA benchmark methods
-CSV export support
-Speedup Formula
-Speedup = Serial Time / Parallel Time
+- Visual Studio Code
 
-Throughput Formula
-Throughput = Processed Records / Execution Time
+## Module 01: Log Processing and Data Preparation
 
-Efficiency Formula
-Efficiency = Speedup / Thread Count
+### Overview
 
-CUDA Status
-CUDA support implemented through CudaAnalyzer class.
+Module 01 focuses on reading, processing, validating, and preparing cybersecurity log files for further analysis.
 
-Benchmark Methodology
-Serial execution time measured
-Parallel execution time measured
-Average execution time calculated
-CUDA benchmark status reported
-Benchmark results stored using BenchmarkResult.
+### Implemented Features
 
-Benchmark Methodology
-Serial execution time measured
-Parallel execution time measured
-Average execution time calculated
-CUDA benchmark status reported
-Benchmark results stored using BenchmarkResult
+- Read log files using Java.
+- Support CSV and TXT file formats.
+- Validate CSV headers and required fields.
+- Parse timestamps, source IP addresses, usernames, and login statuses.
+- Validate IPv4 addresses and timestamps.
+- Normalize login statuses into uppercase.
+- Identify missing or invalid fields.
+- Handle missing files, empty files, unsupported formats, and header-only files.
+- Separate valid records, rejected rows, and parsing errors.
+- Detect duplicate log records.
 
-Testing Status
-All Module 4 methods tested successfully.
-Performance Notes
-Performance calculations verified using sample values.
+### Input File Format
 
-CUDA Testing
-CUDA analyzer methods tested successfully.
+| Field | Description |
+|---|---|
+| timestamp | Date and time of login |
+| sourceIp | Source IPv4 address |
+| username | Account username |
+| status | SUCCESS or FAILED |
 
-Testing Environment
-Windows Java VS Code GitHub
+### Sample Datasets
 
-Performance Notes
-Performance calculations verified using sample values.
+The `test-data` directory contains synthetic datasets:
+
+- `small-logs.csv` — 10 records
+- `medium-logs.csv` — 100 records
+- `large-logs.csv` — 1000 records
+
+### Main Java Classes
+
+- `LogEntry.java` — Represents an individual log record.
+- `LogReadResult.java` — Stores valid records, rejected rows, and errors.
+- `LogReader.java` — Reads, parses, and validates log files.
+
+## Module 02: Cybersecurity Detection Engine
+
+### Overview
+
+Module 02 focuses on analyzing login events and generating security alerts based on configurable detection rules.
+
+### Detection Rules
+
+1. **Repeated Account Failures:** Detects repeated failed login attempts against the same account within a configured time window.
+2. **Repeated IP Failures:** Identifies source IP addresses generating multiple failed login attempts.
+3. **Multiple Usernames:** Detects an IP address attempting to access multiple usernames.
+4. **Rapid Login Attempts:** Identifies unusually frequent login attempts within a configured time window.
+5. **Success After Repeated Failures:** Detects a successful login after repeated failed attempts for the same account and source IP.
+
+### Configuration
+
+Detection thresholds and time windows are managed through `DetectionConfig.java`.
+
+| Detection Rule | Threshold | Time Window |
+|---|---:|---:|
+| Account Failures | 5 | 10 minutes |
+| IP Failures | 10 | 10 minutes |
+| Multiple Usernames | 5 | 15 minutes |
+| Rapid Attempts | 8 | 1 minute |
+| Success After Failures | 3 | 10 minutes |
+
+These values can be customized through the configuration class.
+
+### Security Alert Management
+
+The `Alert.java` class represents security alerts generated by the Detection Engine.
+
+Each alert contains:
+
+- Rule ID
+- Severity level
+- Source IP address
+- Username
+- Alert description
+- Number of detected events
+
+The system supports LOW, MEDIUM, and HIGH severity levels.
+
+### Analysis Results
+
+The `AnalysisResult.java` class stores the results of log analysis, including processed entries, login counts, generated alerts, suspicious IP addresses, and processing time.
+
+## Serial Processing
+
+Serial processing analyzes logs one by one using a single execution path.
+
+## Parallel Processing
+
+Parallel processing uses multiple threads to distribute workload and compare execution performance.
+
+## Chunk Division
+
+The
