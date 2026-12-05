@@ -17,5 +17,16 @@ public class TestModule4 {
                        pm.calculateThroughput(
                         10000,
                           2000));
+                          System.out.println(
+        "Efficiency = " +
+        pm.calculateEfficiency(
+                2.0,
+                4));
+                System.out.println(
+        "Average Time = " +
+        pm.calculateAverageTime(
+                100,
+                200,
+                300));
     }
 }
