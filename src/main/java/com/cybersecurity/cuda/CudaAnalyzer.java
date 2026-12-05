@@ -66,4 +66,8 @@ public boolean hasCudaVersion() {
 
     return true;
 }
+public String getTestSummary() {
+
+    return "CUDA Test Completed";
+}
 }
