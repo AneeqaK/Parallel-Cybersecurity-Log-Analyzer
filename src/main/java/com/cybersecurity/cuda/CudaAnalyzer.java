@@ -54,4 +54,8 @@ public String getDriverStatus() {
 
     return "Driver Status Unknown";
 }
+public boolean hasCudaDevice() {
+
+    return false;
+}
 }
