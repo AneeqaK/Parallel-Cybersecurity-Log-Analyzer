@@ -28,5 +28,6 @@ public class TestModule4 {
                 100,
                 200,
                 300));
+                pm.startBenchmark();
     }
 }
