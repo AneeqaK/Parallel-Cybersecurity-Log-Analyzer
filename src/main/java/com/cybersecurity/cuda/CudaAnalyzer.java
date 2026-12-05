@@ -115,4 +115,7 @@ public String getBenchmarkSummary() {
 public String getAnalyzerName() {
     return analyzerName;
 }
+public String getAnalyzerVersion() {
+    return analyzerVersion;
+}
 }
