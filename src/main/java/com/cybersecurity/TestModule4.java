@@ -37,6 +37,7 @@ System.out.println("Running Average Time Test...");
         pm.startBenchmark();
         System.out.println("----------------------------");
         System.out.println("All performance tests completed.");
+        System.out.println("=== End of Testing Module ===");
 
         pm.stopBenchmark();
     }
