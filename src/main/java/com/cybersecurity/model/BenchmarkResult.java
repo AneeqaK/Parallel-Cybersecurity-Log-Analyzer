@@ -151,7 +151,12 @@ public void setThreadCount(int threadCount) {
 
     public String getReportTitle() {
         return "Cybersecurity Log Analyzer Benchmark Report";
+
     }
+    public String getBenchmarkOwner() {
+
+    return "Zahra";
+}
 
     @Override
     public String toString() {
