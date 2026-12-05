@@ -29,5 +29,6 @@ public class TestModule4 {
                 200,
                 300));
                 pm.startBenchmark();
+                pm.stopBenchmark();
     }
 }
