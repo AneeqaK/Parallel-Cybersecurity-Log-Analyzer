@@ -110,6 +110,18 @@ public BenchmarkResult compare() {
 
     return result;
 }
+public String comparePerformance(
+        double serialTime,
+        double parallelTime) {
+
+    if (serialTime <= 0 || parallelTime <= 0) {
+        return "Invalid Timing Data";
+    }
+
+    return parallelTime < serialTime
+            ? "Parallel Processing is Faster"
+            : "Serial Processing is Faster";
+}
 public void exportCSV() {
 
     System.out.println(
