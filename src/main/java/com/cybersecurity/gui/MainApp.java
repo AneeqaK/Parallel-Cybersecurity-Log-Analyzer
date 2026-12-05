@@ -50,11 +50,27 @@ public class MainApp extends Application{
         private Label totalLogsValue;
         private Label failedLoginsValue;
         private Label suspiciousAttemptsValue;
+        private Label serialTimeValue;
+        private Label parallelTimeValue;
+        private Label cudaTimeValue;
+        private Label speedupValue;
+        private BarChart<String, Number> performanceChart;
+        private long serialProcessingTime;
+        private long parallelProcessingTime;
         private VBox createSummaryCard(String title, String value) {
         Label titleLabel = new Label(title);
         titleLabel.setFont(Font.font("Arial", 14));
         titleLabel.setTextFill(Color.web("#64748b"));
         Label valueLabel = new Label(value);
+        if (title.equals("Serial Execution Time")) {
+                serialTimeValue = valueLabel;
+        } else if (title.equals("CPU Parallel Execution Time")) {
+                parallelTimeValue = valueLabel;
+        } else if (title.equals("CUDA Execution Time")) {
+                cudaTimeValue = valueLabel;
+        } else if (title.equals("Parallel Speedup")) {
+                speedupValue = valueLabel;
+        }
         if (title.equals("Total Log Entries")) {
                 totalLogsValue = valueLabel;
         } else if (title.equals("Failed Login Attempts")) {
@@ -237,24 +253,32 @@ startAnalysisButton.setOnAction(event -> {
         Set<LogEntry> suspiciousRecords;
         long processingTime;
         if (modeComboBox.getValue().equals("CPU Parallel Processing")) {
-                CpuParallelAnalyzer parallelAnalyzer =
-                new CpuParallelAnalyzer();
+                CpuParallelAnalyzer parallelAnalyzer = new CpuParallelAnalyzer();
                 AnalysisResult parallelResult =
-                parallelAnalyzer.analyze(
-                        records,
-                        threadComboBox.getValue()
+                parallelAnalyzer.analyze(records, threadComboBox.getValue());
+                suspiciousRecords = parallelResult.getSuspiciousRecords();
+                processingTime = parallelResult.getProcessingTime();
+                parallelProcessingTime = processingTime;
+                parallelTimeValue.setText(
+                        String.format("%.3f ms", processingTime / 1_000_000.0)
                 );
-                suspiciousRecords =
-                parallelResult.getSuspiciousRecords();
-                processingTime =
-                parallelResult.getProcessingTime();
         } else {
                 long startTime = System.nanoTime();
                 DetectionEngine engine = new DetectionEngine();
-                suspiciousRecords =
-                engine.detectSuspiciousAttempts(records);
-                processingTime =
-                System.nanoTime() - startTime;
+                suspiciousRecords = engine.detectSuspiciousAttempts(records);
+                processingTime = System.nanoTime() - startTime;
+                serialProcessingTime = processingTime;
+                serialTimeValue.setText(
+                        String.format("%.3f ms", processingTime / 1_000_000.0)
+                );
+        }
+        // Calculate speedup after both modes have been measured
+        if (serialProcessingTime > 0 && parallelProcessingTime > 0) {
+                double speedup =
+                (double) serialProcessingTime / parallelProcessingTime;
+                speedupValue.setText(
+                        String.format("%.2fx", speedup)
+                );
         }
         // Count failed login attempts
         long failedCount = records.stream()
@@ -705,8 +729,7 @@ CategoryAxis xAxis = new CategoryAxis();
 xAxis.setLabel("Processing Mode");
 NumberAxis yAxis = new NumberAxis();
 yAxis.setLabel("Execution Time (ms)");
-BarChart<String, Number> performanceChart =
-        new BarChart<>(xAxis, yAxis);
+performanceChart = new BarChart<>(xAxis, yAxis);
 performanceChart.setTitle("Execution Time Comparison");
 performanceChart.setLegendVisible(false);
 performanceChart.setPrefHeight(300);
