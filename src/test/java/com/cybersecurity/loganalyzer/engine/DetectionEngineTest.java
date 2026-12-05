@@ -288,5 +288,27 @@ void shouldRejectNullEntriesList() {
             () -> engine.analyze(null)
     );
 }
+@Test
+void shouldRejectNullLogEntry() {
+
+    List<LogEntry> entries = new java.util.ArrayList<>();
+
+    entries.add(
+            new LogEntry(
+                    Instant.parse("2026-12-04T10:00:00Z"),
+                    "192.168.1.100",
+                    "admin",
+                    LogEntry.FAILED,
+                    null
+            )
+    );
+
+    entries.add(null);
+
+    assertThrows(
+            IllegalArgumentException.class,
+            () -> engine.analyze(entries)
+    );
+}
 
 }
