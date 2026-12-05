@@ -1,4 +1,5 @@
-﻿# Maven build output
+
+# Maven build output
 target/
 
 # Java compiled files
@@ -11,3 +12,6 @@ target/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Java compiled output
+out/
