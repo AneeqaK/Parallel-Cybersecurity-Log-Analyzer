@@ -90,7 +90,13 @@ public class PerformanceMonitor {
                 " ms, Parallel Time: " +
                 parallelTime + " ms";
     }
+public String getTimingComparison(
+        double serialTime,
+        double parallelTime) {
 
+    return "Serial: " + serialTime +
+            " ms | Parallel: " + parallelTime + " ms";
+}
     public void startBenchmark() {
         System.out.println("Benchmark Started");
     }
