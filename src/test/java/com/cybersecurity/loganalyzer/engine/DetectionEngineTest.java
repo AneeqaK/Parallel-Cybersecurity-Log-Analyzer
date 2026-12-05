@@ -209,5 +209,25 @@ void shouldDetectRapidLoginAttempts() {
                     alert.getRuleId().equals("RAPID_ATTEMPTS")
             ));
 }
+@Test
+void shouldNotDetectRapidLoginAttemptsBelowThreshold() {
+
+    List<LogEntry> entries = List.of(
+            new LogEntry(Instant.parse("2026-12-04T10:00:00Z"), "192.168.1.70", "user1", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:05Z"), "192.168.1.70", "user2", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:10Z"), "192.168.1.70", "user3", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:15Z"), "192.168.1.70", "user4", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:20Z"), "192.168.1.70", "user5", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:25Z"), "192.168.1.70", "user6", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:30Z"), "192.168.1.70", "user7", LogEntry.FAILED, null)
+    );
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertFalse(result.getAlerts().stream()
+            .anyMatch(alert ->
+                    alert.getRuleId().equals("RAPID_ATTEMPTS")
+            ));
+}
 
 }
