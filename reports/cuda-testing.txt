@@ -26,3 +26,4 @@ CUDA Testing Report
 
 CUDA Status Tested
 CUDA Version Tested
+CUDA Hardware Information Tested
