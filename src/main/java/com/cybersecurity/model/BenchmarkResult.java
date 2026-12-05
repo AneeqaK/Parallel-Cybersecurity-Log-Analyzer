@@ -203,6 +203,11 @@ public class BenchmarkResult {
     public boolean hasValidDataset() {
         return datasetSize > 0;
     }
+    public boolean isBenchmarkValid() {
+    return serialTimeMs > 0 &&
+            datasetSize > 0 &&
+            recordCount > 0 &&
+            threadCount > 0;
 
     public boolean hasValidThreadCount() {
         return threadCount > 0;
