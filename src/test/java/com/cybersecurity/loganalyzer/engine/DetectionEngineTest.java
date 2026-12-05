@@ -246,4 +246,39 @@ void shouldDetectSuccessAfterRepeatedFailures() {
                     alert.getRuleId().equals("SUCCESS_AFTER_FAILURES")
             ));
 }
+@Test
+void shouldNotDetectSuccessAfterFailuresBelowThreshold() {
+
+    List<LogEntry> entries = List.of(
+            new LogEntry(
+                    Instant.parse("2026-12-04T10:00:00Z"),
+                    "192.168.1.90",
+                    "admin",
+                    LogEntry.FAILED,
+                    null
+            ),
+            new LogEntry(
+                    Instant.parse("2026-12-04T10:01:00Z"),
+                    "192.168.1.90",
+                    "admin",
+                    LogEntry.FAILED,
+                    null
+            ),
+            new LogEntry(
+                    Instant.parse("2026-12-04T10:02:00Z"),
+                    "192.168.1.90",
+                    "admin",
+                    LogEntry.SUCCESS,
+                    null
+            )
+    );
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertFalse(result.getAlerts().stream()
+            .anyMatch(alert ->
+                    alert.getRuleId().equals("SUCCESS_AFTER_FAILURES")
+            ));
+}
+
 }
