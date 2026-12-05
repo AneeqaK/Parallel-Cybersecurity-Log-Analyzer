@@ -23,4 +23,18 @@ class LogEntryTest {
         assertEquals("admin", entry.getUsername());
         assertTrue(entry.isFailed());
     }
+    @Test
+void shouldRejectNullTimestamp() {
+
+    assertThrows(
+            IllegalArgumentException.class,
+            () -> new LogEntry(
+                    null,
+                    "192.168.1.10",
+                    "admin",
+                    LogEntry.FAILED,
+                    "Failed login attempt"
+            )
+    );
+}
 }
