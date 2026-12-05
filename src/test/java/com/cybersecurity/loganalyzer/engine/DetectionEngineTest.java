@@ -7,6 +7,7 @@ import com.cybersecurity.loganalyzer.model.LogEntry;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -467,5 +468,86 @@ void shouldRejectNullLogEntry() {
         assertEquals(1, result.getSuccessfulLogins());
     }
 
+    private List<LogEntry> createFailedLoginEntries(
+        int count, String username, String sourceIp) {
+
+    List<LogEntry> entries = new ArrayList<>();
+
+    Instant startTime = Instant.parse("2026-12-04T10:00:00Z");
+
+    for (int i = 0; i < count; i++) {
+
+        entries.add(new LogEntry(
+                startTime.plusSeconds(i * 60),
+                sourceIp,
+                username,
+                LogEntry.FAILED,
+                "Failed login attempt"
+        ));
+    }
+
+    return entries;
+}
+@Test
+void shouldIncludeSuspiciousIpWhenAlertIsGenerated() {
+
+    AnalysisResult result = engine.analyze(
+            createFailedLoginEntries(5, "admin", "192.168.1.10")
+    );
+
+    assertTrue(result.getSuspiciousIps().contains("192.168.1.10"));
+}
+
+@Test
+void shouldNotContainDuplicateSuspiciousIps() {
+
+    AnalysisResult result = engine.analyze(
+            createFailedLoginEntries(10, "admin", "192.168.1.10")
+    );
+
+    assertEquals(
+            result.getSuspiciousIps().size(),
+            new java.util.HashSet<>(result.getSuspiciousIps()).size()
+    );
+}
+
+@Test
+void shouldReturnEmptySuspiciousIpsWhenNoAlertIsGenerated() {
+
+    AnalysisResult result = engine.analyze(
+            createFailedLoginEntries(1, "admin", "192.168.1.10")
+    );
+
+    assertTrue(result.getSuspiciousIps().isEmpty());
+}
+
+@Test
+void shouldIncludeDifferentSuspiciousIps() {
+
+    List<LogEntry> entries = new ArrayList<>();
+
+    entries.addAll(createFailedLoginEntries(
+            5, "admin", "192.168.1.10"));
+
+    entries.addAll(createFailedLoginEntries(
+            5, "guest", "192.168.1.20"));
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertTrue(result.getSuspiciousIps().contains("192.168.1.10"));
+    assertTrue(result.getSuspiciousIps().contains("192.168.1.20"));
+}
+
+@Test
+void shouldReturnSuspiciousIpsAsUniqueValues() {
+
+    AnalysisResult result = engine.analyze(
+            createFailedLoginEntries(10, "admin", "192.168.1.10")
+    );
+
+    assertEquals(1, result.getSuspiciousIps().stream()
+            .distinct()
+            .count());
+}
 
 }
