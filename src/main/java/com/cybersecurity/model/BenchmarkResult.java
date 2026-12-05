@@ -100,11 +100,15 @@ public class BenchmarkResult {
     public String getHardwareDescription() {
         return hardwareDescription;
     }
-
     public void setHardwareDescription(String hardwareDescription) {
         this.hardwareDescription = hardwareDescription;
     }
+     // COMMIT 25 - Hardware Information Validation
 
+public boolean hasHardwareInformation() {
+    return hardwareDescription != null &&
+            !hardwareDescription.trim().isEmpty();
+}
     public String getBenchmarkStatus() {
         return benchmarkStatus;
     }
