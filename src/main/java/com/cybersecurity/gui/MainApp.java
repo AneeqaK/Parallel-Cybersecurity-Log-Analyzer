@@ -121,6 +121,12 @@ threadComboBox.setStyle(
         progressLabel.setAlignment(Pos.CENTER);
         
         ProgressBar analysisProgressBar = new ProgressBar(0);
+        analysisProgressBar.setMaxWidth(Double.MAX_VALUE);
+        analysisProgressBar.setPrefHeight(18);
+        analysisProgressBar.setStyle(
+                "-fx-accent: #2563eb;"
+                + "-fx-background-radius: 10;"
+        );
         analysisProgressBar.setPrefWidth(400);
         analysisProgressBar.setMaxWidth(400);
         Label progressPercentLabel = new Label("0%");
