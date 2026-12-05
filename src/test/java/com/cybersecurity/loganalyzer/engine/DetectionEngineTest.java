@@ -171,5 +171,22 @@ void shouldDetectMultipleUsernamesFromSameIp() {
                     alert.getRuleId().equals("MULTIPLE_USERNAMES")
             ));
 }
+@Test
+void shouldNotDetectMultipleUsernamesBelowThreshold() {
+
+    List<LogEntry> entries = List.of(
+            new LogEntry(Instant.parse("2026-12-04T10:00:00Z"), "192.168.1.50", "user1", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:01:00Z"), "192.168.1.50", "user2", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:02:00Z"), "192.168.1.50", "user3", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:03:00Z"), "192.168.1.50", "user4", LogEntry.FAILED, null)
+    );
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertFalse(result.getAlerts().stream()
+            .anyMatch(alert ->
+                    alert.getRuleId().equals("MULTIPLE_USERNAMES")
+            ));
+}
 
 }
