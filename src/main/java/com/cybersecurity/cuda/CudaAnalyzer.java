@@ -53,6 +53,11 @@ public boolean isBenchmarkSupported() {
 
     return true;
 }
+public String getBenchmarkSupportMessage() {
+    return isBenchmarkSupported()
+            ? "CUDA Benchmark Supported"
+            : "CUDA Benchmark Not Supported";
+}
 public String getDeviceStatus() {
 
     return "Device Not Detected";
