@@ -206,27 +206,40 @@ startAnalysisButton.setOnAction(event -> {
     }
 });
 resetButton.setOnAction(event -> {
-        String currentTime = LocalDateTime.now().format(
-        DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss")
-);
-        selectedLogFile = null;
-        startAnalysisButton.setDisable(true);
-        modeComboBox.setValue("Serial Processing");
-        threadComboBox.setValue(4);
-
-        totalLogsValue.setText("0");
-        failedLoginsValue.setText("0");
-        suspiciousAttemptsValue.setText("0");
-        analysisStatusLabel.setText(
-                "Status: Ready | Please select a log file to begin. | Last Updated: "
-                + currentTime
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Reset Dashboard");
+        alert.setHeaderText("Confirm Dashboard Reset");
+        alert.setContentText(
+                "Are you sure you want to reset the dashboard?"
         );
-        analysisStatusLabel.setTextFill(Color.web("#16a34a"));
-        analysisProgressBar.setProgress(0);
-        progressPercentLabel.setText("0%");
-        selectedFileLabel.setText("No file selected");
-        searchField.clear();
-        tableData.clear();
+        alert.getButtonTypes().setAll(
+                ButtonType.YES,
+                ButtonType.NO
+        );
+        alert.showAndWait().ifPresent(response -> {
+                if (response == ButtonType.YES) {
+                        String currentTime = LocalDateTime.now().format(
+                                DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss")
+                        );
+                        selectedLogFile = null;
+                        startAnalysisButton.setDisable(true);
+                        modeComboBox.setValue("Serial Processing");
+                        threadComboBox.setValue(4);
+                        totalLogsValue.setText("0");
+                        failedLoginsValue.setText("0");
+                        suspiciousAttemptsValue.setText("0");
+                        analysisStatusLabel.setText(
+                                "Status: Ready | Please select a log file to begin. | Last Updated: "
+                                + currentTime
+                        );
+                        analysisStatusLabel.setTextFill(Color.web("#16a34a"));
+                        analysisProgressBar.setProgress(0);
+                        progressPercentLabel.setText("0%");
+                        selectedFileLabel.setText("No file selected");
+                        searchField.clear();
+                        tableData.clear();
+                }
+        });
 });
         selectedFileLabel.setFont(Font.font("Arial", 13));
         selectedFileLabel.setTextFill(Color.web("#475569"));
