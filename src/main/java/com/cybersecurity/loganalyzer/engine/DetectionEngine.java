@@ -15,10 +15,14 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
 /**
- * 
- 
- * Implements cybersecurity detection rules
- * for identifying suspicious login activities.
+ * Analyzes login records and detects suspicious cybersecurity activities.
+ *
+ * Applies configurable detection rules to identify repeated account
+ * failures, repeated IP failures, multiple usernames from one IP,
+ * rapid login attempts, and successful logins following failures.
+ *
+ * Generates security alerts and identifies suspicious IP addresses
+ * based on the configured thresholds and time windows.
  */
 public class DetectionEngine {
     private final DetectionConfig config;
