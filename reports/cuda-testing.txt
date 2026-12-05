@@ -18,3 +18,5 @@ CUDA Device Report
 
 Device Status:
 Device Not Detected
+Driver Status:
+Driver Status Unknown
