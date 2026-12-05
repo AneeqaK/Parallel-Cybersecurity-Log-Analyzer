@@ -157,6 +157,10 @@ public void setThreadCount(int threadCount) {
 
     return "Zahra";
 }
+public String getBenchmarkType() {
+
+    return "Performance Measurement";
+}
 
     @Override
     public String toString() {
