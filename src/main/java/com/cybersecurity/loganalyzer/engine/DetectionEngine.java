@@ -154,8 +154,8 @@ private void detectRepeatedAccountFailures(
 
             if (count >= threshold && !alertGenerated) {
 
-                alerts.add(new Alert(
-                        "ACCOUNT_FAILURES",
+                addUniqueAlert(alerts, new Alert(
+        "ACCOUNT_FAILURES",
                         Alert.HIGH,
                         failures.get(start).getSourceIp(),
                         account.getKey(),
@@ -226,7 +226,7 @@ private void detectRepeatedIpFailures(
 
             if (count >= threshold && !alertGenerated) {
 
-                alerts.add(new Alert(
+                addUniqueAlert(alerts, new Alert(
                         "IP_FAILURES",
                         Alert.HIGH,
                         ip.getKey(),
@@ -291,7 +291,7 @@ private void detectMultipleUsernames(
 
             if (usernames.size() >= threshold && !alertGenerated) {
 
-                alerts.add(new Alert(
+                addUniqueAlert(alerts, new Alert(
                         "MULTIPLE_USERNAMES",
                         Alert.HIGH,
                         ip.getKey(),
@@ -350,7 +350,7 @@ for (int start = 0; start < attempts.size(); start++) {
 }
 if (count >= threshold && !alertGenerated) {
 
-    alerts.add(new Alert(
+    addUniqueAlert(alerts, new Alert(
             "RAPID_ATTEMPTS",
             Alert.HIGH,
             ip.getKey(),
@@ -430,7 +430,7 @@ private void detectSuccessAfterFailures(
                 if (failedCount >= threshold
                         && !alertedSources.contains(sourceIp)) {
 
-                    alerts.add(new Alert(
+                    addUniqueAlert(alerts, new Alert(
                             "SUCCESS_AFTER_FAILURES",
                             Alert.HIGH,
                             sourceIp,
@@ -444,6 +444,23 @@ private void detectSuccessAfterFailures(
             }
         }
     }
+}
+/**
+ * Adds an alert only if an equivalent alert does not already exist.
+ */
+private void addUniqueAlert(List<Alert> alerts, Alert newAlert) {
+
+    for (Alert existingAlert : alerts) {
+
+        if (existingAlert.getRuleId().equals(newAlert.getRuleId())
+                && existingAlert.getSourceIp().equals(newAlert.getSourceIp())
+                && existingAlert.getUsername().equals(newAlert.getUsername())) {
+
+            return;
+        }
+    }
+
+    alerts.add(newAlert);
 }
 
 }
