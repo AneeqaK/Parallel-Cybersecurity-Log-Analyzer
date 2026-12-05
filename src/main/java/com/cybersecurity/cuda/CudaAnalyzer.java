@@ -34,4 +34,8 @@ public boolean runCudaTest() {
 
     return false;
 }
+public String getTestStatus() {
+
+    return "CUDA Test Not Executed";
+}
 }
