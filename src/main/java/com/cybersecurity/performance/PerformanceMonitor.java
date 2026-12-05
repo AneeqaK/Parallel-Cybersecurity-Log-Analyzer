@@ -27,7 +27,9 @@ public boolean isParallelTimeValid(double parallelTime) {
         if (timeMs <= 0) {
             return 0;
         }
-
+public String getThroughputUnit() {
+    return "Records Per Second";
+}
         return records / (timeMs / 1000.0);
     }
 
