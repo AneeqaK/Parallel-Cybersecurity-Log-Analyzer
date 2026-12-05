@@ -123,14 +123,16 @@ threadComboBox.setStyle(
         analysisStatusLabel.setFont(Font.font("Arial", 14));
         analysisStatusLabel.setTextFill(Color.web("#16a34a"));
         modeComboBox.setOnAction(event -> {
-                analysisStatusLabel.setText(
-                        "Selected Processing Mode: " + modeComboBox.getValue()
-                );
-                analysisStatusLabel.setTextFill(Color.web("#2563eb"));
+        analysisStatusLabel.setText(
+                "Mode: " + modeComboBox.getValue()
+                + " | Threads: " + threadComboBox.getValue()
+        );
+        analysisStatusLabel.setTextFill(Color.web("#2563eb"));
 });
 threadComboBox.setOnAction(event -> {
         analysisStatusLabel.setText(
-                "Selected Thread Count: " + threadComboBox.getValue()
+                "Mode: " + modeComboBox.getValue()
+                + " | Threads: " + threadComboBox.getValue()
         );
         analysisStatusLabel.setTextFill(Color.web("#2563eb"));
 });
