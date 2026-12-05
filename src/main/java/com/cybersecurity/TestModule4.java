@@ -42,4 +42,7 @@ System.out.println("Running Average Time Test...");
 
         pm.stopBenchmark();
     }
+        public static void displayModuleTitle() {
+        System.out.println("Performance Testing Module");
+    }
 }
