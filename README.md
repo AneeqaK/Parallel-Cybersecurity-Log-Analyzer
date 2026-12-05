@@ -1,6 +1,12 @@
 Module 4 - Performance Measurement and Benchmarking
 Owner: Zahra
+## Project Overview
 
+The Cybersecurity Log Analyzer is designed to analyze
+security logs and identify suspicious activities.
+
+It uses serial and parallel processing techniques
+to improve log analysis performance.
 Features Implemented
 BenchmarkResult model
 PerformanceMonitor
