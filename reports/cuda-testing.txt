@@ -5,3 +5,12 @@ CudaAnalyzer compiled successfully.
 CUDA status method tested.
 
 CUDA benchmark methods tested.
+CUDA Testing Report
+
+CUDA Status Tested
+
+CUDA Version Tested
+
+CUDA Hardware Information Tested
+
+CUDA Benchmark Methods Tested
