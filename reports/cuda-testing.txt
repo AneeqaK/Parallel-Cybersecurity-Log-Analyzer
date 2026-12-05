@@ -25,3 +25,4 @@ CUDA Version Unknown
 CUDA Testing Report
 
 CUDA Status Tested
+CUDA Version Tested
