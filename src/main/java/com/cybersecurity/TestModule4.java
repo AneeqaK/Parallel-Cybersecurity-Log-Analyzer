@@ -23,12 +23,21 @@ public class TestModule4 {
                 2.0,
                 4));
                 System.out.println(
+        
+                System.out.println(
         "Average Time = " +
         pm.calculateAverageTime(
                 100,
                 200,
                 300));
                 pm.startBenchmark();
+                System.out.println(
+        "Average Time = " +
+        pm.calculateAverageTime(
+                100,
+                200,
+                300));
+pm.startBenchmark();
                 pm.stopBenchmark();
     }
 }
