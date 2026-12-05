@@ -29,4 +29,14 @@ Serial execution time measured
 Parallel execution time measured
 Average execution time calculated
 CUDA benchmark status reported
+Benchmark results stored using BenchmarkResult.
+
+Benchmark Methodology
+Serial execution time measured
+Parallel execution time measured
+Average execution time calculated
+CUDA benchmark status reported
 Benchmark results stored using BenchmarkResult
+
+Testing Status
+All Module 4 methods tested successfully.
