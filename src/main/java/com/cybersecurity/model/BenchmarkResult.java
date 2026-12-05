@@ -197,7 +197,10 @@ public boolean hasSpeedupData() {
 
     return speedup > 0;
 }
+public boolean hasRecordData() {
 
+    return recordCount > 0;
+}
 
     @Override
     public String toString() {
