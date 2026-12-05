@@ -164,7 +164,10 @@ public String getTimingComparison(
     public String getModuleVersion() {
         return "1.0";
     }
-
+     public String getModuleDescription() {
+    return "Performance monitoring for " +
+            "cybersecurity log analysis";
+}
     public boolean isBenchmarkReady() {
         return true;
     }
