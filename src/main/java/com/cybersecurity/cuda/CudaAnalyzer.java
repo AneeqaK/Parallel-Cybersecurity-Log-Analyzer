@@ -126,4 +126,9 @@ public String getCudaAvailabilityMessage() {
             ? "CUDA Available"
             : "CUDA Unavailable";
 }
+public String getHardwareAvailabilityMessage() {
+    return isHardwareAvailable()
+            ? "Hardware Available"
+            : "Hardware Not Available";
+}
 }
