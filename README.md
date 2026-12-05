@@ -48,3 +48,6 @@ CUDA analyzer methods tested successfully.
 
 Testing Environment
 Windows Java VS Code GitHub
+
+Performance Notes
+Performance calculations verified using sample values.
