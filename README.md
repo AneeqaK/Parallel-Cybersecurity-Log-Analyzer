@@ -243,6 +243,49 @@ https://github.com/AneeqaK/Parallel-Cybersecurity-Log-Analyzer
 
 **Development Branch:** `khadija-cybersecurity-detection`
 
+### Overview
+The Cybersecurity Detection Engine analyzes login records and identifies suspicious login activities using five detection rules.
+### Detection Rules
+1. ACCOUNT_FAILURES - Detects repeated failed login attempts for an account.
+2. IP_FAILURES - Detects repeated failed login attempts from one IP address.
+3. MULTIPLE_USERNAMES - Detects multiple usernames accessing from one IP.
+4. RAPID_ATTEMPTS - Detects unusually rapid login attempts.
+5. SUCCESS_AFTER_FAILURES - Detects successful login after repeated failed attempts.
+
+### Execution Demo
+
+The DetectionDemo class provides sample login records to demonstrate the detection engine.
+
+### How to Run
+
+Compile the project:
+
+```bash
+mvn clean compile
+```
+
+Execute the detection demo:
+
+```bash
+java -cp target/classes com.cybersecurity.loganalyzer.engine.DetectionDemo
+```
+
+### Sample Execution Results
+
+- Total login records: 11
+- Failed login attempts: 10
+- Successful login attempts: 1
+- Security alerts generated: 5
+- Suspicious IP detected: 192.168.1.10
+- Final execution status: SUCCESS
+
+### Technologies Used
+- Java 21
+- Maven
+- JUnit
+- Git and GitHub
+
+
 
 
 
