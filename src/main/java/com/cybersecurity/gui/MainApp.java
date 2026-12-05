@@ -240,11 +240,15 @@ startAnalysisButton.setOnAction(event -> {
         Task<Void> analysisTask = new Task<>() {
                 @Override
                 protected Void call() throws Exception {
+                        updateProgress(0, 100);
+                        updateMessage("Reading log file...");
                         LogReader reader = new LogReader();
                         LogReadResult result = reader.readFile(
                                 fileToAnalyze.toPath()
                         );
                         List<LogEntry> records = result.getValidRecords();
+                        updateProgress(30, 100);
+                        updateMessage("Log file loaded. Preparing analysis...");
                         if (records.isEmpty()) {
                                 throw new IllegalStateException(
                                         "No valid log records found in this file."
@@ -273,6 +277,8 @@ startAnalysisButton.setOnAction(event -> {
                                         processingTime = System.nanoTime() - startTime;
                                         serialProcessingTime = processingTime;
                                 }
+                                updateProgress(70, 100);
+                                updateMessage("Analysis completed. Preparing dashboard...");
                                 long failedCount = records.stream()
                                 .filter(entry ->
                                         entry.getStatus().equalsIgnoreCase("FAILED")
@@ -350,6 +356,7 @@ startAnalysisButton.setOnAction(event -> {
                                                                 )
                                                         );
                                                 }
+                                                analysisProgressBar.progressProperty().unbind();
                                                 analysisProgressBar.setProgress(1.0);
                                                 analysisStatusLabel.setText(
                                                         "Analysis completed! Valid Logs: "
@@ -373,6 +380,14 @@ startAnalysisButton.setOnAction(event -> {
                                 analysisStatusLabel.setTextFill(Color.web("#dc2626"));
                                 startAnalysisButton.setDisable(false);
                         });
+                        analysisProgressBar.progressProperty().bind(
+                                analysisTask.progressProperty()
+                        );
+                        analysisTask.messageProperty().addListener(
+                                (observable, oldMessage, newMessage) -> {
+                                        analysisStatusLabel.setText(newMessage);
+                                }
+                        );
                         Thread analysisThread = new Thread(analysisTask);
                         analysisThread.setDaemon(true);
                         analysisThread.start();
