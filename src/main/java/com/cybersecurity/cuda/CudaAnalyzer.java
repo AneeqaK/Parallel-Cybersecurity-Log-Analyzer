@@ -112,4 +112,7 @@ public String getBenchmarkSummary() {
 
     return "CUDA Benchmark Ready";
 }
+public String getAnalyzerName() {
+    return analyzerName;
+}
 }
