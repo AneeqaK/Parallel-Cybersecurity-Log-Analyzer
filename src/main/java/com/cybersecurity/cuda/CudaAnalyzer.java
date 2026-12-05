@@ -134,4 +134,7 @@ public String getHardwareAvailabilityMessage() {
 public String getDriverInformation() {
     return "Driver Information: " + getDriverStatus();
 }
+public String getCudaInitializationStatus() {
+    return "CUDA Initialization Pending";
+}
 }
