@@ -137,4 +137,22 @@ public String getDriverInformation() {
 public String getCudaInitializationStatus() {
     return "CUDA Initialization Pending";
 }
+public String getAnalyzerConfigurationStatus() {
+
+    if (analyzerName == null || analyzerName.isEmpty()) {
+        return "Analyzer Name Not Configured";
+    }
+
+    if (analyzerVersion == null || analyzerVersion.isEmpty()) {
+        return "Analyzer Version Not Configured";
+    }
+
+    if (deviceName == null || deviceName.isEmpty()) {
+        return "CUDA Device Not Configured";
+    }
+
+    return "Analyzer Configuration Completed";
+}
+
+
 }
