@@ -379,5 +379,93 @@ void shouldRejectNullLogEntry() {
                 () -> new DetectionEngine(null));
     }
 
+    @Test
+    void shouldReturnDetectionEngineName() {
+        DetectionEngine engine =
+                new DetectionEngine(DetectionConfig.defaultConfig());
+
+        AnalysisResult result = engine.analyze(List.of());
+
+        assertEquals("DETECTION_ENGINE", result.getEngineName());
+    }
+
+    @Test
+    void shouldReturnNonEmptyAnalysisStatus() {
+        DetectionEngine engine =
+                new DetectionEngine(DetectionConfig.defaultConfig());
+
+        AnalysisResult result = engine.analyze(List.of());
+
+        assertNotNull(result.getStatus());
+        assertFalse(result.getStatus().isBlank());
+    }
+
+    @Test
+    void shouldRecordNonNegativeProcessingTime() {
+        DetectionEngine engine =
+                new DetectionEngine(DetectionConfig.defaultConfig());
+
+        AnalysisResult result = engine.analyze(List.of());
+
+        assertTrue(result.getProcessingTimeNanos() >= 0);
+    }
+
+    @Test
+    void shouldPreserveTotalNumberOfLogEntries() {
+        DetectionEngine engine =
+                new DetectionEngine(DetectionConfig.defaultConfig());
+
+        List<LogEntry> entries = List.of(
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:00:00Z"),
+                        "192.168.1.10", "admin",
+                        LogEntry.FAILED, null
+                ),
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:01:00Z"),
+                        "192.168.1.11", "user1",
+                        LogEntry.SUCCESS, null
+                ),
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:02:00Z"),
+                        "192.168.1.12", "user2",
+                        LogEntry.FAILED, null
+                )
+        );
+
+        AnalysisResult result = engine.analyze(entries);
+
+        assertEquals(3, result.getTotalEntries());
+    }
+
+    @Test
+    void shouldCountOnlyFailedLoginEvents() {
+        DetectionEngine engine =
+                new DetectionEngine(DetectionConfig.defaultConfig());
+
+        List<LogEntry> entries = List.of(
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:00:00Z"),
+                        "192.168.1.10", "admin",
+                        LogEntry.FAILED, null
+                ),
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:01:00Z"),
+                        "192.168.1.11", "user1",
+                        LogEntry.SUCCESS, null
+                ),
+                new LogEntry(
+                        Instant.parse("2026-12-05T10:02:00Z"),
+                        "192.168.1.12", "user2",
+                        LogEntry.FAILED, null
+                )
+        );
+
+        AnalysisResult result = engine.analyze(entries);
+
+        assertEquals(2, result.getFailedLogins());
+        assertEquals(1, result.getSuccessfulLogins());
+    }
+
 
 }
