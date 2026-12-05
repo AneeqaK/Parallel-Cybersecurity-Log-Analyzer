@@ -165,6 +165,11 @@ public boolean hasCudaSupport() {
 
     return cudaAvailable;
 }
+public String getProcessingSummary() {
+
+    return processingMode;
+}
+
 
     @Override
     public String toString() {
