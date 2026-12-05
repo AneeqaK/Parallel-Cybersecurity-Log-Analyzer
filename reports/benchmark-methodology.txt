@@ -8,3 +8,4 @@ Benchmark Summary
 Speedup calculation available.
 Throughput calculation available.
 Efficiency calculation available.
+Average time calculation available.
