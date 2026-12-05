@@ -1,5 +1,12 @@
 package com.cybersecurity.parallel;
-
+import java.util.concurrent.Future;
+import com.cybersecurity.AnalysisResult;
+import com.cybersecurity.detection.DetectionEngine;
+import com.cybersecurity.loganalyzer.model.LogEntry;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -142,10 +149,68 @@ public class CpuParallelAnalyzer {
         System.out.println(
                 "Total Suspicious Logs = "
                         + totalSuspiciousLogs);
-
         executor.shutdown();
-
         System.out.println(
                 "=== Parallel Processing Completed ===");
+    }
+        public AnalysisResult analyze(
+            List<LogEntry> records,
+            int threadCount) throws Exception {
+        long startTime = System.nanoTime();
+        Map<String, List<LogEntry>> recordsByIp =
+                new HashMap<>();
+        // Group all records by IP address
+        for (LogEntry entry : records) {
+            recordsByIp
+                    .computeIfAbsent(
+                            entry.getSourceIp(),
+                            ip -> new ArrayList<>()
+                    )
+                    .add(entry);
+        }
+        ExecutorService parallelExecutor =
+                Executors.newFixedThreadPool(threadCount);
+        List<Future<Set<LogEntry>>> futures =
+                new ArrayList<>();
+        try {
+            List<List<LogEntry>> ipGroups =
+                    new ArrayList<>();
+            int groupCount = Math.min(
+                    threadCount,
+                    recordsByIp.size()
+            );
+            for (int i = 0; i < groupCount; i++) {
+                ipGroups.add(new ArrayList<>());
+            }
+            int index = 0;
+            for (List<LogEntry> ipRecords : recordsByIp.values()) {
+                ipGroups.get(index % groupCount)
+                        .addAll(ipRecords);
+                index++;
+            }
+            // Submit detection tasks to CPU threads
+            for (List<LogEntry> group : ipGroups) {
+                Callable<Set<LogEntry>> task = () -> {
+                    DetectionEngine engine =
+                            new DetectionEngine();
+                    return engine.detectSuspiciousAttempts(group);
+                };
+                futures.add(parallelExecutor.submit(task));
+            }
+            // Combine results from all threads
+            Set<LogEntry> suspiciousRecords =
+                    new HashSet<>();
+            for (Future<Set<LogEntry>> future : futures) {
+                suspiciousRecords.addAll(future.get());
+            }
+            long endTime = System.nanoTime();
+            return new AnalysisResult(
+                    records.size(),
+                    suspiciousRecords.size(),
+                    endTime - startTime
+            );
+        } finally {
+            parallelExecutor.shutdown();
+        }
     }
 }
