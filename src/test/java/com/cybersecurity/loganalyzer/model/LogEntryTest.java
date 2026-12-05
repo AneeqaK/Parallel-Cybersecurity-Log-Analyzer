@@ -79,4 +79,18 @@ void shouldRejectInvalidLoginStatus() {
             )
     );
 }
+@Test
+void shouldIdentifySuccessfulLogin() {
+
+    LogEntry entry = new LogEntry(
+            Instant.parse("2026-12-05T10:00:00Z"),
+            "192.168.1.20",
+            "user1",
+            LogEntry.SUCCESS,
+            "Successful login"
+    );
+
+    assertTrue(entry.isSuccessful());
+    assertFalse(entry.isFailed());
+}
 }
