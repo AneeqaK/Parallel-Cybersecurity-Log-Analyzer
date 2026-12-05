@@ -205,6 +205,10 @@ public boolean hasProcessingMode() {
 
     return processingMode != null;
 }
+public boolean hasStatus() {
+
+    return benchmarkStatus != null;
+}
 
     @Override
     public String toString() {
