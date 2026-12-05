@@ -14,6 +14,10 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableView;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.CategoryAxis;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
 import javafx.stage.FileChooser.ExtensionFilter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -474,10 +478,21 @@ VBox speedupPerformanceCard = createSummaryCard(
         "Not measured"
 );
 performanceCards.getChildren().add(speedupPerformanceCard);
+CategoryAxis xAxis = new CategoryAxis();
+xAxis.setLabel("Processing Mode");
+NumberAxis yAxis = new NumberAxis();
+yAxis.setLabel("Execution Time (ms)");
+BarChart<String, Number> performanceChart =
+        new BarChart<>(xAxis, yAxis);
+performanceChart.setTitle("Execution Time Comparison");
+performanceChart.setLegendVisible(false);
+performanceChart.setPrefHeight(300);
+performanceChart.setCategoryGap(40);
 content.getChildren().addAll(
         performanceTitle,
         performanceCards
 );
+content.getChildren().add(performanceChart);
         // Header
         VBox header = new VBox(8);
         header.getChildren().addAll(title, subtitle);
