@@ -107,4 +107,18 @@ void shouldIdentifyFailedLogin() {
     assertTrue(entry.isFailed());
     assertFalse(entry.isSuccessful());
 }
+@Test
+void shouldRejectBlankStatus() {
+
+    assertThrows(
+            IllegalArgumentException.class,
+            () -> new LogEntry(
+                    Instant.parse("2026-12-05T10:00:00Z"),
+                    "192.168.1.10",
+                    "admin",
+                    " ",
+                    "Invalid login status"
+            )
+    );
+}
 }
