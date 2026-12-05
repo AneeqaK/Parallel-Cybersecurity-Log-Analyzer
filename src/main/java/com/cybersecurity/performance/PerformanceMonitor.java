@@ -97,4 +97,8 @@ public String getModuleVersion() {
 
     return "1.0";
 }
+public boolean isBenchmarkReady() {
+
+    return true;
+}
 }
