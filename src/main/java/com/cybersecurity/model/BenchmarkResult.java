@@ -185,6 +185,10 @@ public String getBenchmarkStatusMessage() {
 
     return benchmarkStatus;
 }
+public boolean hasThroughputData() {
+
+    return throughput > 0;
+}
 
 
     @Override
