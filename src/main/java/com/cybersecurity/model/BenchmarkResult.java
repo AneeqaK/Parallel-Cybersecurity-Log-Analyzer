@@ -116,6 +116,10 @@ public boolean hasHardwareInformation() {
     public void setBenchmarkStatus(String benchmarkStatus) {
         this.benchmarkStatus = benchmarkStatus;
     }
+    public boolean isBenchmarkCompleted() {
+    return benchmarkStatus != null &&
+            benchmarkStatus.equalsIgnoreCase("Completed");
+}
 
     public int getDatasetSize() {
         return datasetSize;
