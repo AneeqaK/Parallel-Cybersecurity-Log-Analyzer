@@ -93,4 +93,18 @@ void shouldIdentifySuccessfulLogin() {
     assertTrue(entry.isSuccessful());
     assertFalse(entry.isFailed());
 }
+@Test
+void shouldIdentifyFailedLogin() {
+
+    LogEntry entry = new LogEntry(
+            Instant.parse("2026-12-05T10:00:00Z"),
+            "192.168.1.30",
+            "user2",
+            LogEntry.FAILED,
+            "Failed login attempt"
+    );
+
+    assertTrue(entry.isFailed());
+    assertFalse(entry.isSuccessful());
+}
 }
