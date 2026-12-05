@@ -3,3 +3,8 @@ Speedup = Serial Time / Parallel Time
 Throughput = Processed Records / Execution Time
 
 Efficiency = Speedup / Thread Count
+Benchmark Summary
+
+Speedup calculation available.
+Throughput calculation available.
+Efficiency calculation available.
