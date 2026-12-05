@@ -173,6 +173,10 @@ public boolean hasValidDataset() {
 
     return datasetSize > 0;
 }
+public boolean hasValidThreadCount() {
+
+    return threadCount > 0;
+}
 
 
     @Override
