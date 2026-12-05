@@ -4,7 +4,14 @@ package com.cybersecurity.loganalyzer.model;
 import java.time.Instant;
 
 /**
- * Represents a login event.
+ * Represents a single login event recorded by the cybersecurity
+ * log analyzer.
+ *
+ * Stores the event timestamp, source IP address, username,
+ * login status, and original raw log line.
+ *
+ * Provides helper methods to identify successful and failed
+ * login attempts.
  */
 public class LogEntry {
 
