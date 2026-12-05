@@ -205,10 +205,11 @@ public class CpuParallelAnalyzer {
             }
             long endTime = System.nanoTime();
             return new AnalysisResult(
-                    records.size(),
-                    suspiciousRecords.size(),
-                    endTime - startTime
-            );
+                records.size(),
+                suspiciousRecords.size(),
+                endTime - startTime,
+                suspiciousRecords
+        );
         } finally {
             parallelExecutor.shutdown();
         }

@@ -5,14 +5,16 @@ public class AnalysisResult {
     private long processingTime;
     private java.util.Set<com.cybersecurity.loganalyzer.model.LogEntry> suspiciousRecords;
     public AnalysisResult(
-            int totalLogs,
-            int suspiciousLogs,
-            long processingTime)
-    {
-      this.totalLogs = totalLogs;
-      this.suspiciousLogs = suspiciousLogs;
-      this.processingTime = processingTime;
-    }
+        int totalLogs,
+        int suspiciousLogs,
+        long processingTime,
+        java.util.Set<com.cybersecurity.loganalyzer.model.LogEntry> suspiciousRecords)
+{
+    this.totalLogs = totalLogs;
+    this.suspiciousLogs = suspiciousLogs;
+    this.processingTime = processingTime;
+    this.suspiciousRecords = suspiciousRecords;
+}
     public int getTotalLogs()
 {
     return totalLogs;
@@ -25,5 +27,9 @@ public long getProcessingTime()
 {
     return processingTime;
 }
-
+public java.util.Set<com.cybersecurity.loganalyzer.model.LogEntry>
+getSuspiciousRecords()
+{
+    return suspiciousRecords;
+}
 }
