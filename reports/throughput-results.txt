@@ -12,3 +12,7 @@ Time = 2000 ms
 Output = 5000
 Observation:
 Throughput increased with faster execution.
+Records = 10000
+Throughput Test Report
+
+Records = 10000
