@@ -51,4 +51,18 @@ void shouldRejectBlankSourceIp() {
             )
     );
 }
+@Test
+void shouldRejectBlankUsername() {
+
+    assertThrows(
+            IllegalArgumentException.class,
+            () -> new LogEntry(
+                    Instant.parse("2026-12-05T10:00:00Z"),
+                    "192.168.1.10",
+                    " ",
+                    LogEntry.FAILED,
+                    "Failed login attempt"
+            )
+    );
+}
 }
