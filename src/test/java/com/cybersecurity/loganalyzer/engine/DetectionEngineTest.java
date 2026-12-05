@@ -188,5 +188,26 @@ void shouldNotDetectMultipleUsernamesBelowThreshold() {
                     alert.getRuleId().equals("MULTIPLE_USERNAMES")
             ));
 }
+@Test
+void shouldDetectRapidLoginAttempts() {
+
+    List<LogEntry> entries = List.of(
+            new LogEntry(Instant.parse("2026-12-04T10:00:00Z"), "192.168.1.60", "user1", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:05Z"), "192.168.1.60", "user2", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:10Z"), "192.168.1.60", "user3", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:15Z"), "192.168.1.60", "user4", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:20Z"), "192.168.1.60", "user5", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:25Z"), "192.168.1.60", "user6", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:30Z"), "192.168.1.60", "user7", LogEntry.FAILED, null),
+            new LogEntry(Instant.parse("2026-12-04T10:00:35Z"), "192.168.1.60", "user8", LogEntry.FAILED, null)
+    );
+
+    AnalysisResult result = engine.analyze(entries);
+
+    assertTrue(result.getAlerts().stream()
+            .anyMatch(alert ->
+                    alert.getRuleId().equals("RAPID_ATTEMPTS")
+            ));
+}
 
 }
