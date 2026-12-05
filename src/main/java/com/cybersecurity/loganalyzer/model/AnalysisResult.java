@@ -3,7 +3,14 @@ package com.cybersecurity.loganalyzer.model;
 import java.util.List;
 
 /**
- * Represents the result of log analysis.
+ * Stores the complete result of a cybersecurity log analysis.
+ *
+ * Contains the analysis engine name, total login entries,
+ * successful and failed login counts, generated alerts,
+ * suspicious IP addresses, processing time, and execution status.
+ *
+ * Provides methods to access analysis information and check
+ * whether security alerts or suspicious IP addresses exist.
  */
 public class AnalysisResult {
     private String engineName;
