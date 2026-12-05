@@ -45,4 +45,10 @@ System.out.println("Running Average Time Test...");
         public static void displayModuleTitle() {
         System.out.println("Performance Testing Module");
     }
+        public static void runSpeedupTest(PerformanceMonitor pm) {
+        System.out.println("Running Speedup Test...");
+        double speedup = pm.calculateSpeedup(1000, 500);
+        System.out.println("Speedup Result: " + speedup);
+    }
+}
 }
