@@ -1,0 +1,8 @@
+Efficiency Test
+
+Speedup = 2.0
+Threads = 4
+
+Output = 0.5
+Observation:
+Efficiency reduced due to additional threads.
