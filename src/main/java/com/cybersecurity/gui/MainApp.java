@@ -12,6 +12,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.transformation.FilteredList;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -26,6 +27,7 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
+import javafx.concurrent.Task;
 import javafx.stage.FileChooser.ExtensionFilter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -216,151 +218,175 @@ threadComboBox.setOnAction(event -> {
                 resetButton
 );
 startAnalysisButton.setOnAction(event -> {
-    if (selectedLogFile == null) {
-        analysisStatusLabel.setText(
-                "Please select a log file first."
-        );
-        analysisStatusLabel.setTextFill(Color.web("#dc2626"));
-        return;
-    }
-    if (modeComboBox.getValue().equals("CUDA Processing")) {
-    analysisStatusLabel.setText(
-            "CUDA Processing is not connected yet."
-    );
-    analysisStatusLabel.setTextFill(Color.web("#d97706"));
-    return;
-}
-    startAnalysisButton.setDisable(true);
-    analysisProgressBar.setProgress(0);
-    analysisStatusLabel.setText("Reading and analyzing log file...");
-    analysisStatusLabel.setTextFill(Color.web("#2563eb"));
-    try {
-        // Read the selected log file
-        LogReader reader = new LogReader();
-        LogReadResult result = reader.readFile(
-                selectedLogFile.toPath()
-        );
-        List<LogEntry> records = result.getValidRecords();
-        if (records.isEmpty()) {
-            analysisStatusLabel.setText(
-                    "No valid log records found in this file."
-            );
-            analysisStatusLabel.setTextFill(Color.web("#dc2626"));
-            startAnalysisButton.setDisable(false);
-            return;
+        if (selectedLogFile == null) {
+                analysisStatusLabel.setText("Please select a log file first.");
+                analysisStatusLabel.setTextFill(Color.web("#dc2626"));
+                return;
         }
-        // Analyze logs using the selected processing mode
-        Set<LogEntry> suspiciousRecords;
-        long processingTime;
-        if (modeComboBox.getValue().equals("CPU Parallel Processing")) {
-                CpuParallelAnalyzer parallelAnalyzer = new CpuParallelAnalyzer();
-                AnalysisResult parallelResult =
-                parallelAnalyzer.analyze(records, threadComboBox.getValue());
-                suspiciousRecords = parallelResult.getSuspiciousRecords();
-                processingTime = parallelResult.getProcessingTime();
-                parallelProcessingTime = processingTime;
-                parallelTimeValue.setText(
-                        String.format("%.3f ms", processingTime / 1_000_000.0)
+        if (modeComboBox.getValue().equals("CUDA Processing")) {
+                analysisStatusLabel.setText(
+                        "CUDA Processing is not connected yet."
                 );
-        } else {
-                long startTime = System.nanoTime();
-                DetectionEngine engine = new DetectionEngine();
-                suspiciousRecords = engine.detectSuspiciousAttempts(records);
-                processingTime = System.nanoTime() - startTime;
-                serialProcessingTime = processingTime;
-                serialTimeValue.setText(
-                        String.format("%.3f ms", processingTime / 1_000_000.0)
-                );
+                analysisStatusLabel.setTextFill(Color.web("#d97706"));
+                return;
         }
-        // Calculate speedup after both modes have been measured
-        if (serialProcessingTime > 0 && parallelProcessingTime > 0) {
-                double speedup =
-                (double) serialProcessingTime / parallelProcessingTime;
-                speedupValue.setText(
-                        String.format("%.2fx", speedup)
-                );
-        }
-        XYChart.Series<String, Number> executionSeries =
-        new XYChart.Series<>();
-        executionSeries.setName("Execution Time");
-        if (serialProcessingTime > 0) {
-                executionSeries.getData().add(
-                        new XYChart.Data<>(
-                                "Serial",
-                                serialProcessingTime / 1_000_000.0
-                        )
-                );
-        }
-        if (parallelProcessingTime > 0) {
-                executionSeries.getData().add(
-                        new XYChart.Data<>(
-                                "CPU Parallel",
-                                parallelProcessingTime / 1_000_000.0
-                        )
-                );
-        }
-        performanceChart.getData().clear();
-        performanceChart.getData().add(executionSeries);
-        // Count failed login attempts
-        long failedCount = records.stream()
-                .filter(entry ->
-                        entry.getStatus().equalsIgnoreCase("FAILED")
-                )
-                .count();
-        // Update dashboard summary cards
-        totalLogsValue.setText(
-                String.valueOf(records.size())
-        );
-        failedLoginsValue.setText(
-                String.valueOf(failedCount)
-        );
-        suspiciousAttemptsValue.setText(
-                String.valueOf(suspiciousRecords.size())
-        );
-        // Populate results table
-        tableData.clear();
-        for (LogEntry entry : records) {
-            boolean suspicious = suspiciousRecords.contains(entry);
-            tableData.add(
-                    FXCollections.observableArrayList(
-                            entry.getTimestamp().toString(),
-                            entry.getSourceIp(),
-                            entry.getUsername(),
-                            "LOGIN_ATTEMPT",
-                            suspicious
-                                    ? "SUSPICIOUS - FAILED"
-                                    : entry.getStatus()
-                    )
-            );
-        }
-        // Update progress and status
-        analysisProgressBar.setProgress(1.0);
-        analysisStatusLabel.setText(
-                "Analysis completed! Valid Logs: "
-                + records.size()
-                + " | Rejected Logs: "
-                + result.getTotalRejectedRecords()
-        );
-        analysisStatusLabel.setTextFill(Color.web("#16a34a"));
-    } catch (Exception ex) {
-        analysisStatusLabel.setText(
-                "Analysis failed: " + ex.getMessage()
-        );
-        analysisStatusLabel.setTextFill(Color.web("#dc2626"));
-    } finally {
-        startAnalysisButton.setDisable(false);
-    }
-});
-resetButton.setOnAction(event -> {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Reset Dashboard");
-        alert.setHeaderText("Confirm Dashboard Reset");
-        alert.setContentText(
-                "Are you sure you want to reset the dashboard?"
-        );
-        alert.getButtonTypes().setAll(
-                ButtonType.YES,
-                ButtonType.NO
+        File fileToAnalyze = selectedLogFile;
+        String selectedMode = modeComboBox.getValue();
+        int selectedThreads = threadComboBox.getValue();
+        startAnalysisButton.setDisable(true);
+        analysisProgressBar.setProgress(0);
+        analysisStatusLabel.setText("Reading and analyzing log file...");
+        analysisStatusLabel.setTextFill(Color.web("#2563eb"));
+        Task<Void> analysisTask = new Task<>() {
+                @Override
+                protected Void call() throws Exception {
+                        LogReader reader = new LogReader();
+                        LogReadResult result = reader.readFile(
+                                fileToAnalyze.toPath()
+                        );
+                        List<LogEntry> records = result.getValidRecords();
+                        if (records.isEmpty()) {
+                                throw new IllegalStateException(
+                                        "No valid log records found in this file."
+                                );
+                        }
+                        Set<LogEntry> suspiciousRecords;
+                        long processingTime;
+                        if (selectedMode.equals("CPU Parallel Processing")) {
+                                CpuParallelAnalyzer parallelAnalyzer =
+                                new CpuParallelAnalyzer();
+                                AnalysisResult parallelResult =
+                                parallelAnalyzer.analyze(
+                                         records,
+                                         selectedThreads
+                                        );
+                                        suspiciousRecords =
+                                        parallelResult.getSuspiciousRecords();
+                                        processingTime =
+                                        parallelResult.getProcessingTime();
+                                        parallelProcessingTime = processingTime;
+                                } else {
+                                        long startTime = System.nanoTime();
+                                        DetectionEngine engine = new DetectionEngine();
+                                        suspiciousRecords =
+                                        engine.detectSuspiciousAttempts(records);
+                                        processingTime = System.nanoTime() - startTime;
+                                        serialProcessingTime = processingTime;
+                                }
+                                long failedCount = records.stream()
+                                .filter(entry ->
+                                        entry.getStatus().equalsIgnoreCase("FAILED")
+                                )
+                                .count();
+                                Platform.runLater(() -> {
+                                        serialTimeValue.setText(
+                                                serialProcessingTime > 0
+                                                ? String.format(
+                                                        "%.3f ms",
+                                                        serialProcessingTime / 1_000_000.0
+                                                )
+                                                : "Not measured"
+                                        );
+                                        parallelTimeValue.setText(
+                                                parallelProcessingTime > 0
+                                                ? String.format(
+                                                        "%.3f ms",
+                                                        parallelProcessingTime / 1_000_000.0
+                                                )
+                                                : "Not measured"
+                                        );
+                                        if (serialProcessingTime > 0
+                                                && parallelProcessingTime > 0) {
+                                                        double speedup =
+                                                        (double) serialProcessingTime
+                                                        / parallelProcessingTime;
+                                                        speedupValue.setText(
+                                                                String.format("%.2fx", speedup)
+                                                        );
+                                                }
+                                                XYChart.Series<String, Number> executionSeries =
+                                                new XYChart.Series<>();
+                                                executionSeries.setName("Execution Time");
+                                                if (serialProcessingTime > 0) {
+                                                        executionSeries.getData().add(
+                                                                new XYChart.Data<>(
+                                                                        "Serial",
+                                                                        serialProcessingTime / 1_000_000.0
+                                                                )
+                                                        );
+                                                }
+                                                if (parallelProcessingTime > 0) {
+                                                        executionSeries.getData().add(
+                                                                new XYChart.Data<>(
+                                                                        "CPU Parallel",
+                                                                        parallelProcessingTime / 1_000_000.0
+                                                                )
+                                                        );
+                                                }
+                                                performanceChart.getData().clear();
+                                                performanceChart.getData().add(executionSeries);
+                                                totalLogsValue.setText(
+                                                        String.valueOf(records.size())
+                                                );
+                                                failedLoginsValue.setText(
+                                                        String.valueOf(failedCount)
+                                                );
+                                                suspiciousAttemptsValue.setText(
+                                                        String.valueOf(suspiciousRecords.size())
+                                                );
+                                                tableData.clear();
+                                                for (LogEntry entry : records) {
+                                                        boolean suspicious =
+                                                        suspiciousRecords.contains(entry);
+                                                        tableData.add(
+                                                                FXCollections.observableArrayList(
+                                                                        entry.getTimestamp().toString(),
+                                                                        entry.getSourceIp(),
+                                                                        entry.getUsername(),
+                                                                        "LOGIN_ATTEMPT",
+                                                                        suspicious
+                                                                        ? "SUSPICIOUS - FAILED"
+                                                                        : entry.getStatus()
+                                                                )
+                                                        );
+                                                }
+                                                analysisProgressBar.setProgress(1.0);
+                                                analysisStatusLabel.setText(
+                                                        "Analysis completed! Valid Logs: "
+                                                        + records.size()
+                                                        + " | Rejected Logs: "
+                                                        + result.getTotalRejectedRecords()
+                                                );
+                                                analysisStatusLabel.setTextFill(
+                                                        Color.web("#16a34a")
+                                                );
+                                                startAnalysisButton.setDisable(false);
+                                        });
+                                        return null;
+                                }
+                        };
+                        analysisTask.setOnFailed(taskEvent -> {
+                                Throwable error = analysisTask.getException();
+                                analysisStatusLabel.setText(
+                                        "Analysis failed: " + error.getMessage()
+                                );
+                                analysisStatusLabel.setTextFill(Color.web("#dc2626"));
+                                startAnalysisButton.setDisable(false);
+                        });
+                        Thread analysisThread = new Thread(analysisTask);
+                        analysisThread.setDaemon(true);
+                        analysisThread.start();
+                });
+                resetButton.setOnAction(event -> {
+                        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                        alert.setTitle("Reset Dashboard");
+                        alert.setHeaderText("Confirm Dashboard Reset");
+                        alert.setContentText(
+                                "Are you sure you want to reset the dashboard?"
+                        );
+                        alert.getButtonTypes().setAll(
+                                ButtonType.YES,
+                                ButtonType.NO
         );
         alert.showAndWait().ifPresent(response -> {
                 if (response == ButtonType.YES) {
