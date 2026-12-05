@@ -118,4 +118,7 @@ public String getAnalyzerName() {
 public String getAnalyzerVersion() {
     return analyzerVersion;
 }
+public String getDeviceName() {
+    return deviceName;
+}
 }
