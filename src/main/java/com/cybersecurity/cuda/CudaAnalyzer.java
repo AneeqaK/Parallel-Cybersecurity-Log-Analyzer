@@ -62,4 +62,8 @@ public boolean hasCudaDriver() {
 
     return false;
 }
+public boolean hasCudaVersion() {
+
+    return true;
+}
 }
