@@ -1,6 +1,7 @@
 package com.cybersecurity.cuda;
 
 public class CudaAnalyzer {
+    private String analyzerName = "Cybersecurity CUDA Analyzer";
 
     public boolean isAvailable() {
         return false;
