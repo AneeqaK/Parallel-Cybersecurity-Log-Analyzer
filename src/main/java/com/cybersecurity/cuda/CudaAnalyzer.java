@@ -74,6 +74,10 @@ public boolean hasCudaDriver() {
 
     return false;
 }
+public boolean isDriverStatusAvailable() {
+    return getDriverStatus() != null &&
+            !getDriverStatus().isEmpty();
+}
 public boolean hasCudaVersion() {
 
     return true;
