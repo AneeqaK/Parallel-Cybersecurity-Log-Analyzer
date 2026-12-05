@@ -237,7 +237,10 @@ public boolean isValidProcessingMode() {
     public boolean hasValidThreadCount() {
         return threadCount > 0;
     }
-
+public boolean isParallelProcessingValid() {
+    return cpuParallelTimeMs > 0 &&
+            threadCount > 1;
+}
 
     public boolean hasBenchmarkData() {
         return speedup > 0;
