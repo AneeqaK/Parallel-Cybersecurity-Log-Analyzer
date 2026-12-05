@@ -93,4 +93,8 @@ public String getModuleOwner() {
 
     return "Zahra";
 }
+public String getModuleVersion() {
+
+    return "1.0";
+}
 }
