@@ -5,6 +5,9 @@ import java.time.LocalDateTime;
 
 public class LogEntry {
 
+    public static final String SUCCESS = "SUCCESS";
+    public static final String FAILED = "FAILED";
+
     private LocalDateTime timestamp;
     private String sourceIp;
     private String username;
@@ -17,10 +20,28 @@ public class LogEntry {
                     String status,
                     String rawLine) {
 
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp cannot be null.");
+        }
+
+        if (sourceIp == null || sourceIp.isBlank()) {
+            throw new IllegalArgumentException("Source IP cannot be empty.");
+        }
+
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Username cannot be empty.");
+        }
+
+        if (status == null ||
+                (!status.equalsIgnoreCase(SUCCESS) &&
+                 !status.equalsIgnoreCase(FAILED))) {
+            throw new IllegalArgumentException("Status must be SUCCESS or FAILED.");
+        }
+
         this.timestamp = timestamp;
         this.sourceIp = sourceIp;
         this.username = username;
-        this.status = status;
+        this.status = status.toUpperCase();
         this.rawLine = rawLine;
     }
 
@@ -42,6 +63,14 @@ public class LogEntry {
 
     public String getRawLine() {
         return rawLine;
+    }
+
+    public boolean isSuccessful() {
+        return SUCCESS.equals(status);
+    }
+
+    public boolean isFailed() {
+        return FAILED.equals(status);
     }
 
     public void setTimestamp(LocalDateTime timestamp) {
