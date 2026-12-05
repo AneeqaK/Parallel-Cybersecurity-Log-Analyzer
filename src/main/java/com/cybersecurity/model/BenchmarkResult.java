@@ -185,6 +185,12 @@ public class BenchmarkResult {
     public boolean hasCudaSupport() {
         return cudaAvailable;
     }
+    public boolean isCudaTimingValid() {
+    return cudaKernelTimeMs >= 0 &&
+            cudaEndToEndTimeMs >= 0 &&
+            cudaAvailable;
+}
+
 
     public String getProcessingSummary() {
         return processingMode;
@@ -208,10 +214,11 @@ public class BenchmarkResult {
             datasetSize > 0 &&
             recordCount > 0 &&
             threadCount > 0;
-
+    }
     public boolean hasValidThreadCount() {
         return threadCount > 0;
     }
+
 
     public boolean hasBenchmarkData() {
         return speedup > 0;
