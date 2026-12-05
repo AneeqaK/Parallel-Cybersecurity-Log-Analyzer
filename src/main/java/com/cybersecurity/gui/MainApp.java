@@ -488,11 +488,18 @@ performanceChart.setTitle("Execution Time Comparison");
 performanceChart.setLegendVisible(false);
 performanceChart.setPrefHeight(300);
 performanceChart.setCategoryGap(40);
+performanceChart.getData().clear();
 content.getChildren().addAll(
         performanceTitle,
         performanceCards
 );
 content.getChildren().add(performanceChart);
+Label chartInfoLabel = new Label(
+        "Execution time results will appear here after backend integration."
+);
+chartInfoLabel.setFont(Font.font("Arial", 12));
+chartInfoLabel.setTextFill(Color.web("#64748b"));
+content.getChildren().add(chartInfoLabel);
         // Header
         VBox header = new VBox(8);
         header.getChildren().addAll(title, subtitle);
