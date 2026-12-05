@@ -14,3 +14,7 @@ CUDA Version Tested
 CUDA Hardware Information Tested
 
 CUDA Benchmark Methods Tested
+CUDA Device Report
+
+Device Status:
+Device Not Detected
