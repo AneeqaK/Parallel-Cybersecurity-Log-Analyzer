@@ -207,5 +207,42 @@ class DetectionConfigTest {
         );
     }
 
+    @Test
+    void shouldRejectNegativeAccountFailureWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, -1, 10, 10, 5, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldSetDefaultMultipleUsernameWindow() {
+        DetectionConfig config = DetectionConfig.defaultConfig();
+
+        assertEquals(15, config.getMultipleUsernameWindowMinutes());
+    }
+
+    @Test
+    void shouldSetDefaultRapidAttemptWindow() {
+        DetectionConfig config = DetectionConfig.defaultConfig();
+
+        assertEquals(1, config.getRapidAttemptWindowMinutes());
+    }
+
+    @Test
+    void shouldSetDefaultSuccessAfterFailureThreshold() {
+        DetectionConfig config = DetectionConfig.defaultConfig();
+
+        assertEquals(3, config.getSuccessAfterFailureThreshold());
+    }
+
+    @Test
+    void shouldSetDefaultSuccessAfterFailureWindow() {
+        DetectionConfig config = DetectionConfig.defaultConfig();
+
+        assertEquals(10, config.getSuccessAfterFailureWindowMinutes());
+    }
+
+
 
 }
