@@ -37,4 +37,18 @@ void shouldRejectNullTimestamp() {
             )
     );
 }
+@Test
+void shouldRejectBlankSourceIp() {
+
+    assertThrows(
+            IllegalArgumentException.class,
+            () -> new LogEntry(
+                    Instant.parse("2026-12-05T10:00:00Z"),
+                    " ",
+                    "admin",
+                    LogEntry.FAILED,
+                    "Failed login attempt"
+            )
+    );
+}
 }
