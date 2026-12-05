@@ -101,4 +101,8 @@ public boolean isBenchmarkReady() {
 
     return true;
 }
+public String getBenchmarkMessage() {
+
+    return "Benchmark Ready";
+}
 }
