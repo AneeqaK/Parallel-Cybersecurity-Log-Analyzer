@@ -161,6 +161,10 @@ public String getBenchmarkType() {
 
     return "Performance Measurement";
 }
+public boolean hasCudaSupport() {
+
+    return cudaAvailable;
+}
 
     @Override
     public String toString() {
