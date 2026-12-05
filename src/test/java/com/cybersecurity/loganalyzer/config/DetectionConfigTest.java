@@ -162,5 +162,50 @@ class DetectionConfigTest {
                 ));
     }
 
+    @Test
+    void shouldRejectNegativeRapidAttemptThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 15, -1, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectNegativeRapidAttemptWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 15, 8, -1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectNegativeSuccessAfterFailureThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 15, 8, 1, -1, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectNegativeSuccessAfterFailureWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 15, 8, 1, 3, -1
+                ));
+    }
+
+    @Test
+    void shouldReturnConsistentDefaultConfiguration() {
+        DetectionConfig config = DetectionConfig.defaultConfig();
+
+        assertAll(
+                () -> assertEquals(5, config.getAccountFailureThreshold()),
+                () -> assertEquals(10, config.getIpFailureThreshold()),
+                () -> assertEquals(5, config.getMultipleUsernameThreshold()),
+                () -> assertEquals(8, config.getRapidAttemptThreshold()),
+                () -> assertEquals(3, config.getSuccessAfterFailureThreshold())
+        );
+    }
+
 
 }
