@@ -135,4 +135,18 @@ void shouldAllowNullRawLine() {
     assertNotNull(entry);
     assertTrue(entry.isFailed());
 }
+@Test
+void shouldRejectNullSourceIp() {
+
+    assertThrows(
+            IllegalArgumentException.class,
+            () -> new LogEntry(
+                    Instant.parse("2026-12-05T10:00:00Z"),
+                    null,
+                    "admin",
+                    LogEntry.FAILED,
+                    "Failed login attempt"
+            )
+    );
+}
 }
