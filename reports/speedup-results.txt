@@ -17,3 +17,7 @@ Output:
 Speedup = 2.0
 Observation:
 Parallel execution performed faster than serial execution.
+Speedup Test Report
+
+Serial Time = 1000
+Parallel Time = 500
