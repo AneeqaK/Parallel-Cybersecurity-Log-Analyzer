@@ -123,4 +123,22 @@ class AnalysisResultTest {
         assertTrue(result.hasAlerts());
         assertTrue(result.hasSuspiciousIps());
     }
+    @Test
+void shouldPreventIntegerOverflowInLoginCountValidation() {
+
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new AnalysisResult(
+            "TEST_ENGINE",
+            Integer.MAX_VALUE,
+            Integer.MAX_VALUE,
+            1,
+            List.of(),
+            List.of(),
+            0L,
+            "SUCCESS",
+            "Test message"
+        )
+    );
+}
 }
