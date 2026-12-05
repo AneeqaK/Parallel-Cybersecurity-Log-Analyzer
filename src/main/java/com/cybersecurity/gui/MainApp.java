@@ -34,6 +34,7 @@ import javafx.scene.layout.HBox;
 public class MainApp extends Application{
         private File selectedLogFile;
         private TextField searchField;
+        private ObservableList<ObservableList<String>> tableData;
         private Label totalLogsValue;
         private Label failedLoginsValue;
         private Label suspiciousAttemptsValue;
@@ -203,6 +204,7 @@ resetButton.setOnAction(event -> {
         progressPercentLabel.setText("0%");
         selectedFileLabel.setText("No file selected");
         searchField.clear();
+        tableData.clear();
 });
         selectedFileLabel.setFont(Font.font("Arial", 13));
         selectedFileLabel.setTextFill(Color.web("#475569"));
@@ -290,8 +292,7 @@ analysisStatusLabel.setTextFill(Color.web("#dc2626"));
 );
 // Analysis Results Tabl
 TableView<ObservableList<String>> resultsTable = new TableView<>();
-ObservableList<ObservableList<String>> tableData =
-        FXCollections.observableArrayList();
+tableData = FXCollections.observableArrayList();
 FilteredList<ObservableList<String>> filteredData =
         new FilteredList<>(tableData, row -> true);
 resultsTable.setItems(filteredData);
