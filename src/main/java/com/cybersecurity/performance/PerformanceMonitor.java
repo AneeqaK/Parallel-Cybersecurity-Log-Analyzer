@@ -186,4 +186,7 @@ public class PerformanceMonitor {
     public String getAnalysisMode() {
         return "CPU Parallel";
     }
+    public boolean isAnalysisModeValid(String mode) {
+    return mode != null && !mode.trim().isEmpty();
+}
 }
