@@ -122,4 +122,45 @@ class DetectionConfigTest {
                 ));
     }
 
+    @Test
+    void shouldRejectZeroSuccessAfterFailureWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, 15, 8, 1, 3, 0
+                ));
+    }
+
+    @Test
+    void shouldRejectNegativeIpFailureThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, -1, 10, 5, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectNegativeIpFailureWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, -1, 5, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectNegativeMultipleUsernameThreshold() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, -1, 15, 8, 1, 3, 10
+                ));
+    }
+
+    @Test
+    void shouldRejectNegativeMultipleUsernameWindow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new DetectionConfig(
+                        5, 10, 10, 10, 5, -1, 8, 1, 3, 10
+                ));
+    }
+
+
 }
