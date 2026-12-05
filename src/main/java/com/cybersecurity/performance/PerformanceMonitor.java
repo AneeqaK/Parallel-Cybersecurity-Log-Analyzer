@@ -1,3 +1,4 @@
+
 package com.cybersecurity.performance;
 
 import com.cybersecurity.model.BenchmarkResult;
@@ -14,19 +15,23 @@ public class PerformanceMonitor {
 
         return serialTime / parallelTime;
     }
+
     public String getSerialPerformanceStatus(double timeMs) {
-    if (timeMs <= 0) {
-        return "Invalid Serial Time";
+        if (timeMs <= 0) {
+            return "Invalid Serial Time";
+        }
+
+        return "Serial Benchmark Available";
     }
 
-    return "Serial Benchmark Available";
-}
-public boolean isSerialTimeValid(double serialTime) {
-    return serialTime > 0;
-}
-public boolean isParallelTimeValid(double parallelTime) {
-    return parallelTime > 0;
-}
+    public boolean isSerialTimeValid(double serialTime) {
+        return serialTime > 0;
+    }
+
+    public boolean isParallelTimeValid(double parallelTime) {
+        return parallelTime > 0;
+    }
+
     public double calculateThroughput(
             int records,
             double timeMs) {
@@ -34,10 +39,12 @@ public boolean isParallelTimeValid(double parallelTime) {
         if (timeMs <= 0) {
             return 0;
         }
-public String getThroughputUnit() {
-    return "Records Per Second";
-}
+
         return records / (timeMs / 1000.0);
+    }
+
+    public String getThroughputUnit() {
+        return "Records Per Second";
     }
 
     public double calculateEfficiency(
@@ -47,18 +54,20 @@ public String getThroughputUnit() {
         if (threadCount <= 0) {
             return 0;
         }
-public String getEfficiencyStatus(double efficiency) {
-    if (efficiency >= 0.8) {
-        return "High Efficiency";
-    }
 
-    if (efficiency >= 0.5) {
-        return "Moderate Efficiency";
-    }
-
-    return "Low Efficiency";
-}
         return speedup / threadCount;
+    }
+
+    public String getEfficiencyStatus(double efficiency) {
+        if (efficiency >= 0.8) {
+            return "High Efficiency";
+        }
+
+        if (efficiency >= 0.5) {
+            return "Moderate Efficiency";
+        }
+
+        return "Low Efficiency";
     }
 
     public double calculateAverageTime(
@@ -72,110 +81,109 @@ public String getEfficiencyStatus(double efficiency) {
 
         return (run1 + run2 + run3) / 3;
     }
+
     public String getExecutionSummary(
-        double serialTime,
-        double parallelTime) {
+            double serialTime,
+            double parallelTime) {
 
-    return "Serial Time: " + serialTime +
-            " ms, Parallel Time: " +
-            parallelTime + " ms";
-}
-    public void startBenchmark() {
-
-    System.out.println("Benchmark Started");
-}
-public String getStartMessage() {
-    return "Performance Benchmark Initialized";
-}
-
-public void stopBenchmark() {
-
-    System.out.println("Benchmark Finished");
-}
-public String getStopMessage() {
-    return "Performance Benchmark Stopped";
-}
-public BenchmarkResult createBenchmarkResult() {
-
-    BenchmarkResult result =
-            new BenchmarkResult();
-
-    result.setBenchmarkStatus("READY");
-
-    return result;
-}
-public BenchmarkResult compare() {
-
-    BenchmarkResult result =
-            new BenchmarkResult();
-
-    result.setBenchmarkStatus(
-            "BENCHMARK COMPLETED");
-
-    result.setProcessingMode(
-            "CPU PARALLEL");
-
-    return result;
-}
-public String comparePerformance(
-        double serialTime,
-        double parallelTime) {
-
-    if (serialTime <= 0 || parallelTime <= 0) {
-        return "Invalid Timing Data";
+        return "Serial Time: " + serialTime +
+                " ms, Parallel Time: " +
+                parallelTime + " ms";
     }
 
-    return parallelTime < serialTime
-            ? "Parallel Processing is Faster"
-            : "Serial Processing is Faster";
-}
-public void exportCSV() {
+    public void startBenchmark() {
+        System.out.println("Benchmark Started");
+    }
 
-    System.out.println(
-            "CSV Export Completed");
-}
-public String getMonitorName() {
+    public String getStartMessage() {
+        return "Performance Benchmark Initialized";
+    }
 
-    return "Performance Monitor";
-}
+    public void stopBenchmark() {
+        System.out.println("Benchmark Finished");
+    }
 
-public String getCPUMode() {
-    return "CPU Based Processing";
-}
-public String getModuleOwner() {
+    public String getStopMessage() {
+        return "Performance Benchmark Stopped";
+    }
 
-    return "Zahra";
-}
-public String getModuleVersion() {
+    public BenchmarkResult createBenchmarkResult() {
 
-    return "1.0";
-}
-public boolean isBenchmarkReady() {
+        BenchmarkResult result = new BenchmarkResult();
 
-    return true;
-}
-public String getBenchmarkMessage() {
+        result.setBenchmarkStatus("READY");
 
-    return "Benchmark Ready";
-}
-public boolean isDatasetReady(int records) {
-    return records > 0;
-}
-public String getExportStatus() {
+        return result;
+    }
 
-    return "CSV Export Ready";
-}
-public boolean canExport() {
+    public BenchmarkResult compare() {
 
-    return true;
-}
-public String getBenchmarkType() {
+        BenchmarkResult result = new BenchmarkResult();
 
-    return "Performance Analysis";
-}
-public String getAnalysisMode() {
+        result.setBenchmarkStatus("BENCHMARK COMPLETED");
+        result.setProcessingMode("CPU PARALLEL");
 
-    return "CPU Parallel";
-}
+        return result;
+    }
 
+    public String comparePerformance(
+            double serialTime,
+            double parallelTime) {
+
+        if (serialTime <= 0 || parallelTime <= 0) {
+            return "Invalid Timing Data";
+        }
+
+        return parallelTime < serialTime
+                ? "Parallel Processing is Faster"
+                : "Serial Processing is Faster";
+    }
+
+    public void exportCSV() {
+        System.out.println("CSV Export Completed");
+    }
+
+    public String getMonitorName() {
+        return "Performance Monitor";
+    }
+
+    public String getCPUMode() {
+        return "CPU Based Processing";
+    }
+
+    public String getModuleOwner() {
+        return "Zahra";
+    }
+
+    public String getModuleVersion() {
+        return "1.0";
+    }
+
+    public boolean isBenchmarkReady() {
+        return true;
+    }
+
+    public String getBenchmarkMessage() {
+        return "Benchmark Ready";
+    }
+
+    public boolean isDatasetReady(int records) {
+        return records > 0;
+    }
+
+    public String getExportStatus() {
+        return "CSV Export Ready";
+    }
+
+    public boolean canExport() {
+        return true;
+    }
+
+    public String getBenchmarkType() {
+        return "Performance Analysis";
+    }
+
+    public String getAnalysisMode() {
+        return "CPU Parallel";
+    }
 }
