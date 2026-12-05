@@ -70,4 +70,8 @@ public String getTestSummary() {
 
     return "CUDA Test Completed";
 }
+public String getBenchmarkSummary() {
+
+    return "CUDA Benchmark Ready";
+}
 }
