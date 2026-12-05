@@ -21,3 +21,4 @@ Throughput Test Report
 Records = 10000
 
 Execution Time = 2000
+Throughput Output = 5000
