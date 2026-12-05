@@ -58,4 +58,8 @@ public boolean hasCudaDevice() {
 
     return false;
 }
+public boolean hasCudaDriver() {
+
+    return false;
+}
 }
