@@ -245,6 +245,21 @@ public boolean isParallelProcessingValid() {
     public boolean hasBenchmarkData() {
         return speedup > 0;
     }
+    public String getPerformanceLevel() {
+    if (speedup <= 0) {
+        return "Not Available";
+    }
+
+    if (speedup > 1) {
+        return "Improved Performance";
+    }
+
+    if (speedup == 1) {
+        return "Equal Performance";
+    }
+
+    return "Slower Performance";
+}
 
     public String getBenchmarkStatusMessage() {
         return benchmarkStatus;
