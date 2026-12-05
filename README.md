@@ -1,14 +1,72 @@
 # Parallel Cybersecurity Log Analyzer
 
-A Java-based multithreaded cybersecurity log analyzer that detects suspicious login activities and compares serial and parallel execution performance.
+A Java-based multithreaded cybersecurity log analyzer that processes login event records, identifies suspicious activities, and compares serial and parallel execution performance.
 
 ## Project Overview
 
-The Parallel Cybersecurity Log Analyzer processes login event records to identify potentially suspicious activities.
+The Parallel Cybersecurity Log Analyzer is developed using Java and Maven. It is organized into multiple modules covering log processing, cybersecurity detection, serial processing, parallel processing, CUDA simulation, and performance analysis.
 
-This project uses Java and Maven and is organized into modules to support log processing, cybersecurity detection, and performance analysis.
+The project demonstrates how multithreading and parallel computing can support cybersecurity log analysis.
+
+## Technologies Used
+
+- Java
+- Apache Maven
+- Java Multithreading
+- ExecutorService
+- Callable and Future
+- JUnit 5
+- CUDA simulation
+- Git and GitHub
+- Visual Studio Code
+
+## Module 01: Log Processing and Data Preparation
+
+### Overview
+
+Module 01 focuses on reading, processing, validating, and preparing cybersecurity log files for further analysis.
+
+### Implemented Features
+
+- Read log files using Java.
+- Support CSV and TXT file formats.
+- Validate CSV headers and required fields.
+- Parse timestamps, source IP addresses, usernames, and login statuses.
+- Validate IPv4 addresses and timestamps.
+- Normalize login statuses into uppercase.
+- Identify missing or invalid fields.
+- Handle missing files, empty files, unsupported formats, and header-only files.
+- Separate valid records, rejected rows, and parsing errors.
+- Detect duplicate log records.
+
+### Input File Format
+
+The supported log file format contains four columns:
+
+| Field | Description |
+|---|---|
+| timestamp | Date and time of login |
+| sourceIp | Source IPv4 address |
+| username | Account username |
+| status | SUCCESS or FAILED |
+
+### Sample Datasets
+
+The `test-data` directory contains synthetic datasets:
+
+- `small-logs.csv` — 10 records
+- `medium-logs.csv` — 100 records
+- `large-logs.csv` — 1000 records
+
+### Main Java Classes
+
+- `LogEntry.java` — Represents an individual log record.
+- `LogReadResult.java` — Stores valid records, rejected rows, and errors.
+- `LogReader.java` — Reads, parses, and validates log files.
 
 ## Module 02: Cybersecurity Detection Engine
+
+### Overview
 
 Module 02 focuses on analyzing login events and generating security alerts based on configurable detection rules.
 
@@ -23,74 +81,17 @@ Module 02 focuses on analyzing login events and generating security alerts based
 - Validate input data and configuration settings.
 - Prevent duplicate security alerts.
 
-## Detection Rules
+### Detection Rules
 
 The Detection Engine implements five detection rules:
 
 1. **Repeated Account Failures:** Detects repeated failed login attempts against the same account within a configured time window.
-
 2. **Repeated IP Failures:** Identifies source IP addresses generating multiple failed login attempts.
-
 3. **Multiple Usernames:** Detects an IP address attempting to access multiple usernames.
-
 4. **Rapid Login Attempts:** Identifies unusually frequent login attempts within a configured time window.
-
 5. **Success After Repeated Failures:** Detects a successful login after repeated failed attempts for the same account and source IP.
 
-## Technologies Used
-
-- Java 21
-- Apache Maven
-- JUnit 5
-- Git
-- GitHub
-- Visual Studio Code
-
-## Project Structure
-
-```text
-Parallel-Cybersecurity-Log-Analyzer/
-│
-├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── com/cybersecurity/loganalyzer/
-│   │           ├── config/
-│   │           │   └── DetectionConfig.java
-│   │           │
-│   │           ├── detection/
-│   │           │   └── package-info.java
-│   │           │
-│   │           ├── engine/
-│   │           │   └── DetectionEngine.java
-│   │           │
-│   │           └── model/
-│   │               ├── LogEntry.java
-│   │               ├── Alert.java
-│   │               ├── AnalysisResult.java
-│   │               └── package-info.java
-│   │
-│   └── test/
-│       └── java/
-│           └── com/cybersecurity/loganalyzer/
-│               ├── config/
-│               │   └── DetectionConfigTest.java
-│               │
-│               ├── engine/
-│               │   ├── DetectionEngineTest.java
-│               │   └── DetectionEngineIntegrationTest.java
-│               │
-│               └── model/
-│                   ├── LogEntryTest.java
-│                   ├── AlertTest.java
-│                   └── AnalysisResultTest.java
-│
-├── pom.xml
-├── README.md
-└── .gitignore
-```
-
-## Configuration
+### Configuration
 
 Detection thresholds and time windows are managed through `DetectionConfig.java`.
 
@@ -106,7 +107,7 @@ The default configuration includes:
 
 These values can be customized through the configuration class.
 
-## Security Alert Management
+### Security Alert Management
 
 The `Alert.java` class represents security alerts generated by the Detection Engine.
 
@@ -123,7 +124,7 @@ The system supports LOW, MEDIUM, and HIGH severity levels.
 
 The Detection Engine also includes duplicate alert prevention based on rule ID, source IP address, and username.
 
-## Analysis Results
+### Analysis Results
 
 The `AnalysisResult.java` class stores the results of log analysis.
 
@@ -137,9 +138,56 @@ It includes:
 - Processing time in nanoseconds.
 - Analysis status and message.
 
+## Serial Processing
+
+Serial processing analyzes logs one by one.
+
+Logs are processed sequentially using a single execution path.
+
+## Parallel Processing
+
+Parallel processing uses multiple threads.
+
+Tasks are distributed among multiple threads for workload processing and performance comparison.
+
+## Chunk Division
+
+The workload can be divided into chunks for parallel execution.
+
+## Future and Callable
+
+Callable tasks return results through Future objects.
+
+Future objects collect results returned by callable tasks.
+
+## CUDA Module
+
+CUDA processing currently simulates GPU-based execution.
+
+The CUDA module demonstrates GPU-processing simulation rather than actual GPU execution.
+
+## Performance Analysis
+
+The project compares execution times of different processing approaches.
+
+Performance analysis includes serial and parallel execution times and demonstrates how parallel processing can improve workload handling.
+
+## Project Structure
+
+The project includes the following modules:
+
+- Serial Processing Module
+- Parallel Processing Module
+- CUDA Processing Module
+- Log Processing Module
+- Cybersecurity Detection Module
+- Testing Module
+- Performance Analysis Module
+- JavaFX GUI Module
+
 ## Build Instructions
 
-Make sure Java 21 and Apache Maven are installed.
+Make sure Java and Apache Maven are installed.
 
 ### Clone the Repository
 
@@ -161,7 +209,7 @@ mvn clean compile
 
 ## Running Tests
 
-Execute all unit and integration tests:
+Execute the project tests:
 
 ```bash
 mvn clean test
@@ -175,12 +223,11 @@ mvn clean package
 
 ## Testing Coverage
 
-The Module 02 test suite includes tests for:
+The project includes tests covering:
 
 - Login event validation.
 - Security alert validation.
 - Analysis result validation.
-- Integer overflow validation.
 - Detection configuration validation.
 - Repeated account failure detection.
 - Repeated IP failure detection.
@@ -192,30 +239,19 @@ The Module 02 test suite includes tests for:
 - Empty and mixed login event lists.
 - Invalid input handling.
 - Detection Engine integration.
+- Log file reading and validation.
 
-## Test Results
+## Team Contributions
 
-The latest verified Maven test execution produced the following results:
+### Module 01: Log Processing and Data Preparation
 
-| Test Result | Count |
-|---|---:|
-| Total Tests | 98 |
-| Passed | 98 |
-| Failed | 0 |
-| Errors | 0 |
-| Skipped | 0 |
+- Log file reading.
+- CSV and TXT support.
+- Data validation.
+- Log parsing.
+- Error handling.
 
-**Build Status:** SUCCESS
-
-The project was successfully tested and packaged using:
-
-```bash
-mvn clean package
-```
-
-## Module 02 Contribution
-
-Module 02 covers the Cybersecurity Detection Engine and includes:
+### Module 02: Cybersecurity Detection Engine
 
 - Implementation of five configurable detection rules.
 - Login event processing and validation.
@@ -226,6 +262,24 @@ Module 02 covers the Cybersecurity Detection Engine and includes:
 - Analysis result generation.
 - Unit and integration testing.
 
+### Serial and Parallel Processing
+
+- Serial Analyzer.
+- CPU Parallel Analyzer.
+- Callable and Future.
+- Chunk Division.
+- Result Aggregation.
+- CUDA simulation.
+- Performance Results.
+
+### JavaFX GUI
+
+- Dashboard and graphical interface.
+- Log file selection.
+- Processing mode selection.
+- Analysis results visualization.
+- Performance monitoring.
+
 ## Future Improvements
 
 - Integration with real-world log sources.
@@ -233,7 +287,9 @@ Module 02 covers the Cybersecurity Detection Engine and includes:
 - Enhanced security reporting and visualization.
 - Integration with parallel log processing.
 - Performance comparison between serial and parallel execution.
+- Real CUDA integration.
 - Improved alert monitoring and management.
+- Large-scale dataset testing.
 
 ## Repository
 
@@ -241,52 +297,8 @@ GitHub Repository:
 
 https://github.com/AneeqaK/Parallel-Cybersecurity-Log-Analyzer
 
-**Development Branch:** `khadija-cybersecurity-detection`
+## Conclusion
 
-### Overview
-The Cybersecurity Detection Engine analyzes login records and identifies suspicious login activities using five detection rules.
-### Detection Rules
-1. ACCOUNT_FAILURES - Detects repeated failed login attempts for an account.
-2. IP_FAILURES - Detects repeated failed login attempts from one IP address.
-3. MULTIPLE_USERNAMES - Detects multiple usernames accessing from one IP.
-4. RAPID_ATTEMPTS - Detects unusually rapid login attempts.
-5. SUCCESS_AFTER_FAILURES - Detects successful login after repeated failed attempts.
+The Parallel Cybersecurity Log Analyzer demonstrates Java-based cybersecurity log processing, suspicious login detection, serial and parallel execution, and performance monitoring.
 
-### Execution Demo
-
-The DetectionDemo class provides sample login records to demonstrate the detection engine.
-
-### How to Run
-
-Compile the project:
-
-```bash
-mvn clean compile
-```
-
-Execute the detection demo:
-
-```bash
-java -cp target/classes com.cybersecurity.loganalyzer.engine.DetectionDemo
-```
-
-### Sample Execution Results
-
-- Total login records: 11
-- Failed login attempts: 10
-- Successful login attempts: 1
-- Security alerts generated: 5
-- Suspicious IP detected: 192.168.1.10
-- Final execution status: SUCCESS
-
-### Technologies Used
-- Java 21
-- Maven
-- JUnit
-- Git and GitHub
-
-
-
-
-
-
+It combines multiple modules to support log validation, security alert generation, and parallel computing concepts.

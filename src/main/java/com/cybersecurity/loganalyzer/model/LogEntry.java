@@ -1,97 +1,105 @@
 
 package com.cybersecurity.loganalyzer.model;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
-/**
- * Represents a single login event recorded by the cybersecurity
- * log analyzer.
- *
- * Stores the event timestamp, source IP address, username,
- * login status, and original raw log line.
- *
- * Provides helper methods to identify successful and failed
- * login attempts.
- */
 public class LogEntry {
 
-    // Login status constants
     public static final String SUCCESS = "SUCCESS";
     public static final String FAILED = "FAILED";
 
-    // Login event fields
-    private Instant timestamp;
+    private LocalDateTime timestamp;
     private String sourceIp;
     private String username;
     private String status;
     private String rawLine;
 
-    // Constructor
-    public LogEntry(Instant timestamp, String sourceIp,
-                    String username, String status, String rawLine) {
+    public LogEntry(LocalDateTime timestamp,
+                    String sourceIp,
+                    String username,
+                    String status,
+                    String rawLine) {
 
-        // Validate timestamp
         if (timestamp == null) {
             throw new IllegalArgumentException("Timestamp cannot be null.");
         }
 
-        // Validate source IP
         if (sourceIp == null || sourceIp.isBlank()) {
             throw new IllegalArgumentException("Source IP cannot be empty.");
         }
 
-        // Validate username
         if (username == null || username.isBlank()) {
             throw new IllegalArgumentException("Username cannot be empty.");
         }
 
-        // Validate login status
         if (status == null ||
-            (!status.equalsIgnoreCase(SUCCESS) &&
-             !status.equalsIgnoreCase(FAILED))) {
+                (!status.equalsIgnoreCase(SUCCESS) &&
+                 !status.equalsIgnoreCase(FAILED))) {
             throw new IllegalArgumentException("Status must be SUCCESS or FAILED.");
         }
 
-        // Initialize fields
         this.timestamp = timestamp;
         this.sourceIp = sourceIp;
         this.username = username;
-        this.status = status;
+        this.status = status.toUpperCase();
         this.rawLine = rawLine;
     }
 
-    // Timestamp getter
-    public Instant getTimestamp() {
+    public LocalDateTime getTimestamp() {
         return timestamp;
     }
 
-    // Source IP getter
     public String getSourceIp() {
         return sourceIp;
     }
 
-    // Username getter
     public String getUsername() {
         return username;
     }
 
-    // Status getter
     public String getStatus() {
         return status;
     }
 
-    // Raw line getter
     public String getRawLine() {
         return rawLine;
     }
 
-    // Check successful login
     public boolean isSuccessful() {
         return SUCCESS.equals(status);
     }
 
-    // Check failed login
     public boolean isFailed() {
         return FAILED.equals(status);
+    }
+
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public void setSourceIp(String sourceIp) {
+        this.sourceIp = sourceIp;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public void setRawLine(String rawLine) {
+        this.rawLine = rawLine;
+    }
+
+    @Override
+    public String toString() {
+        return "LogEntry{" +
+                "timestamp=" + timestamp +
+                ", sourceIp='" + sourceIp + '\'' +
+                ", username='" + username + '\'' +
+                ", status='" + status + '\'' +
+                '}';
     }
 }
