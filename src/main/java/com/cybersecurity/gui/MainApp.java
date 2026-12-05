@@ -195,7 +195,7 @@ resetButton.setOnAction(event -> {
         failedLoginsValue.setText("0");
         suspiciousAttemptsValue.setText("0");
         analysisStatusLabel.setText(
-                "Analysis Status: Ready - Select a log file to begin"
+                "Status: Ready | Please select a log file to begin."
         );
         analysisStatusLabel.setTextFill(Color.web("#16a34a"));
         analysisProgressBar.setProgress(0);
