@@ -17,5 +17,7 @@ Performance Results
 Speedup = 2.0
 Throughput = 5000.0
 Efficiency = 0.5
+Average Time = 200.0
+
 
 
