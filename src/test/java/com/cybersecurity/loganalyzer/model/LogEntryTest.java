@@ -1,0 +1,26 @@
+package com.cybersecurity.loganalyzer.model;
+
+import org.junit.jupiter.api.Test;
+
+import java.time.Instant;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class LogEntryTest {
+
+    @Test
+    void shouldCreateValidLogEntry() {
+
+        LogEntry entry = new LogEntry(
+                Instant.parse("2026-12-05T10:00:00Z"),
+                "192.168.1.10",
+                "admin",
+                LogEntry.FAILED,
+                "Failed login attempt"
+        );
+
+        assertEquals("192.168.1.10", entry.getSourceIp());
+        assertEquals("admin", entry.getUsername());
+        assertTrue(entry.isFailed());
+    }
+}
