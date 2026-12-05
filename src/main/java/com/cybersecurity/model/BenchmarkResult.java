@@ -193,6 +193,10 @@ public boolean hasEfficiencyData() {
 
     return efficiency > 0;
 }
+public boolean hasSpeedupData() {
+
+    return speedup > 0;
+}
 
 
     @Override
