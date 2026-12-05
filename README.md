@@ -15,6 +15,13 @@ to improve log analysis performance.
 - Compare serial and parallel processing.
 - Measure execution time.
 - Evaluate processing performance.
+## Technologies Used
+
+- Java
+- CUDA C++
+- NVIDIA CUDA Toolkit
+- Visual Studio Code
+- Git and GitHub
 Features Implemented
 BenchmarkResult model
 PerformanceMonitor
