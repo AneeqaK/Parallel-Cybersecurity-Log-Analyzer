@@ -1,178 +1,303 @@
-
 # Parallel Cybersecurity Log Analyzer
 
-A Java-based multithreaded cybersecurity log analyzer that detects suspicious login activities and compares serial and parallel execution performance.
+A Java-based cybersecurity log analysis system that processes login records, identifies suspicious activities, and demonstrates the performance differences between serial and CPU parallel processing.
 
-## Project Overview
+The project combines cybersecurity detection techniques with Java multithreading and a JavaFX graphical user interface.
 
-This project analyzes cybersecurity logs using serial and parallel processing techniques. The system identifies suspicious login activities and demonstrates how parallel computing can improve workload handling.
+## 1. Project Overview
 
-The project is developed using Java and includes Thread Pool implementation, Callable, Future, Chunk Division, Result Aggregation, and CUDA simulation.
+The Parallel Cybersecurity Log Analyzer reads cybersecurity login logs and analyzes them to identify potentially suspicious activities.
 
-## Technologies Used
+The system includes:
 
-- Java
+- Log file reading and validation.
+- Detection of suspicious login activities.
+- Serial log analysis.
+- CPU-based parallel processing.
+- Workload division and result aggregation.
+- Execution-time measurement.
+- JavaFX graphical dashboard.
+- CUDA processing simulation.
+
+## 2. Technologies Used
+
+- Java 25
+- JavaFX 25.0.1
+- Maven
 - ExecutorService
-- Callable
-- Future
+- Callable and Future
 - Java Multithreading
-- CUDA simulation
+- JUnit 5
 - Git and GitHub
+- CUDA simulation
 
-## Module 1: Log Processing and Data Preparation
+## 3. Project Modules
 
-### Overview
+### Module 1: Log Processing and Data Preparation
 
-Module 1 focuses on reading, processing, validating, and preparing cybersecurity log files for further analysis.
+This module reads and prepares cybersecurity log files for analysis.
 
-### Implemented Features
+**Implemented features:**
 
-- Read log files using Java.
-- Support CSV and TXT file formats.
-- Validate CSV headers and required fields.
-- Parse timestamps, source IP addresses, usernames, and login statuses.
-- Validate IPv4 addresses and timestamps.
-- Normalize login statuses into uppercase.
-- Identify missing or invalid fields.
-- Handle missing files, empty files, unsupported formats, and header-only files.
-- Separate valid records, rejected rows, and parsing errors.
+- Reads CSV and TXT log files.
+- Parses timestamps, source IP addresses, usernames, and login statuses.
+- Validates log records and required fields.
+- Validates IPv4 addresses and timestamps.
+- Normalizes login statuses.
+- Handles missing files, empty files, and invalid records.
+- Separates valid records, rejected rows, and parsing errors.
 
-### Input File Format
-
-The supported log file format contains four columns:
+**Input format:**
 
 | Field | Description |
 |---|---|
-| timestamp | Date and time of login |
+| timestamp | Login date and time |
 | sourceIp | Source IPv4 address |
 | username | Account username |
 | status | SUCCESS or FAILED |
 
-### Sample Datasets
+Example:
 
-The `test-data` directory contains synthetic datasets:
-
-- `small-logs.csv` — 10 records
-- `medium-logs.csv` — 100 records
-- `large-logs.csv` — 1000 records
-
-### Main Java Classes
-
-- `LogEntry.java` — Represents an individual log record.
-- `LogReadResult.java` — Stores valid records, rejected rows, and errors.
-- `LogReader.java` — Reads, parses, and validates log files.
-
-### Compilation and Testing
-
-Compile the project using:
-
-```powershell
-javac -encoding UTF-8 -d out src/main/java/com/cybersecurity/loganalyzer/model/LogEntry.java src/main/java/com/cybersecurity/loganalyzer/model/LogReadResult.java src/main/java/com/cybersecurity/loganalyzer/logprocessing/LogReader.java src/test/java/com/cybersecurity/loganalyzer/LogReaderTest.java
+```csv
+timestamp,sourceIp,username,status
+2026-12-01T10:00:00,192.168.1.50,admin,FAILED
+2026-12-01T10:01:00,192.168.1.50,admin,FAILED
+2026-12-01T10:02:00,192.168.1.50,admin,FAILED
 ```
 
-Run the test class:
+**Main classes:**
 
-```powershell
-java -cp out com.cybersecurity.loganalyzer.LogReaderTest
-```
+- `LogEntry.java`
+- `LogReadResult.java`
+- `LogReader.java`
 
-### Expected Output
+### Module 2: Cybersecurity Detection Engine
 
-The log reader returns a structured result containing valid records, rejected rows, and parsing errors for further cybersecurity log analysis.
+The detection engine analyzes login records and identifies suspicious patterns using configurable thresholds and time windows.
 
-## Serial Processing
+**Detection rules and default thresholds:**
 
-Serial processing analyzes logs one by one.
+| Detection rule | Threshold |
+|---|---|
+| Repeated failed logins for one account | 5 failures within 10 minutes |
+| Repeated failed logins from one IP | 10 failures within 10 minutes |
+| Multiple usernames accessed from one IP | 5 usernames within 15 minutes |
+| Rapid login attempts | 8 attempts within 1 minute |
+| Successful login after repeated failures | 3 failures within 10 minutes |
 
-Logs are processed sequentially using a single execution path.
+The engine generates alerts containing information such as severity, source IP, username, description, and event count.
 
-## Parallel Processing
+Alert severity levels include:
 
-Parallel processing uses multiple threads.
+- LOW
+- MEDIUM
+- HIGH
 
-Tasks are distributed among multiple threads for faster execution.
+**Main classes:**
 
-## Chunk Division
+- `DetectionEngine.java`
+- `DetectionConfig.java`
+- `Alert.java`
+- `AnalysisResult.java`
 
-The workload is divided into four chunks.
+### Module 3: Serial Processing
 
-## Future and Callable
+Serial processing analyzes log records sequentially.
 
-Callable tasks return results through Future objects.
+Each record is processed through a single execution path before the next operation proceeds.
 
-Future objects collect results returned by callable tasks.
+The serial analyzer provides a baseline for comparing processing performance.
 
-## CUDA Module
+### Module 4: CPU Parallel Processing
 
-CUDA processing simulates GPU-based execution.
+CPU parallel processing distributes log-analysis work across multiple threads.
 
-The CUDA module demonstrates GPU-based processing simulation.
+**Concepts used:**
 
-## Performance Analysis
-
-Parallel execution improves workload handling compared with serial execution.
-
-The project compares execution times of different processing approaches.
-
-## Output Example
-
-```text
-Application Started
-
-Total Suspicious Logs = 420
-
-GPU Result = 500
-
-Application Finished
-```
-
-## Testing
-
-Serial, parallel, and CUDA simulation modules have been tested according to their respective implementations.
-
-## Team Contributions
-
-### Team Member 1: Log Processing and Data Preparation
-
-- Log file reading
-- CSV and TXT support
-- Data validation
-- Log parsing
-- Error handling
-
-### Team Member 3: Serial and Parallel Processing
-
-- Serial Analyzer
-- CPU Parallel Analyzer
-- Callable and Future
+- ExecutorService
+- Callable
+- Future
+- Thread Pool
 - Chunk Division
 - Result Aggregation
-- CUDA simulation
-- Performance Results
 
-## Project Structure
+The system measures processing time to compare CPU parallel execution with serial execution.
 
-The project includes the following modules:
+### Module 5: JavaFX Graphical User Interface
 
-- Serial Processing Module
-- Parallel Processing Module
-- CUDA Processing Module
-- Log Processing Module
-- Testing Module
-- Performance Analysis Module
+The JavaFX module provides a graphical interface for interacting with the log analyzer.
 
-## Future Improvements
+The application is launched through:
 
-Possible improvements include:
+```powershell
+mvn javafx:run
+```
 
-- Real-time log analysis
-- Large-scale datasets
-- Advanced threat detection
-- Real CUDA integration
-- Improved performance monitoring
+The GUI provides access to the log analysis workflow and displays analysis information and performance results.
 
-## Conclusion
+**Main class:**
 
-The project demonstrates serial and parallel cybersecurity log analysis using Java.
+`com.cybersecurity.gui.MainApp`
 
-It implements ExecutorService, Callable, Future, Chunk Division, Result Aggregation, and CUDA simulation to compare different processing approaches.
+### CUDA Processing Module
+
+The project includes a CUDA processing demonstration.
+
+**Important:** The current `CudaAnalyzer` is a simulation. It prints a demonstration GPU result and does not perform actual GPU computation using NVIDIA CUDA or a CUDA-enabled device.
+
+Real CUDA integration is a possible future improvement.
+
+## 4. Performance Analysis
+
+The project compares serial and CPU parallel processing using execution-time measurements.
+
+The comparison helps demonstrate how dividing workloads across multiple threads can affect processing time.
+
+Performance depends on factors such as:
+
+- Number of log records.
+- Number of available CPU cores.
+- Number of worker threads.
+- Task distribution and aggregation overhead.
+- Hardware specifications.
+
+Very small datasets may not demonstrate a reliable parallel speedup because thread-management overhead can outweigh the benefits.
+
+## 5. Project Structure
+
+```text
+Parallel-Cybersecurity-Log-Analyzer/
+│
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── com/cybersecurity/
+│   │           ├── cuda/
+│   │           ├── detection/
+│   │           ├── gui/
+│   │           ├── loganalyzer/
+│   │           │   ├── config/
+│   │           │   ├── engine/
+│   │           │   ├── logprocessing/
+│   │           │   └── model/
+│   │           ├── parallel/
+│   │           ├── serial/
+│   │           ├── testing/
+│   │           ├── AnalysisResult.java
+│   │           └── Main.java
+│   │
+│   └── test/
+│       └── java/
+│
+├── test-data/
+├── pom.xml
+└── README.md
+```
+
+## 6. Requirements
+
+Install the following before running the application:
+
+- Java Development Kit (JDK) 25
+- Apache Maven
+- Git (optional, for repository management)
+
+Verify Java and Maven:
+
+```powershell
+java -version
+mvn -version
+```
+
+## 7. How to Run the Project
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/AneeqaK/Parallel-Cybersecurity-Log-Analyzer.git
+```
+
+Open the project directory:
+
+```powershell
+cd Parallel-Cybersecurity-Log-Analyzer
+```
+
+Compile the project:
+
+```powershell
+mvn clean compile
+```
+
+Run the JavaFX application:
+
+```powershell
+mvn javafx:run
+```
+
+Run the Maven test phase:
+
+```powershell
+mvn test
+```
+
+## 8. Testing and Verification
+
+The project includes test source files for log processing, dataset handling, and detection-related functionality.
+
+Manual verification has also been performed using a sample dataset containing repeated failed login attempts.
+
+The sample account-level detection scenario was checked using both serial and CPU parallel analysis.
+
+Both modes identified the five suspicious records in that test scenario.
+
+**Testing note:** The previous Maven test run completed successfully but reported zero tests discovered. Therefore, automated JUnit test coverage still needs verification.
+
+## 9. Team Contributions
+
+The project is divided into modules among five team members.
+
+**Module 1 – Log Processing and Data Preparation**
+
+- Log file reading.
+- CSV and TXT processing.
+- Data validation.
+- Log parsing and error handling.
+
+**Module 3 – Serial and Parallel Processing**
+
+- Serial analyzer.
+- CPU parallel analyzer.
+- Callable and Future.
+- Chunk division.
+- Result aggregation.
+- CUDA simulation.
+- Performance comparison.
+
+**Module 5 – JavaFX Graphical User Interface**
+
+- JavaFX application window.
+- GUI integration with analysis modules.
+- Display of analysis results.
+- Serial and CPU parallel analysis interaction.
+- Performance information display.
+
+Other team members contribute to their respective project modules.
+
+## 10. Future Improvements
+
+- Real CUDA integration for GPU acceleration.
+- Real-time cybersecurity log monitoring.
+- Support for additional log formats.
+- More advanced threat-detection rules.
+- Larger performance benchmark datasets.
+- Expanded automated testing.
+- Improved visualization and reporting.
+
+## 11. Conclusion
+
+The Parallel Cybersecurity Log Analyzer demonstrates how cybersecurity log analysis can be combined with parallel computing concepts.
+
+It includes log processing, suspicious-login detection, serial analysis, CPU multithreading, performance measurement, and a JavaFX graphical interface.
+
+The project provides a practical demonstration of Java parallel programming concepts applied to cybersecurity log analysis.
