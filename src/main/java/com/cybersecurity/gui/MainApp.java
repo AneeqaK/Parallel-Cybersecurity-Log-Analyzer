@@ -2,7 +2,8 @@ package com.cybersecurity.gui;
 import com.cybersecurity.loganalyzer.logprocessing.LogReader;
 import com.cybersecurity.loganalyzer.model.LogReadResult;
 import com.cybersecurity.loganalyzer.model.LogEntry;
-import com.cybersecurity.detection.DetectionEngine;
+import com.cybersecurity.loganalyzer.engine.DetectionEngine;
+import com.cybersecurity.loganalyzer.config.DetectionConfig;
 import com.cybersecurity.parallel.CpuParallelAnalyzer;
 import com.cybersecurity.AnalysisResult;
 import java.util.List;
@@ -270,11 +271,13 @@ startAnalysisButton.setOnAction(event -> {
                                         parallelResult.getProcessingTime();
                                         parallelProcessingTime = processingTime;
                                 } else {
-                                        long startTime = System.nanoTime();
-                                        DetectionEngine engine = new DetectionEngine();
-                                        suspiciousRecords =
-                                        engine.detectSuspiciousAttempts(records);
-                                        processingTime = System.nanoTime() - startTime;
+                                        DetectionEngine engine = new DetectionEngine(DetectionConfig.defaultConfig());
+                                        com.cybersecurity.loganalyzer.model.AnalysisResult detectionResult = engine.analyze(records);
+                                        java.util.Set<String> suspiciousIps = new java.util.HashSet<>(detectionResult.getSuspiciousIps());
+                                        suspiciousRecords = records.stream()
+                                                .filter(entry -> suspiciousIps.contains(entry.getSourceIp()))
+                                                .collect(java.util.stream.Collectors.toSet());
+                                        processingTime = detectionResult.getProcessingTimeNanos();
                                         serialProcessingTime = processingTime;
                                 }
                                 updateProgress(70, 100);
@@ -836,3 +839,6 @@ root.setCenter(scrollPane);
         launch(args);
     }
 }
+
+
+
