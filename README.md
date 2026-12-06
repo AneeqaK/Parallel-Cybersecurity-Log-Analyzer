@@ -1,123 +1,136 @@
 # Parallel Cybersecurity Log Analyzer
 
-A Java-based multithreaded cybersecurity log analyzer that processes login event records, identifies suspicious activities, and compares serial and parallel execution performance.
+A Java-based cybersecurity log analysis system that processes login records, identifies suspicious activities, and demonstrates the performance differences between serial and CPU parallel processing.
 
-## Project Overview
+The project combines cybersecurity detection techniques with Java multithreading, parallel processing, a JavaFX graphical user interface, and a separate CUDA C++ implementation.
 
-The Parallel Cybersecurity Log Analyzer is developed using Java and Maven. It is organized into multiple modules covering log processing, cybersecurity detection, serial processing, parallel processing, performance measurement, CUDA simulation, and a JavaFX dashboard.
+## 1. Project Overview
 
-The project demonstrates how multithreading and parallel computing can support cybersecurity log analysis.
+The Parallel Cybersecurity Log Analyzer analyzes login log files to identify potentially suspicious activities, such as repeated failed login attempts.
 
-## Technologies Used
+The system demonstrates different processing approaches:
+
+- **Serial Processing:** Processes log records sequentially.
+- **CPU Parallel Processing:** Uses Java multithreading to process records concurrently.
+- **CUDA GPU Processing:** A separate CUDA C++ implementation demonstrates GPU-based processing. It is not currently integrated into the JavaFX application.
+
+The application also compares processing times to demonstrate performance differences.
+
+## 2. Main Features
+
+- Reads cybersecurity login log files.
+- Validates and processes log records.
+- Detects suspicious login activities.
+- Identifies repeated failed login attempts.
+- Supports serial and CPU parallel processing.
+- Displays analysis results through a JavaFX dashboard.
+- Compares processing time between execution modes.
+- Includes a separate CUDA C++ implementation.
+
+## 3. Technologies Used
 
 - Java
-- Apache Maven
-- Java Multithreading
-- ExecutorService
-- Callable and Future
-- JUnit 5
-- CUDA simulation
-- CUDA C++ and NVIDIA CUDA Toolkit (Module 4 development)
+- JavaFX
+- Maven
+- Multithreading and ExecutorService
+- CUDA C++
+- NVIDIA CUDA Toolkit
+- Google Colab with NVIDIA Tesla T4 GPU
 - Git and GitHub
-- Visual Studio Code
 
-## Module 01: Log Processing and Data Preparation
+## 4. Project Modules
 
-### Overview
+### Module 1 – Log File Handling
+Reads login records from input files and handles record validation and errors.
 
-Module 01 focuses on reading, processing, validating, and preparing cybersecurity log files for further analysis.
+### Module 2 – Cybersecurity Detection Engine
+Analyzes login activity and identifies suspicious behavior, including repeated failed login attempts.
 
-### Implemented Features
+### Module 3 – CPU Parallel Processing
+Uses Java multithreading to process log records concurrently and improve processing performance.
 
-- Read log files using Java.
-- Support CSV and TXT file formats.
-- Validate CSV headers and required fields.
-- Parse timestamps, source IP addresses, usernames, and login statuses.
-- Validate IPv4 addresses and timestamps.
-- Normalize login statuses into uppercase.
-- Identify missing or invalid fields.
-- Handle missing files, empty files, unsupported formats, and header-only files.
-- Separate valid records, rejected rows, and parsing errors.
-- Detect duplicate log records.
+### Module 4 – Performance Monitoring
+Measures and compares execution time for serial and CPU parallel processing.
 
-### Input File Format
+### Module 5 – JavaFX Graphical User Interface
+Provides a graphical dashboard for selecting processing modes, running log analysis, and viewing results and performance information.
 
-| Field | Description |
-|---|---|
-| timestamp | Date and time of login |
-| sourceIp | Source IPv4 address |
-| username | Account username |
-| status | SUCCESS or FAILED |
+### CUDA Processing Module – Separate Implementation
+A separate CUDA C++ implementation demonstrates GPU-based analysis of repeated failed login attempts using an NVIDIA GPU. It was tested separately using Google Colab with an NVIDIA Tesla T4 GPU.
 
-### Sample Datasets
+**Note:** The CUDA implementation is not currently connected to the JavaFX application. The JavaFX application currently provides Serial and CPU Parallel processing options.
 
-The `test-data` directory contains synthetic datasets:
+## 5. Requirements
 
-- `small-logs.csv` — 10 records
-- `medium-logs.csv` — 100 records
-- `large-logs.csv` — 1000 records
+- Java JDK 25 or compatible version
+- Apache Maven
+- JavaFX dependencies configured through Maven
+- NVIDIA CUDA Toolkit (only for the separate CUDA implementation)
 
-### Main Java Classes
+## 6. How to Run the Java Application
 
-- `LogEntry.java` — Represents an individual log record.
-- `LogReadResult.java` — Stores valid records, rejected rows, and errors.
-- `LogReader.java` — Reads, parses, and validates log files.
+Clone the repository:
 
-## Module 02: Cybersecurity Detection Engine
+```bash
+git clone https://github.com/AneeqaK/Parallel-Cybersecurity-Log-Analyzer.git
+```
 
-### Overview
+Open the project directory:
 
-Module 02 focuses on analyzing login events and generating security alerts based on configurable detection rules.
+```bash
+cd Parallel-Cybersecurity-Log-Analyzer
+```
 
-### Detection Rules
+Compile and package the project:
 
-1. **Repeated Account Failures:** Detects repeated failed login attempts against the same account within a configured time window.
-2. **Repeated IP Failures:** Identifies source IP addresses generating multiple failed login attempts.
-3. **Multiple Usernames:** Detects an IP address attempting to access multiple usernames.
-4. **Rapid Login Attempts:** Identifies unusually frequent login attempts within a configured time window.
-5. **Success After Repeated Failures:** Detects a successful login after repeated failed attempts for the same account and source IP.
+```bash
+mvn clean package
+```
 
-### Configuration
+Run the JavaFX application:
 
-Detection thresholds and time windows are managed through `DetectionConfig.java`.
+```bash
+mvn javafx:run
+```
 
-| Detection Rule | Threshold | Time Window |
-|---|---:|---:|
-| Account Failures | 5 | 10 minutes |
-| IP Failures | 10 | 10 minutes |
-| Multiple Usernames | 5 | 15 minutes |
-| Rapid Attempts | 8 | 1 minute |
-| Success After Failures | 3 | 10 minutes |
+## 7. Processing Modes
 
-These values can be customized through the configuration class.
+### Serial Processing
+Processes login records one by one.
 
-### Security Alert Management
+### CPU Parallel Processing
+Uses multiple CPU threads to process login records concurrently.
 
-The `Alert.java` class represents security alerts generated by the Detection Engine.
+### CUDA GPU Processing
+Implemented separately in CUDA C++. It is not currently available as an option in the JavaFX dashboard.
 
-Each alert contains:
+## 8. Testing
 
-- Rule ID
-- Severity level
-- Source IP address
-- Username
-- Alert description
-- Number of detected events
+The Java application was compiled and packaged successfully using Maven.
 
-The system supports LOW, MEDIUM, and HIGH severity levels.
+The JavaFX application was launched successfully, and the Serial and CPU Parallel processing options were checked using sample cybersecurity login data.
 
-### Analysis Results
+The separate CUDA implementation was tested in Google Colab using an NVIDIA Tesla T4 GPU.
 
-The `AnalysisResult.java` class stores the results of log analysis, including processed entries, login counts, generated alerts, suspicious IP addresses, and processing time.
+## 9. Team Contributions
 
-## Serial Processing
+The project is developed collaboratively, with team members responsible for different modules:
 
-Serial processing analyzes logs one by one using a single execution path.
+- Log file handling and validation.
+- Cybersecurity detection engine.
+- CPU parallel processing.
+- Performance monitoring.
+- JavaFX graphical user interface.
+- Separate CUDA C++ GPU implementation.
 
-## Parallel Processing
+## 10. Future Improvements
 
-Parallel processing uses multiple threads to distribute workload and compare execution performance.
+- Integrate CUDA GPU processing with the Java application.
+- Improve detection rules and analysis accuracy.
+- Support larger cybersecurity log datasets.
+- Improve performance monitoring and visualization.
+- Add more advanced suspicious activity detection techniques.
 
-## Chunk Division
+## 11. Project Status
 
-The
+The Java application supports Serial and CPU Parallel processing through its JavaFX graphical interface. The CUDA C++ implementation is maintained separately and is not yet integrated into the GUI.

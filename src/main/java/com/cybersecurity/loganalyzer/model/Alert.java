@@ -1,3 +1,4 @@
+```java
 package com.cybersecurity.loganalyzer.model;
 
 /**
@@ -10,76 +11,92 @@ package com.cybersecurity.loganalyzer.model;
  * whether an alert has high severity.
  */
 public class Alert {
+
     public static final String LOW = "LOW";
-public static final String MEDIUM = "MEDIUM";
-public static final String HIGH = "HIGH";
+    public static final String MEDIUM = "MEDIUM";
+    public static final String HIGH = "HIGH";
+
     private String ruleId;
     private String severity;
     private String sourceIp;
     private String username;
     private String description;
     private int eventCount;
+
     public Alert(String ruleId, String severity, String sourceIp,
-             String username, String description, int eventCount) {
-                if (ruleId == null || ruleId.isBlank()) {
-    throw new IllegalArgumentException("Rule ID cannot be empty.");
-}
-if (severity == null ||
-    (!severity.equalsIgnoreCase(LOW) &&
-     !severity.equalsIgnoreCase(MEDIUM) &&
-     !severity.equalsIgnoreCase(HIGH))) {
-    throw new IllegalArgumentException("Invalid alert severity.");
-}
-severity = severity.trim().toUpperCase();
-if (eventCount < 0) {
-    throw new IllegalArgumentException("Event count cannot be negative.");
-}
-if (sourceIp == null || sourceIp.isBlank()) {
-    throw new IllegalArgumentException("Source IP cannot be empty.");
-}
-if (username == null || username.isBlank()) {
-    throw new IllegalArgumentException("Username cannot be empty.");
-}
+                 String username, String description, int eventCount) {
 
+        if (ruleId == null || ruleId.isBlank()) {
+            throw new IllegalArgumentException("Rule ID cannot be empty.");
+        }
 
-                this.ruleId = ruleId;
-                this.severity = severity;
-                this.sourceIp = sourceIp.trim();
-              
-                this.username = username.trim();
-                this.description = description == null ? "" : description.trim();
-                this.eventCount = eventCount;
+        if (severity == null ||
+                (!severity.equalsIgnoreCase(LOW) &&
+                 !severity.equalsIgnoreCase(MEDIUM) &&
+                 !severity.equalsIgnoreCase(HIGH))) {
+            throw new IllegalArgumentException("Invalid alert severity.");
+        }
+
+        severity = severity.trim().toUpperCase();
+
+        if (eventCount < 0) {
+            throw new IllegalArgumentException("Event count cannot be negative.");
+        }
+
+        if (sourceIp == null || sourceIp.isBlank()) {
+            throw new IllegalArgumentException("Source IP cannot be empty.");
+        }
+
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Username cannot be empty.");
+        }
+
+        this.ruleId = ruleId;
+        this.severity = severity;
+        this.sourceIp = sourceIp.trim();
+        this.username = username.trim();
+        this.description = description == null ? "" : description.trim();
+        this.eventCount = eventCount;
+    }
+
+    public String getRuleId() {
+        return ruleId;
+    }
+
+    public String getSeverity() {
+        return severity;
+    }
+
+    public String getSourceIp() {
+        return sourceIp;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public int getEventCount() {
+        return eventCount;
+    }
+
+    public boolean isHighSeverity() {
+        return HIGH.equals(severity);
+    }
+
+    @Override
+    public String toString() {
+        return "Alert{" +
+                "ruleId='" + ruleId + '\'' +
+                ", severity='" + severity + '\'' +
+                ", sourceIp='" + sourceIp + '\'' +
+                ", username='" + username + '\'' +
+                ", description='" + description + '\'' +
+                ", eventCount=" + eventCount +
+                '}';
+    }
 }
-public String getRuleId() {
-    return ruleId;
-}
-public String getSeverity() {
-    return severity;
-}
-public String getSourceIp() {
-    return sourceIp;
-}
-public String getUsername() {
-    return username;
-}
-public String getDescription() {
-    return description;
-}
-public int getEventCount() {
-    return eventCount;
-}
-public boolean isHighSeverity() {
-    return HIGH.equals(severity);
-}
-@Override
-public String toString() {
-    return "Alert{" +
-            "ruleId='" + ruleId + '\'' +
-            ", severity='" + severity + '\'' +
-            ", sourceIp='" + sourceIp + '\'' +
-            ", username='" + username + '\'' +
-            ", description='" + description + '\'' +
-            ", eventCount=" + eventCount +
-            '}';
-}
-}
+```
