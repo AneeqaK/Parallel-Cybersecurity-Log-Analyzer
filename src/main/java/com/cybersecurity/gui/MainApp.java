@@ -55,7 +55,6 @@ public class MainApp extends Application{
         private Label suspiciousAttemptsValue;
         private Label serialTimeValue;
         private Label parallelTimeValue;
-        private Label cudaTimeValue;
         private Label speedupValue;
         private BarChart<String, Number> performanceChart;
         private long serialProcessingTime;
@@ -69,8 +68,6 @@ public class MainApp extends Application{
                 serialTimeValue = valueLabel;
         } else if (title.equals("CPU Parallel Execution Time")) {
                 parallelTimeValue = valueLabel;
-        } else if (title.equals("CUDA Execution Time")) {
-                cudaTimeValue = valueLabel;
         } else if (title.equals("Parallel Speedup")) {
                 speedupValue = valueLabel;
         }
@@ -127,8 +124,7 @@ public class MainApp extends Application{
         ComboBox<String> modeComboBox = new ComboBox<>();
         modeComboBox.getItems().addAll(
         "Serial Processing",
-        "CPU Parallel Processing",
-        "CUDA Processing"
+        "CPU Parallel Processing"
 );
 modeComboBox.setValue("Serial Processing");
 // CPU Thread Count Selection
@@ -222,13 +218,6 @@ startAnalysisButton.setOnAction(event -> {
         if (selectedLogFile == null) {
                 analysisStatusLabel.setText("Please select a log file first.");
                 analysisStatusLabel.setTextFill(Color.web("#dc2626"));
-                return;
-        }
-        if (modeComboBox.getValue().equals("CUDA Processing")) {
-                analysisStatusLabel.setText(
-                        "CUDA Processing is not connected yet."
-                );
-                analysisStatusLabel.setTextFill(Color.web("#d97706"));
                 return;
         }
         File fileToAnalyze = selectedLogFile;
@@ -785,11 +774,6 @@ VBox parallelPerformanceCard = createSummaryCard(
         "Not measured"
 );
 performanceCards.getChildren().add(parallelPerformanceCard);
-VBox cudaPerformanceCard = createSummaryCard(
-        "CUDA Execution Time",
-        "Not measured"
-);
-performanceCards.getChildren().add(cudaPerformanceCard);
 VBox speedupPerformanceCard = createSummaryCard(
         "Parallel Speedup",
         "Not measured"
