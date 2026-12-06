@@ -6,7 +6,7 @@ import com.cybersecurity.loganalyzer.model.AnalysisResult;
 import com.cybersecurity.loganalyzer.model.Alert;
 import com.cybersecurity.loganalyzer.model.LogEntry;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,8 +21,8 @@ public class DetectionDemo {
 
         List<LogEntry> records = new ArrayList<>();
 
-        Instant startTime =
-                Instant.parse("2026-12-05T10:00:00Z");
+        LocalDateTime startTime =
+                LocalDateTime.parse("2026-12-05T10:00:00");
 
         // Ten failed login attempts from one IP
         String[] usernames = {

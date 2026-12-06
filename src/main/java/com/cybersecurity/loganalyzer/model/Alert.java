@@ -1,4 +1,3 @@
-```java
 package com.cybersecurity.loganalyzer.model;
 
 /**
@@ -99,4 +98,3 @@ public class Alert {
                 '}';
     }
 }
-```

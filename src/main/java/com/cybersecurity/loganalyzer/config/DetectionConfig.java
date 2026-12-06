@@ -1,4 +1,3 @@
-```java
 package com.cybersecurity.loganalyzer.config;
 
 /**
@@ -129,4 +128,3 @@ public class DetectionConfig {
         return successAfterFailureWindowMinutes;
     }
 }
-```

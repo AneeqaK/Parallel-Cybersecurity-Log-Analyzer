@@ -29,7 +29,7 @@ void shouldRejectNullTimestamp() {
     assertThrows(
             IllegalArgumentException.class,
             () -> new LogEntry(
-                    null,
+                    (Instant) null,
                     "192.168.1.10",
                     "admin",
                     LogEntry.FAILED,
