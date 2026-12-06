@@ -1,18 +1,25 @@
+
 package com.cybersecurity.loganalyzer.model;
+
 import java.time.LocalDateTime;
+
 public class LogEntry {
+
     public static final String SUCCESS = "SUCCESS";
     public static final String FAILED = "FAILED";
+
     private LocalDateTime timestamp;
     private String sourceIp;
     private String username;
     private String status;
     private String rawLine;
+
     public LogEntry(LocalDateTime timestamp,
                     String sourceIp,
                     String username,
                     String status,
                     String rawLine) {
+
         if (timestamp == null) {
             throw new IllegalArgumentException("Timestamp cannot be null.");
         }

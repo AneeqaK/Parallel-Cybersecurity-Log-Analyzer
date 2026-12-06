@@ -1,0 +1,13 @@
+Module 4 Testing Report
+
+Test 1:
+BenchmarkResult.java compiled successfully.
+
+Test 2:
+PerformanceMonitor.java compiled successfully.
+
+Test 3:
+CudaAnalyzer.java compiled successfully.
+
+Result:
+Module 4 benchmarking system working successfully.

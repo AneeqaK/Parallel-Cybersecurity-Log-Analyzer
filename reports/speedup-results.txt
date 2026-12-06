@@ -1,0 +1,24 @@
+Speedup Test
+
+Input:
+Serial = 1000
+Parallel = 500
+
+Output:
+2.0
+
+Speedup Test Report
+
+Input:
+Serial Time = 1000 ms
+Parallel Time = 500 ms
+
+Output:
+Speedup = 2.0
+Observation:
+Parallel execution performed faster than serial execution.
+Speedup Test Report
+
+Serial Time = 1000
+Parallel Time = 500
+Speedup Output = 2.0

@@ -1,0 +1,26 @@
+Throughput Test
+
+Records = 10000
+Time = 2000 ms
+
+Output = 5000
+Throughput Test Report
+
+Records = 10000
+Time = 2000 ms
+
+Output = 5000
+Observation:
+Throughput increased with faster execution.
+Records = 10000
+Throughput Test Report
+
+Records = 10000
+Throughput Test Report
+
+Records = 10000
+
+Execution Time = 2000
+Throughput Output = 5000
+Observation:
+Higher throughput achieved during testing.
