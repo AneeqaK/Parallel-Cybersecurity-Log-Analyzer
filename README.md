@@ -17,7 +17,8 @@ The system includes:
 - Workload division and result aggregation.
 - Execution-time measurement.
 - JavaFX graphical dashboard.
-- CUDA processing simulation.
+- Separate CUDA C++ implementation for GPU-based log analysis.
+- CUDA testing using an NVIDIA Tesla T4 GPU through Google Colab.
 
 ## 2. Technologies Used
 
@@ -29,7 +30,9 @@ The system includes:
 - Java Multithreading
 - JUnit 5
 - Git and GitHub
-- CUDA simulation
+- NVIDIA CUDA C++
+- Google Colab
+- NVIDIA Tesla T4 GPU
 
 ## 3. Project Modules
 
@@ -141,11 +144,14 @@ The GUI provides access to the log analysis workflow and displays analysis infor
 
 ### CUDA Processing Module
 
-The project includes a CUDA processing demonstration.
+The project includes a separate CUDA C++ implementation developed and tested using Google Colab with an NVIDIA Tesla T4 GPU.
 
-**Important:** The current `CudaAnalyzer` is a simulation. It prints a demonstration GPU result and does not perform actual GPU computation using NVIDIA CUDA or a CUDA-enabled device.
+**Implemented features:**
+- CUDA C++ kernel for parallel log-record processing.
+- GPU-based detection of repeated failed login attempts for the same IP address and username.
+- Execution and testing on an NVIDIA Tesla T4 GPU.
 
-Real CUDA integration is a possible future improvement.
+**Integration note:** The CUDA implementation is a separate demonstration and is not connected to the JavaFX application. The JavaFX dashboard currently supports Serial and CPU Parallel processing. CUDA integration with the main Java application is a future improvement.
 
 ## 4. Performance Analysis
 
@@ -271,7 +277,7 @@ The project is divided into modules among five team members.
 - Callable and Future.
 - Chunk division.
 - Result aggregation.
-- CUDA simulation.
+- Separate CUDA C++ implementation and GPU testing using Google Colab.
 - Performance comparison.
 
 **Module 5 – JavaFX Graphical User Interface**
@@ -286,7 +292,7 @@ Other team members contribute to their respective project modules.
 
 ## 10. Future Improvements
 
-- Real CUDA integration for GPU acceleration.
+- Integration of the separate CUDA implementation with the main Java application.
 - Real-time cybersecurity log monitoring.
 - Support for additional log formats.
 - More advanced threat-detection rules.
