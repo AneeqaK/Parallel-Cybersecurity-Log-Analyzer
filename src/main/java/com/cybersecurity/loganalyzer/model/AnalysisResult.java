@@ -1,4 +1,3 @@
-```java
 package com.cybersecurity.loganalyzer.model;
 
 import java.util.List;
@@ -118,4 +117,3 @@ public class AnalysisResult {
         return suspiciousIps != null && !suspiciousIps.isEmpty();
     }
 }
-```

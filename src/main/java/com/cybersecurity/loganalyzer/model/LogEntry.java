@@ -2,6 +2,8 @@
 package com.cybersecurity.loganalyzer.model;
 
 import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.ZoneOffset;
 
 public class LogEntry {
 
@@ -14,6 +16,16 @@ public class LogEntry {
     private String status;
     private String rawLine;
 
+    public LogEntry(Instant timestamp,
+                    String sourceIp,
+                    String username,
+                    String status,
+                    String rawLine) {
+
+        this(timestamp == null ? (LocalDateTime) null :
+                LocalDateTime.ofInstant(timestamp, ZoneOffset.UTC),
+                sourceIp, username, status, rawLine);
+    }
     public LogEntry(LocalDateTime timestamp,
                     String sourceIp,
                     String username,
