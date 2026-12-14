@@ -22,3 +22,5 @@ Speedup Test Report
 Serial Time = 1000
 Parallel Time = 500
 Speedup Output = 2.0
+Observation:
+Parallel processing improved performance.
