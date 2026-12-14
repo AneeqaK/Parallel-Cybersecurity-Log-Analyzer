@@ -21,9 +21,10 @@ public class LogReader {
         // Validate supported file format
         String fileName = file.toString().toLowerCase();
         if (!fileName.endsWith(".csv") &&
-            !fileName.endsWith(".txt")) {
+            !fileName.endsWith(".txt") &&
+            !fileName.endsWith(".log")) {
             result.addError(
-                "Unsupported file format. Only CSV and TXT are allowed."
+                "Unsupported file format. Only CSV, TXT and LOG are allowed."
             );
             return result;
         }
@@ -36,6 +37,10 @@ public class LogReader {
         } catch (IOException e) {
             result.addError("Unable to check file size: " + e.getMessage());
             return result;
+        }
+        // Linux SSH authentication logs (auth.log) use their own parser
+        if (fileName.endsWith(".log")) {
+            return new AuthLogReader().read(file);
         }
         // Read file line by line using UTF-8
         try (BufferedReader reader = Files.newBufferedReader(

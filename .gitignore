@@ -16,3 +16,5 @@ Thumbs.db
 # Additional output directories
 out/
 
+# Runtime alert log
+reports/alerts.log

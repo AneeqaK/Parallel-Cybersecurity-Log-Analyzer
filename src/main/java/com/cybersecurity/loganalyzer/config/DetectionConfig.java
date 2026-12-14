@@ -22,6 +22,9 @@ public class DetectionConfig {
     private long rapidAttemptWindowMinutes;
     private int successAfterFailureThreshold;
     private long successAfterFailureWindowMinutes;
+    private boolean offHoursEnabled = false;   // opt-in: overnight logins are often legitimate
+    private int offHoursStartHour = 0;   // inclusive
+    private int offHoursEndHour = 5;     // exclusive
 
     public DetectionConfig(
             int accountFailureThreshold,
@@ -127,4 +130,19 @@ public class DetectionConfig {
     public long getSuccessAfterFailureWindowMinutes() {
         return successAfterFailureWindowMinutes;
     }
+
+    /** Configures the off-hours login rule (successful logins in [startHour, endHour)). */
+    public DetectionConfig setOffHours(boolean enabled, int startHour, int endHour) {
+        if (startHour < 0 || startHour > 23 || endHour < 1 || endHour > 24 || startHour >= endHour) {
+            throw new IllegalArgumentException("Off-hours range must satisfy 0 <= start < end <= 24.");
+        }
+        this.offHoursEnabled = enabled;
+        this.offHoursStartHour = startHour;
+        this.offHoursEndHour = endHour;
+        return this;
+    }
+
+    public boolean isOffHoursEnabled() { return offHoursEnabled; }
+    public int getOffHoursStartHour() { return offHoursStartHour; }
+    public int getOffHoursEndHour() { return offHoursEndHour; }
 }

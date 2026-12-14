@@ -49,6 +49,7 @@ public AnalysisResult analyze(List<LogEntry> entries) {
     int successfulLogins = 0;
     List<Alert> alerts = new ArrayList<>();
     List<String> suspiciousIps = new ArrayList<>();
+    Set<String> suspiciousSeen = new HashSet<>();
 
     for (LogEntry entry : entries) {
 
@@ -70,6 +71,7 @@ public AnalysisResult analyze(List<LogEntry> entries) {
     detectMultipleUsernames(entries, alerts);
     detectRapidAttempts(entries, alerts);
     detectSuccessAfterFailures(entries, alerts);
+    detectOffHoursLogins(entries, alerts);
     // Collect unique suspicious IP addresses from generated alerts
 for (Alert alert : alerts) {
 
@@ -77,7 +79,7 @@ for (Alert alert : alerts) {
 
     if (sourceIp != null
             && !sourceIp.isBlank()
-            && !suspiciousIps.contains(sourceIp)) {
+            && suspiciousSeen.add(sourceIp)) {
 
         suspiciousIps.add(sourceIp);
     }
@@ -101,9 +103,36 @@ for (Alert alert : alerts) {
     );
 }
 
-private void detectRepeatedAccountFailures(
+/**
+ * Runs the rules whose result depends only on the entries of ONE ACCOUNT
+ * (repeated account failures, success after failures). Entries must
+ * contain every record of each username they include. Used by the
+ * parallel engine; thread-safe because the engine holds no mutable state.
+ */
+public List<Alert> detectAccountRules(List<LogEntry> entries) {
+    List<Alert> alerts = new ArrayList<>();
+    detectRepeatedAccountFailures(entries, alerts);
+    detectSuccessAfterFailures(entries, alerts);
+    return alerts;
+}
+
+/**
+ * Runs the rules whose result depends only on the entries of ONE IP
+ * ADDRESS (IP failures, multiple usernames, rapid attempts). Entries
+ * must contain every record of each IP they include.
+ */
+public List<Alert> detectIpRules(List<LogEntry> entries) {
+    List<Alert> alerts = new ArrayList<>();
+    detectRepeatedIpFailures(entries, alerts);
+    detectMultipleUsernames(entries, alerts);
+    detectRapidAttempts(entries, alerts);
+    return alerts;
+}
+
+void detectRepeatedAccountFailures(
         List<LogEntry> entries,
         List<Alert> alerts) {
+    Set<String> seen = new HashSet<>();
 
     int threshold = config.getAccountFailureThreshold();
     long windowMinutes = config.getAccountFailureWindowMinutes();
@@ -158,7 +187,7 @@ private void detectRepeatedAccountFailures(
 
             if (count >= threshold && !alertGenerated) {
 
-                addUniqueAlert(alerts, new Alert(
+                addUniqueAlert(alerts, seen, new Alert(
         "ACCOUNT_FAILURES",
                         Alert.HIGH,
                         failures.get(start).getSourceIp(),
@@ -176,9 +205,10 @@ private void detectRepeatedAccountFailures(
 
 
 
-private void detectRepeatedIpFailures(
+void detectRepeatedIpFailures(
         List<LogEntry> entries,
         List<Alert> alerts) {
+    Set<String> seen = new HashSet<>();
 
     int threshold = config.getIpFailureThreshold();
     long windowMinutes = config.getIpFailureWindowMinutes();
@@ -230,7 +260,7 @@ private void detectRepeatedIpFailures(
 
             if (count >= threshold && !alertGenerated) {
 
-                addUniqueAlert(alerts, new Alert(
+                addUniqueAlert(alerts, seen, new Alert(
                         "IP_FAILURES",
                         Alert.HIGH,
                         ip.getKey(),
@@ -244,9 +274,10 @@ private void detectRepeatedIpFailures(
         }
     }
 }
-private void detectMultipleUsernames(
+void detectMultipleUsernames(
         List<LogEntry> entries,
         List<Alert> alerts) {
+    Set<String> seen = new HashSet<>();
 
     int threshold = config.getMultipleUsernameThreshold();
     long windowMinutes = config.getMultipleUsernameWindowMinutes();
@@ -295,7 +326,7 @@ private void detectMultipleUsernames(
 
             if (usernames.size() >= threshold && !alertGenerated) {
 
-                addUniqueAlert(alerts, new Alert(
+                addUniqueAlert(alerts, seen, new Alert(
                         "MULTIPLE_USERNAMES",
                         Alert.HIGH,
                         ip.getKey(),
@@ -309,9 +340,10 @@ private void detectMultipleUsernames(
         }
     }
 }
-private void detectRapidAttempts(
+void detectRapidAttempts(
         List<LogEntry> entries,
         List<Alert> alerts) {
+    Set<String> seen = new HashSet<>();
             int threshold = config.getRapidAttemptThreshold();
 long windowMinutes = config.getRapidAttemptWindowMinutes();
 
@@ -354,7 +386,7 @@ for (int start = 0; start < attempts.size(); start++) {
 }
 if (count >= threshold && !alertGenerated) {
 
-    addUniqueAlert(alerts, new Alert(
+    addUniqueAlert(alerts, seen, new Alert(
             "RAPID_ATTEMPTS",
             Alert.HIGH,
             ip.getKey(),
@@ -372,9 +404,10 @@ if (count >= threshold && !alertGenerated) {
 }
 
 }
-private void detectSuccessAfterFailures(
+void detectSuccessAfterFailures(
         List<LogEntry> entries,
         List<Alert> alerts) {
+    Set<String> seen = new HashSet<>();
 
     int threshold = config.getSuccessAfterFailureThreshold();
     long windowMinutes = config.getSuccessAfterFailureWindowMinutes();
@@ -434,7 +467,7 @@ private void detectSuccessAfterFailures(
                 if (failedCount >= threshold
                         && !alertedSources.contains(sourceIp)) {
 
-                    addUniqueAlert(alerts, new Alert(
+                    addUniqueAlert(alerts, seen, new Alert(
                             "SUCCESS_AFTER_FAILURES",
                             Alert.HIGH,
                             sourceIp,
@@ -450,21 +483,59 @@ private void detectSuccessAfterFailures(
     }
 }
 /**
- * Adds an alert only if an equivalent alert does not already exist.
+ * Flags successful logins that happen during the configured off-hours
+ * window (default 00:00-05:00). One MEDIUM alert per IP/username pair.
  */
-private void addUniqueAlert(List<Alert> alerts, Alert newAlert) {
+void detectOffHoursLogins(List<LogEntry> entries, List<Alert> alerts) {
+    Set<String> seen = new HashSet<>();
 
-    for (Alert existingAlert : alerts) {
+    if (!config.isOffHoursEnabled()) {
+        return;
+    }
 
-        if (existingAlert.getRuleId().equals(newAlert.getRuleId())
-                && existingAlert.getSourceIp().equals(newAlert.getSourceIp())
-                && existingAlert.getUsername().equals(newAlert.getUsername())) {
+    Map<String, Integer> counts = new HashMap<>();
+    Map<String, LogEntry> first = new HashMap<>();
 
-            return;
+    for (LogEntry entry : entries) {
+        if (!entry.isSuccessful()) {
+            continue;
+        }
+        int hour = entry.getTimestamp().getHour();
+        if (hour >= config.getOffHoursStartHour()
+                && hour < config.getOffHoursEndHour()) {
+            String key = entry.getSourceIp() + "|" + entry.getUsername();
+            counts.merge(key, 1, Integer::sum);
+            first.putIfAbsent(key, entry);
         }
     }
 
-    alerts.add(newAlert);
+    for (Map.Entry<String, Integer> e : counts.entrySet()) {
+        LogEntry sample = first.get(e.getKey());
+        addUniqueAlert(alerts, seen, new Alert(
+                "OFF_HOURS_LOGIN",
+                Alert.MEDIUM,
+                sample.getSourceIp(),
+                sample.getUsername(),
+                "Successful login during off-hours.",
+                e.getValue()
+        ));
+    }
+}
+
+/**
+ * Adds an alert only if an equivalent alert does not already exist.
+ */
+private void addUniqueAlert(List<Alert> alerts, Set<String> seen, Alert newAlert) {
+
+    // Same rule + IP + username means "equivalent alert". A hash set makes
+    // this check O(1) instead of scanning every existing alert.
+    String key = newAlert.getRuleId() + '\u0000'
+            + newAlert.getSourceIp() + '\u0000'
+            + newAlert.getUsername();
+
+    if (seen.add(key)) {
+        alerts.add(newAlert);
+    }
 }
 
 }
